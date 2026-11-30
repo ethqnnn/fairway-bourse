@@ -10,6 +10,7 @@ that sellers and brokers submit directly.
 from __future__ import annotations
 
 import json
+import re
 from datetime import date
 from pathlib import Path
 from urllib.parse import quote
@@ -52,14 +53,17 @@ def to_events(raw: list[dict], seen: date, source_url: str, memory: dict | None 
         if not club or not plausible_price(price):
             continue
         cls, note = class_of(club, title)
-        key = item.get("url") or f"{title.lower()}|{int(round(float(price)))}"
+        url = (item.get("url") or "").split("?")[0].split("#")[0]
+        m = re.search(r"-(\d{6,})/?$", url)
+        listing_id = m.group(1) if m else None
+        key = listing_id or url or f"{title.lower()}|{int(round(float(price)))}"
         if key not in memory:
             memory[key] = posted_from_age(item.get("posted_ago"), seen) or seen.isoformat()
         posted = memory[key]
         events.append({
             "type": "ask", "club_id": club, "class_uid": cls, "price": int(round(float(price))), "currency": "SGD",
             "posted": posted, "observed": seen.isoformat(), "source_id": "carousell",
-            "source_url": item.get("url") or source_url, "includes_transfer_fee": None, "detail": note,
+            "source_url": url or source_url, "listing_id": listing_id, "includes_transfer_fee": None, "detail": note,
         })
     return events
 

@@ -37,9 +37,15 @@
     <h2 id="notes-h" class="section-head">What the numbers say</h2>
     <div class="notes">
       <article class="note note-lead">
+        {% if sicc_meeting_value %}
         <p class="note-fig"><span class="cur">S$</span>{{ sgd_short(sicc_meeting_value)[2:] }}</p>
         <h3>of SICC memberships approved for transfer at one committee meeting</h3>
         <p>SICC's committee approved 26 local ordinary transfers on 7 July 2025, plus 11 family and foreign transfers. Valued at this week's indicative ask of {{ sgd(sicc_ask) }}, that one meeting moved about {{ sgd(sicc_meeting_value) }} of memberships. These titles trade every month; the prices just aren't published anywhere.</p>
+        {% else %}
+        <p class="note-fig">26</p>
+        <h3>SICC memberships approved for transfer at one committee meeting</h3>
+        <p>SICC's committee approved 26 local ordinary transfers on 7 July 2025, plus 11 family and foreign transfers. These titles trade every month; the prices just aren't published anywhere.</p>
+        {% endif %}
         <p class="note-src">{{ src('sicc-gc-2025-07') }}</p>
       </article>
       <article class="note">
@@ -48,7 +54,7 @@
         <p class="note-src">{{ src('caproasia-2025-07') }}, {{ src('mlaw-2025') }}</p>
       </article>
       <article class="note">
-        <h3>A year of golf at Warren costs about {{ sgd(warren_per_year) }}</h3>
+        <h3>{% if warren_per_year %}A year of golf at Warren costs about {{ sgd(warren_per_year) }}{% else %}A closing club's price is really a price per year{% endif %}</h3>
         <p>Warren asks {{ sgd(warren_ask) }} with {{ warren_years }} years of lease left. Changi, which runs to 2040, works out at about {{ sgd(changi_per_year) }} a year.</p>
         <p class="note-src">Fairway Bourse calculation from listings and the {{ src('mlaw-infographic-2025') }}</p>
       </article>

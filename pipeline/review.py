@@ -42,9 +42,9 @@ def split(new_events: list[dict], as_of: date) -> tuple[list[dict], list[dict]]:
         m0 = median(before)
         fresh = [e for e in evs if (as_of - date.fromisoformat(e["posted"])).days <= WINDOW]
         m1 = median(before + [e["price"] for e in fresh]) if fresh else m0
-        moved = abs(m1 - m0) / m0 > MAX_MOVE
+        moved = len(before) >= 3 and abs(m1 - m0) / m0 > MAX_MOVE
         for e in evs:
-            outlier = not (0.6 * m0 <= e["price"] <= 1.5 * m0)
+            outlier = len(before) >= 3 and not (0.6 * m0 <= e["price"] <= 1.5 * m0)
             (hold if moved or outlier else accept).append(e)
     if hold:
         with QUEUE.open("a") as f:

@@ -14,7 +14,7 @@ from datetime import date
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from ledger import append, load, verify  # noqa: E402
+from ledger import append, dedupe_key, load, verify  # noqa: E402
 from market import build_market  # noqa: E402
 from review import split  # noqa: E402
 
@@ -47,6 +47,10 @@ def main():
         except Exception as e:
             problems.append(f"Fee watch: {e}")
 
+    unique = {}
+    for e in collected:
+        unique.setdefault(dedupe_key(e), e)
+    collected = list(unique.values())
     accept, hold = split(collected, today)
     added = append(accept)
     assert verify(load()), "ledger hash chain is broken"

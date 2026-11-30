@@ -19,7 +19,7 @@ EVENTS = ROOT / "data" / "events.jsonl"
 GENESIS = "0" * 64
 HASHED_FIELDS = (
     "type", "class_uid", "club_id", "price", "currency", "posted", "observed",
-    "source_id", "source_url", "includes_transfer_fee", "detail", "count", "fee",
+    "source_id", "source_url", "listing_id", "includes_transfer_fee", "detail", "count", "fee",
 )
 
 
@@ -48,6 +48,8 @@ def verify(events: list[dict]) -> bool:
 
 
 def dedupe_key(e: dict) -> str:
+    if e.get("listing_id"):  # one advert, one entry per asking price (a price cut is a new entry)
+        return f"{e['type']}|{e['source_id']}|{e['listing_id']}|{e.get('price')}"
     return "|".join(str(e.get(k)) for k in ("type", "class_uid", "club_id", "price", "posted", "source_id", "detail"))
 
 

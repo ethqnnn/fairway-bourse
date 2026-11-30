@@ -122,13 +122,17 @@ def headline(cid):
 # ---------- FAQs ----------
 def home_faqs():
     priced = [c for c in MARKET["clubs"] if c["headline"]]
-    lo = min(priced, key=lambda c: c["headline"]["indicative"])
-    hi = max(priced, key=lambda c: c["headline"]["indicative"])
     fees = [k["transfer_fee"] for c in MARKET["clubs"] for k in c["classes"] if k["transfer_fee"]]
+    if priced:
+        lo = min(priced, key=lambda c: c["headline"]["indicative"])
+        hi = max(priced, key=lambda c: c["headline"]["indicative"])
+        cost = (f"As of {fmt_date(MARKET['as_of'])}, indicative asking prices run from {sgd(lo['headline']['indicative'])} at {lo['name']} "
+                f"to {sgd(hi['headline']['indicative'])} at {hi['name']}. ")
+    else:
+        cost = "This week's listings are still being collected. "
     return [
         {"q": "How much does a golf club membership cost in Singapore?",
-         "a": f"As of {fmt_date(MARKET['as_of'])}, indicative asking prices run from {sgd(lo['headline']['indicative'])} at {lo['name']} "
-              f"to {sgd(hi['headline']['indicative'])} at {hi['name']}. Clubs also charge a transfer fee, from {sgd(min(fees))} to {sgd(max(fees))} "
+         "a": cost + f"Clubs also charge a transfer fee, from {sgd(min(fees))} to {sgd(max(fees))} "
               f"for the memberships we track, plus a monthly subscription."},
         {"q": "Which Singapore golf courses are closing?",
          "a": "Warren Golf & Country Club (lease ends 31 Oct 2030) and Orchid Country Club (31 Dec 2030) will not have their leases renewed and the land is zoned for housing. "
@@ -240,10 +244,10 @@ def main():
         "path": "/", "section": "home",
         "jsonld": [ORG_LD, SITE_LD, DATASET_LD, faq_ld(home_q)],
     }, faqs=home_q, priced_clubs=len(priced), week_of=week_of.isoformat(),
-        sicc_ask=headline("sicc"), sicc_meeting_value=round(26 * headline("sicc"), -5),
+        sicc_ask=headline("sicc"), sicc_meeting_value=round(26 * headline("sicc"), -5) if headline("sicc") else None,
         tmcc_ask=headline("tmcc"),
-        warren_ask=headline("warren"), warren_years=warren["years_left"], warren_per_year=warren["headline"]["per_year"],
-        changi_ask=headline("changi"), changi_years=changi["years_left"], changi_per_year=changi["headline"]["per_year"]))
+        warren_ask=headline("warren"), warren_years=warren["years_left"], warren_per_year=(warren["headline"] or {}).get("per_year"),
+        changi_ask=headline("changi"), changi_years=changi["years_left"], changi_per_year=(changi["headline"] or {}).get("per_year")))
 
     for c in MARKET["clubs"]:
         h = c["headline"]

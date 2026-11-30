@@ -88,6 +88,10 @@ EVENTS_SEED = [
     ask("keppel", "FB-SG-KEPPEL-GOLF", 11000, ago(years=1)),
 ]
 
+# Hand-entered launch listings had no advert links, so the weekly run (which records each
+# advert's own link and ID) would double-count them. The live run now supplies all asks.
+EVENTS_SEED = [e for e in EVENTS_SEED if e["type"] != "ask"]
+
 if __name__ == "__main__":
     if load():
         raise SystemExit(f"{EVENTS} already has events; seed runs once.")

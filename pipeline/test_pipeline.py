@@ -28,5 +28,11 @@ a = to_events(raw[:1], SEEN, "x", mem); b = to_events([{**raw[0], "posted_ago": 
 assert a[0]["posted"] == b[0]["posted"]
 md = "Monday, 7 July 2025 ... (iv) 26 Applications for Transfer of Ordinary (Transferable) Membership (Local to Local) at a Transfer Fee of $50,000"
 assert parse(md) == {"count": 26, "meeting": "2025-07-07"}
+u1 = "https://www.carousell.sg/p/warren-golf-country-club-social-membership-1474723948/?t-id=AAA&t-tap_index=12"
+u2 = "https://www.carousell.sg/p/warren-golf-country-club-social-membership-1474723948/?t-id=BBB&t-tap_index=2"
+dup = to_events([{"title": "Warren Golf & Country Club Social Membership", "price_sgd": 3188, "posted_ago": "8 days ago", "url": u1},
+                 {"title": "Warren Golf & Country Club Social Membership", "price_sgd": 3188, "posted_ago": "8 days ago", "url": u2}], SEEN, "x", {})
+assert dup[0]["listing_id"] == "1474723948" and "?" not in dup[0]["source_url"]
+assert ledger.dedupe_key(dup[0]) == ledger.dedupe_key(dup[1])
 assert ledger.verify(ledger.load())
 print(f"all checks passed: {len(ev)} listings classified, 2 ignored (Malaysian club, S$1 placeholder)")
