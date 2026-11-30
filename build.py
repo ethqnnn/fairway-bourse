@@ -22,6 +22,7 @@ from pathlib import Path
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
 ROOT = Path(__file__).resolve().parent
+sys.path.insert(0, str(ROOT / "vendor"))  # bundled Jinja2, so hosts need no pip install
 sys.path.insert(0, str(ROOT / "pipeline"))
 from guilloche import rosette_svg, wave_band_data_uri  # noqa: E402
 from ledger import load as load_events  # noqa: E402

@@ -1,6 +1,6 @@
 {
   "framework": null,
-  "installCommand": "python3 -m pip install -r requirements.txt",
+  "installCommand": "echo 'Jinja2 is bundled in vendor/, nothing to install'",
   "buildCommand": "python3 build.py",
   "outputDirectory": "dist",
   "cleanUrls": true,
