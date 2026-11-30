@@ -1,0 +1,76 @@
+"""The weekly job. Run by GitHub Actions every Monday morning (Singapore time).
+
+1. Collect asking prices and transfer counts from each enabled source.
+2. Hold anything suspicious for review; append the rest to the hash-chained ledger.
+3. Check club fee pages for changes.
+4. Write data/weekly_report.md, a plain summary of what moved.
+The site rebuilds from the updated data on deploy.
+"""
+from __future__ import annotations
+
+import json
+import sys
+from datetime import date
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from ledger import append, load, verify  # noqa: E402
+from market import build_market  # noqa: E402
+from review import split  # noqa: E402
+
+ROOT = Path(__file__).resolve().parent.parent
+CONFIG = json.loads((ROOT / "data" / "sources.json").read_text())
+
+
+def main():
+    today = date.today()
+    before = {k["uid"]: k["indicative"] for c in build_market(today)["clubs"] for k in c["classes"]}
+    collected, problems = [], []
+
+    if CONFIG.get("carousell", {}).get("enabled"):
+        from sources import carousell
+        try:
+            collected += carousell.fetch(today)
+        except Exception as e:
+            problems.append(f"Carousell: {e}")
+    if CONFIG.get("sicc_transfers", {}).get("enabled"):
+        from sources import sicc_transfers
+        try:
+            collected += sicc_transfers.fetch(today)
+        except Exception as e:
+            problems.append(f"SICC transfers: {e}")
+    fee_changes = []
+    if CONFIG.get("fee_watch", {}).get("enabled"):
+        from sources import fee_watch
+        try:
+            fee_changes = fee_watch.check()
+        except Exception as e:
+            problems.append(f"Fee watch: {e}")
+
+    accept, hold = split(collected, today)
+    added = append(accept)
+    assert verify(load()), "ledger hash chain is broken"
+    after_market = build_market(today)
+    moves = []
+    for c in after_market["clubs"]:
+        for k in c["classes"]:
+            b, a = before.get(k["uid"]), k["indicative"]
+            if a and b and a != b:
+                moves.append(f"- {c['short']} {k['name'].lower()}: S${b:,.0f} to S${a:,.0f} ({(a - b) / b * 100:+.1f}%)")
+
+    lines = [f"# Weekly run, {today.isoformat()}", "",
+             f"New entries added to the record: {len(added)}. Held for review: {len(hold)}.", ""]
+    lines += ["## Price moves", ""] + (moves or ["- No indicative price changed."]) + [""]
+    if hold:
+        lines += ["## Held for review", ""] + [f"- {e['club_id']} {e.get('class_uid')}: S${e['price']:,} posted {e['posted']} ({e.get('source_url')})" for e in hold] + [""]
+    if fee_changes:
+        lines += ["## Fee pages to check", ""] + [f"- {f['club_id']}: {f['issue']} ({f['url']})" for f in fee_changes] + [""]
+    if problems:
+        lines += ["## Problems", ""] + [f"- {p}" for p in problems] + [""]
+    lines += [f"Chain head: `{after_market['chain_head']}`", f"Combined fingerprint (Merkle root): `{after_market['merkle_root']}`"]
+    (ROOT / "data" / "weekly_report.md").write_text("\n".join(lines) + "\n")
+    print("\n".join(lines))
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,5 @@
+{
+  "carousell": {"enabled": true, "note": "Public listings. Check Carousell's terms before relying on it long term."},
+  "sicc_transfers": {"enabled": true, "note": "SICC committee decisions: monthly approved transfer counts."},
+  "fee_watch": {"enabled": true, "note": "Flags changes on club fee pages for review."}
+}

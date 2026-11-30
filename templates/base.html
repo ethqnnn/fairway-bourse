@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en-SG">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ page.title }}</title>
+<meta name="description" content="{{ page.description }}">
+<link rel="canonical" href="{{ site.url }}{{ page.path }}">
+<link rel="alternate" hreflang="en-SG" href="{{ site.url }}{{ page.path }}">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<meta name="theme-color" content="#0F3D35">
+{% if site.google_site_verification %}<meta name="google-site-verification" content="{{ site.google_site_verification }}">{% endif %}
+{% if site.bing_site_verification %}<meta name="msvalidate.01" content="{{ site.bing_site_verification }}">{% endif %}
+<meta property="og:type" content="{{ page.og_type or 'website' }}">
+<meta property="og:site_name" content="{{ site.name }}">
+<meta property="og:title" content="{{ page.title }}">
+<meta property="og:description" content="{{ page.description }}">
+<meta property="og:url" content="{{ site.url }}{{ page.path }}">
+<meta property="og:locale" content="en_SG">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="{{ page.title }}">
+<meta name="twitter:description" content="{{ page.description }}">
+<meta name="dcterms.modified" content="{{ market.as_of }}">
+<link rel="icon" href="{{ u('/favicon.svg') }}" type="image/svg+xml">
+<link rel="preload" href="{{ u('/static/fonts/bodoni-moda.woff2') }}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ u('/static/fonts/schibsted-grotesk.woff2') }}" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{ u('/static/css/site.css') }}">
+<link rel="alternate" type="application/json" title="Market data" href="{{ u('/data/market.json') }}">
+{% for block in page.jsonld %}<script type="application/ld+json">{{ block | tojson }}</script>
+{% endfor %}
+</head>
+<body{% if page.club %} style="--club:{{ page.club.ink }}"{% endif %}>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <a class="wordmark" href="{{ u('/') }}" aria-label="{{ site.name }} home">{{ rosette_mark | safe }}<span>{{ site.name }}</span></a>
+  <nav aria-label="Main">
+    <a href="{{ u('/clubs/') }}"{% if page.section == 'clubs' %} aria-current="page"{% endif %}>Clubs</a>
+    <a href="{{ u('/value/') }}"{% if page.section == 'value' %} aria-current="page"{% endif %}>Value a membership</a>
+    <a href="{{ u('/leases/') }}"{% if page.section == 'leases' %} aria-current="page"{% endif %}>Lease expiry</a>
+    <a href="{{ u('/method/') }}"{% if page.section == 'method' %} aria-current="page"{% endif %}>How we measure</a>
+    <a class="nav-cta" href="{{ u('/report-a-sale/') }}">Report a sale</a>
+  </nav>
+</header>
+<main id="main">
+{% block main %}{% endblock %}
+</main>
+<footer class="foot">
+  <div class="foot-grid">
+    <div>
+      <p class="foot-name">{{ site.name }}</p>
+      <p>{{ site.tagline }}. Prices are asking prices from public listings unless marked as sold. They are a guide, not an offer or a valuation for lending.</p>
+      <p class="foot-ledger">The record holds {{ market.event_count }} entries. Latest fingerprint <code>{{ market.chain_head[:16] }}</code>. <a href="{{ u('/data/') }}">Open data and ledger</a></p>
+    </div>
+    <div>
+      <p class="foot-h">Clubs</p>
+      <ul>{% for c in market.clubs %}<li><a href="{{ u('/clubs/' ~ c.id ~ '/') }}">{{ c.short }}</a></li>{% endfor %}</ul>
+    </div>
+    <div>
+      <p class="foot-h">Use the index</p>
+      <ul>
+        <li><a href="{{ u('/value/') }}">Value a membership</a></li>
+        <li><a href="{{ u('/report-a-sale/') }}">Report a sale price</a></li>
+        <li><a href="{{ u('/brokers/') }}">For brokers</a></li>
+        <li><a href="{{ u('/leases/') }}">Golf lease expiry dates</a></li>
+        <li><a href="{{ u('/method/') }}">How we measure</a></li>
+        <li><a href="{{ u('/data/') }}">Open data</a></li>
+      </ul>
+    </div>
+  </div>
+  <p class="foot-small">Updated {{ fmt_date(market.as_of) }}. Not affiliated with any club. Club names belong to their clubs.</p>
+</footer>
+<script>window.FI_CONFIG={{ public_config | tojson }};</script>
+<script src="{{ u('/static/js/app.js') }}" defer></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

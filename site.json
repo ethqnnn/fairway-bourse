@@ -1,0 +1,14 @@
+{
+  "name": "Fairway Bourse",
+  "tagline": "Singapore golf membership prices, checked every week",
+  "url": "https://fairway-bourse.vercel.app",
+  "locale": "en-SG",
+  "contact_email": "",
+  "supabase_url": "",
+  "supabase_anon_key": "",
+  "indexnow_key": "5b0f3e2a9c7d4e61a8f2c4d6e8b1a3c5",
+  "data_licence": "CC BY 4.0",
+  "data_licence_url": "https://creativecommons.org/licenses/by/4.0/",
+  "google_site_verification": "",
+  "bing_site_verification": ""
+}

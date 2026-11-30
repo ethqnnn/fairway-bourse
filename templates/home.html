@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+{% from "macros.html" import board, runway, value_tool, sgd, src with context %}
+{% block main %}
+<section class="mast">
+  <div class="mast-inner">
+    <div class="mast-title">
+      <h1>What Singapore golf memberships are asking this week</h1>
+      <div>
+        <span class="mast-date">Week of {{ fmt_date(week_of) }}</span>
+        <p>Indicative prices for {{ priced_clubs }} private clubs, from {{ market.listing_count }} public listings posted in the last six months. Updated every Monday.</p>
+      </div>
+    </div>
+    <div class="cert">
+      <div class="cert-head">
+        <p class="cert-title">Register of transferable memberships</p>
+        <p class="cert-meta">Sorted by indicative asking price</p>
+        <div class="cert-seal">{{ seal | safe }}</div>
+      </div>
+      {{ board(market.clubs) }}
+      <div class="cert-foot"><span>Asking prices are what sellers want, not what buyers paid.</span><a href="{{ u('/method/') }}">How we measure</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="value" aria-labelledby="value-h">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="value-h">Value a membership</h2>
+      <p>The going price, what the transfer fee adds, and the golf the lease still covers.</p>
+    </div>
+    {{ value_tool(market.clubs) }}
+  </div>
+</section>
+
+<section class="band band-rule" aria-labelledby="notes-h">
+  <div class="wrap">
+    <h2 id="notes-h" class="section-head">What the numbers say</h2>
+    <div class="notes">
+      <article class="note note-lead">
+        <p class="note-fig"><span class="cur">S$</span>{{ sgd_short(sicc_meeting_value)[2:] }}</p>
+        <h3>of SICC memberships approved for transfer at one committee meeting</h3>
+        <p>SICC's committee approved 26 local ordinary transfers on 7 July 2025, plus 11 family and foreign transfers. Valued at this week's indicative ask of {{ sgd(sicc_ask) }}, that one meeting moved about {{ sgd(sicc_meeting_value) }} of memberships. These titles trade every month; the prices just aren't published anywhere.</p>
+        <p class="note-src">{{ src('sicc-gc-2025-07') }}</p>
+      </article>
+      <article class="note">
+        <h3>Tanah Merah asks sit below last year's reported price</h3>
+        <p>Listings ask {{ sgd(tmcc_ask) }}, against S$208,000 reported in July 2025. That same month the government said the Garden course lease ends in 2035.</p>
+        <p class="note-src">{{ src('caproasia-2025-07') }}, {{ src('mlaw-2025') }}</p>
+      </article>
+      <article class="note">
+        <h3>A year of golf at Warren costs about {{ sgd(warren_per_year) }}</h3>
+        <p>Warren asks {{ sgd(warren_ask) }} with {{ warren_years }} years of lease left. Changi, which runs to 2040, works out at about {{ sgd(changi_per_year) }} a year.</p>
+        <p class="note-src">Fairway Bourse calculation from listings and the {{ src('mlaw-infographic-2025') }}</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band band-rule" aria-labelledby="lease-h">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="lease-h">Five private courses leave their clubs by 2035</h2>
+      <p><a href="{{ u('/leases/') }}">Every course and lease date</a></p>
+    </div>
+    <p class="lede">Warren, Orchid, Keppel's Sime course and SICC's Bukit course lose their land at the end of 2030. Tanah Merah's Garden course follows in 2035. A membership is only worth the golf it can still buy.</p>
+    {{ runway(market.clubs, market.as_of) }}
+  </div>
+</section>
+
+<section class="band band-tight" aria-label="Report a sale or join as a broker">
+  <div class="wrap callout">
+    <div>
+      <h2>Sold one recently?</h2>
+      <p>Every sale price reported here makes the index sharper for every owner, including you. Names and membership numbers are never published.</p>
+      <a class="btn" href="{{ u('/report-a-sale/') }}">Report a sale price</a>
+    </div>
+    <div>
+      <h2>Brokers</h2>
+      <p>Listings you bring carry your name, and enquiries go straight to you. We take no commission on your deals.</p>
+      <a class="btn btn-quiet" href="{{ u('/brokers/') }}">Claim your broker profile</a>
+    </div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="faq-h">
+  <div class="wrap narrow">
+    <h2 id="faq-h">Questions</h2>
+    {% for q in faqs %}
+    <details class="faq"{% if loop.first %} open{% endif %}><summary>{{ q.q }}</summary><p>{{ q.a }}</p></details>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}<script type="application/json" id="market-data">{{ tool_data | tojson }}</script>{% endblock %}

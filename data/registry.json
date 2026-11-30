@@ -1,0 +1,459 @@
+{
+  "_about": "The register. Every club and membership class has a permanent ID (uid) that never changes. Prices and transfers are logged against these IDs in events.jsonl. When memberships are tokenized, each token points at a class uid plus a membership serial.",
+  "sources": {
+    "mlaw-2025": {
+      "title": "MinLaw: Updates on golf course sites with leases expiring in the next 10 years",
+      "url": "https://www.mlaw.gov.sg/updates-on-the-use-of-golf-course-sites-with-leases-expiring-in-the-next-10-years/",
+      "published": "2025-07-07",
+      "publisher": "Ministry of Law"
+    },
+    "mlaw-infographic-2025": {
+      "title": "MinLaw: Infographic on golf course leases (2025)",
+      "url": "https://www.mlaw.gov.sg/files/news/press-releases/Infographic_on_golf_course_leases__2025_.pdf",
+      "published": "2025-07-07",
+      "publisher": "Ministry of Law infographic"
+    },
+    "sicc-gc-2025-07": {
+      "title": "SICC General Committee: summary of key decisions, meeting of 7 July 2025",
+      "url": "https://www.sicc.org.sg/websites/Club/202509/Signed_Summary_of_Key_Decisions.pdf",
+      "published": "2025-07-07",
+      "publisher": "The Singapore Island Country Club"
+    },
+    "sentosa-membership": {
+      "title": "Sentosa Golf Club: Membership",
+      "url": "https://www.sentosagolf.com/membership/",
+      "published": null,
+      "accessed": "2026-11-26",
+      "publisher": "Sentosa Golf Club"
+    },
+    "orchid-membership": {
+      "title": "Orchid Country Club: Membership",
+      "url": "https://www.orchidclub.com/membership",
+      "published": null,
+      "accessed": "2026-11-26",
+      "publisher": "Orchid Country Club"
+    },
+    "singsaver-2025": {
+      "title": "SingSaver: Golf club memberships in Singapore",
+      "url": "https://www.singsaver.com.sg/personal-finance/blog/golf-club-membership-singapore",
+      "published": "2025-01-20",
+      "publisher": "SingSaver"
+    },
+    "cna-2025-01": {
+      "title": "CNA: SICC members upset over proposed 'second-class membership'",
+      "url": "https://www.channelnewsasia.com/singapore/singapore-island-country-club-members-upset-over-new-lower-tier-social-membership-dilute-prestige-pricing-4862121",
+      "published": "2025-01-16",
+      "publisher": "CNA"
+    },
+    "caproasia-2025-07": {
+      "title": "Caproasia: Singapore's most expensive golf club memberships",
+      "url": "https://www.caproasia.com/?p=55814",
+      "published": "2025-07-11",
+      "publisher": "Caproasia"
+    },
+    "carousell": {
+      "title": "Carousell Singapore: public membership listings",
+      "url": "https://www.carousell.sg/search/golf%20club%20membership",
+      "published": null,
+      "publisher": "Carousell",
+      "kind": "listing"
+    },
+    "yahoo-golf-housing": {
+      "title": "Yahoo Finance Singapore: Will more golf courses get redeveloped for housing?",
+      "url": "https://sg.finance.yahoo.com/news/more-golf-courses-redeveloped-housing-092638788.html",
+      "published": null,
+      "publisher": "Yahoo Finance Singapore"
+    },
+    "sicc-gc": {
+      "title": "SICC General Committee: summaries of key decisions",
+      "url": "https://www.sicc.org.sg",
+      "published": null,
+      "publisher": "The Singapore Island Country Club"
+    }
+  },
+  "clubs": [
+    {
+      "id": "sicc",
+      "name": "Singapore Island Country Club",
+      "short": "SICC",
+      "ink": "#12463D",
+      "website": "https://www.sicc.org.sg",
+      "address": "180 Island Club Road, Singapore 578774",
+      "courses": [
+        {
+          "name": "Island",
+          "lease_end": "2040-12-31",
+          "status": "runs to 2040",
+          "source": "mlaw-infographic-2025"
+        },
+        {
+          "name": "Bukit",
+          "lease_end": "2030-12-31",
+          "status": "not renewed; becomes a public course",
+          "source": "mlaw-2025"
+        }
+      ],
+      "notes": [
+        {
+          "text": "SICC's General Committee approved 26 local-to-local ordinary transfers, 1 foreign-to-foreign transfer, 6 transfers to children and 4 transmissions on death at its meeting of 7 July 2025.",
+          "source": "sicc-gc-2025-07"
+        },
+        {
+          "text": "CNA reported in January 2025 that SICC had close to 7,800 principal members and that ordinary memberships commonly list between S$300,000 and S$400,000.",
+          "source": "cna-2025-01"
+        }
+      ],
+      "classes": [
+        {
+          "uid": "FB-SG-SICC-ORD-L",
+          "name": "Ordinary, local",
+          "residency": "local",
+          "holder": "individual",
+          "transferable": true,
+          "transfer_fee": 50000,
+          "transfer_fee_source": "sicc-gc-2025-07",
+          "transfer_fee_note": "Local to local",
+          "subscription": 180,
+          "subscription_source": "singsaver-2025"
+        },
+        {
+          "uid": "FB-SG-SICC-ORD-F",
+          "name": "Ordinary, foreign",
+          "residency": "foreign",
+          "holder": "individual",
+          "transferable": true,
+          "transfer_fee": 80000,
+          "transfer_fee_source": "sicc-gc-2025-07",
+          "transfer_fee_note": "Foreign to foreign",
+          "subscription": 180,
+          "subscription_source": "singsaver-2025"
+        }
+      ]
+    },
+    {
+      "id": "sentosa",
+      "name": "Sentosa Golf Club",
+      "short": "Sentosa",
+      "ink": "#22406F",
+      "website": "https://www.sentosagolf.com",
+      "address": null,
+      "courses": [
+        {
+          "name": "Tanjong",
+          "lease_end": "2040-12-31",
+          "status": "runs to 2040",
+          "source": "mlaw-infographic-2025"
+        },
+        {
+          "name": "Serapong",
+          "lease_end": "2040-12-31",
+          "status": "renewal to 2040 offered in 2025",
+          "source": "mlaw-2025"
+        }
+      ],
+      "notes": [
+        {
+          "text": "The club has closed new ordinary and corporate applications; it says these memberships can still be bought on the open market.",
+          "source": "sentosa-membership"
+        }
+      ],
+      "classes": [
+        {
+          "uid": "FB-SG-SENTOSA-ORD-L",
+          "name": "Ordinary, local",
+          "residency": "local",
+          "holder": "individual",
+          "transferable": true,
+          "transfer_fee": 80000,
+          "transfer_fee_source": "sentosa-membership",
+          "subscription": 250,
+          "subscription_source": "sentosa-membership"
+        },
+        {
+          "uid": "FB-SG-SENTOSA-ORD-F",
+          "name": "Ordinary, foreign",
+          "residency": "foreign",
+          "holder": "individual",
+          "transferable": true,
+          "transfer_fee": 130000,
+          "transfer_fee_source": "sentosa-membership",
+          "subscription": 250,
+          "subscription_source": "sentosa-membership"
+        },
+        {
+          "uid": "FB-SG-SENTOSA-CORP-L",
+          "name": "Corporate, two nominees",
+          "residency": "local",
+          "holder": "corporate",
+          "transferable": true,
+          "transfer_fee": 150000,
+          "transfer_fee_source": "sentosa-membership",
+          "transfer_fee_note": "S$260,000 for foreign corporations; S$30,000 per nominee registration",
+          "subscription": 250,
+          "subscription_source": "sentosa-membership",
+          "subscription_note": "per nominee"
+        }
+      ]
+    },
+    {
+      "id": "tmcc",
+      "name": "Tanah Merah Country Club",
+      "short": "Tanah Merah",
+      "ink": "#6A3B22",
+      "website": "https://www.tmcc.org.sg",
+      "address": "1 Tanah Merah Coast Road, Singapore 498722",
+      "courses": [
+        {
+          "name": "Tampines",
+          "lease_end": "2040-12-31",
+          "status": "runs to 2040",
+          "source": "mlaw-infographic-2025"
+        },
+        {
+          "name": "Garden",
+          "lease_end": "2035-12-31",
+          "status": "not renewed; land studied for airport-related use",
+          "source": "mlaw-2025"
+        }
+      ],
+      "notes": [
+        {
+          "text": "Caproasia reported a local membership price of S$208,000 in July 2025. Current listings ask less.",
+          "source": "caproasia-2025-07"
+        }
+      ],
+      "classes": [
+        {
+          "uid": "FB-SG-TMCC-ORD-L",
+          "name": "Ordinary, local",
+          "residency": "local",
+          "holder": "individual",
+          "transferable": true,
+          "transfer_fee": 32400,
+          "transfer_fee_source": "singsaver-2025",
+          "subscription": 216,
+          "subscription_source": "singsaver-2025"
+        }
+      ]
+    },
+    {
+      "id": "laguna",
+      "name": "Laguna National Golf Resort Club",
+      "short": "Laguna National",
+      "ink": "#2D5A66",
+      "website": null,
+      "address": "11 Laguna Golf Green, Singapore 488047",
+      "courses": [
+        {
+          "name": "Classic and Masters",
+          "lease_end": "2040-12-15",
+          "status": "runs to 15 Dec 2040",
+          "source": "mlaw-infographic-2025"
+        }
+      ],
+      "notes": [
+        {
+          "text": "Laguna memberships are sold in day bands. Weekday memberships trade well below all-days memberships.",
+          "source": "carousell"
+        }
+      ],
+      "classes": [
+        {
+          "uid": "FB-SG-LAGUNA-FULL",
+          "name": "Full, all days",
+          "residency": "local",
+          "holder": "individual",
+          "transferable": true,
+          "transfer_fee": null,
+          "subscription": null
+        },
+        {
+          "uid": "FB-SG-LAGUNA-WKDY",
+          "name": "Weekday",
+          "residency": "local",
+          "holder": "individual",
+          "transferable": true,
+          "transfer_fee": null,
+          "subscription": null
+        }
+      ]
+    },
+    {
+      "id": "seletar",
+      "name": "Seletar Country Club",
+      "short": "Seletar",
+      "ink": "#4E3563",
+      "website": "https://www.seletarclub.org.sg",
+      "address": "101 Seletar Club Road, Singapore 798273",
+      "courses": [
+        {
+          "name": "Seletar",
+          "lease_end": "2040-12-31",
+          "status": "runs to 2040",
+          "source": "mlaw-infographic-2025"
+        }
+      ],
+      "notes": [],
+      "classes": [
+        {
+          "uid": "FB-SG-SELETAR-ORD-L",
+          "name": "Ordinary, local",
+          "residency": "local",
+          "holder": "individual",
+          "transferable": true,
+          "transfer_fee": 21600,
+          "transfer_fee_source": "singsaver-2025",
+          "subscription": 172.8,
+          "subscription_source": "singsaver-2025"
+        },
+        {
+          "uid": "FB-SG-SELETAR-ORD-F",
+          "name": "Ordinary, foreign",
+          "residency": "foreign",
+          "holder": "individual",
+          "transferable": true,
+          "transfer_fee": 32400,
+          "transfer_fee_source": "singsaver-2025",
+          "transfer_fee_note": "Plus an S$81,000 entrance fee for foreign members",
+          "subscription": 172.8,
+          "subscription_source": "singsaver-2025"
+        }
+      ]
+    },
+    {
+      "id": "orchid",
+      "name": "Orchid Country Club",
+      "short": "Orchid",
+      "ink": "#7A2E4D",
+      "website": "https://www.orchidclub.com",
+      "address": null,
+      "courses": [
+        {
+          "name": "Orchid",
+          "lease_end": "2030-12-31",
+          "status": "not renewed; land zoned for housing",
+          "source": "mlaw-2025"
+        }
+      ],
+      "notes": [
+        {
+          "text": "The club's rules ask buyer and seller to agree whether the price includes the transfer fee. The General Committee approves every transfer.",
+          "source": "orchid-membership"
+        }
+      ],
+      "classes": [
+        {
+          "uid": "FB-SG-ORCHID-GOLD-L",
+          "name": "Individual golfing (gold)",
+          "residency": "local",
+          "holder": "individual",
+          "transferable": true,
+          "transfer_fee": 10900,
+          "transfer_fee_source": "orchid-membership",
+          "subscription": 186.58,
+          "subscription_source": "orchid-membership"
+        }
+      ]
+    },
+    {
+      "id": "warren",
+      "name": "Warren Golf & Country Club",
+      "short": "Warren",
+      "ink": "#5C4938",
+      "website": null,
+      "address": null,
+      "courses": [
+        {
+          "name": "Warren",
+          "lease_end": "2030-10-31",
+          "status": "not renewed; land zoned for housing",
+          "source": "mlaw-2025"
+        }
+      ],
+      "notes": [],
+      "classes": [
+        {
+          "uid": "FB-SG-WARREN-GOLF",
+          "name": "Golfing",
+          "residency": "local",
+          "holder": "individual",
+          "transferable": true,
+          "transfer_fee": 10800,
+          "transfer_fee_source": "singsaver-2025",
+          "subscription": null
+        },
+        {
+          "uid": "FB-SG-WARREN-SOC",
+          "name": "Social",
+          "residency": "local",
+          "holder": "individual",
+          "transferable": true,
+          "transfer_fee": null,
+          "subscription": null
+        }
+      ]
+    },
+    {
+      "id": "changi",
+      "name": "Changi Golf Club",
+      "short": "Changi",
+      "ink": "#7A5B13",
+      "website": "https://www.changigolfclub.org.sg",
+      "address": "20 Netheravon Road, Singapore 508505",
+      "courses": [
+        {
+          "name": "Changi",
+          "lease_end": "2040-12-31",
+          "status": "runs to 2040",
+          "source": "mlaw-infographic-2025"
+        }
+      ],
+      "notes": [],
+      "classes": [
+        {
+          "uid": "FB-SG-CHANGI-FULL",
+          "name": "Full golfing",
+          "residency": "local",
+          "holder": "individual",
+          "transferable": true,
+          "transfer_fee": 4320,
+          "transfer_fee_source": "singsaver-2025",
+          "subscription": null
+        }
+      ]
+    },
+    {
+      "id": "keppel",
+      "name": "Keppel Club",
+      "short": "Keppel",
+      "ink": "#3D4D2B",
+      "website": "https://www.keppelclub.com.sg",
+      "address": null,
+      "courses": [
+        {
+          "name": "Sime",
+          "lease_end": "2030-12-31",
+          "status": "not renewed; becomes a public course",
+          "source": "mlaw-2025"
+        }
+      ],
+      "notes": [
+        {
+          "text": "Keppel Club's original Bukit Chermin lease ran out in 2022, after a six-month extension to let it move to SICC's former Sime course.",
+          "source": "yahoo-golf-housing"
+        }
+      ],
+      "classes": [
+        {
+          "uid": "FB-SG-KEPPEL-GOLF",
+          "name": "Full golfing",
+          "residency": "local",
+          "holder": "individual",
+          "transferable": true,
+          "transfer_fee": null,
+          "subscription": null
+        }
+      ]
+    }
+  ]
+}

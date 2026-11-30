@@ -1,0 +1,70 @@
+# Fairway Bourse
+
+Weekly indicative prices for Singapore's transferable golf club memberships, with transfer fees, lease dates and a tamper-evident record of every figure.
+
+## What's in here
+
+| Path | What it does |
+|---|---|
+| `data/registry.json` | The register: clubs, courses, lease dates, membership classes with permanent IDs, fees, and every source |
+| `data/events.jsonl` | The record: every price, sale and transfer count, hash-chained |
+| `data/sources.json` | Switch each data source on or off |
+| `pipeline/` | Weekly collection, review rules, the ledger, valuation maths, rosette generator |
+| `build.py` | Builds the site into `dist/` (`--preview` builds a self-contained copy) |
+| `templates/`, `static/` | Pages, styles, script, self-hosted fonts |
+| `supabase/schema.sql` | Database for owner sign-ups, sale reports and broker claims |
+| `.github/workflows/weekly.yml` | Runs every Monday 09:17 SGT |
+| `DESIGN.md` | The design system and why it looks the way it does |
+
+## Go live (about an hour)
+
+1. **Domain.** Buy one (e.g. `fairwaybourse.com` from a `.sg` registrar). Put it in `site.json` under `url`.
+2. **GitHub.** Create a private repo and push this folder.
+3. **Vercel.** Import the repo. It reads `vercel.json` and builds automatically. Add your domain.
+4. **Firecrawl.** In GitHub: Settings, Secrets, Actions, add `FIRECRAWL_API_KEY`. The weekly run uses roughly 100 to 150 credits.
+5. **Supabase.** Create a project, run `supabase/schema.sql` in the SQL editor, then copy the project URL and the anon (public) key into `site.json`. The forms start saving straight away. The public key can only insert rows, never read them.
+6. **Run it once.** GitHub, Actions, Weekly prices, Run workflow.
+
+## Get found (Google, Bing and AI assistants)
+
+Already built in:
+- One page per club, titled the way people search ("SICC membership price Nov 2026: S$358,000").
+- Every figure is plain HTML, readable without JavaScript.
+- Structured data: Organization, WebSite, Dataset, FAQPage, BreadcrumbList, GolfCourse and Product with AggregateOffer.
+- `sitemap.xml`, `robots.txt` that welcomes AI crawlers (GPTBot, ClaudeBot, PerplexityBot, Google-Extended and others), and `llms.txt` with this week's prices in plain text for AI assistants.
+- Open data under CC BY 4.0 (`/data/`). Free reuse with credit is how you earn citations and links.
+- IndexNow pings after every weekly update, so Bing (which also feeds ChatGPT search and Copilot) picks up new prices within hours.
+
+You do once, after the domain is live:
+1. **Google Search Console:** add the domain, verify by DNS, submit `/sitemap.xml`.
+2. **Bing Webmaster Tools:** import from Search Console in one click, submit the sitemap.
+3. **Press:** the lease-closure page and the SICC transfer numbers are newsworthy. Send them to CNA, The Straits Times, The Edge Singapore and The Peak. One citation from a news site does more than any amount of on-page work.
+4. **Golf communities:** post the weekly board in Singapore golf Facebook groups and on Reddit (r/singapore, r/golf), linking to the club pages.
+
+## Weekly routine
+
+The workflow commits `data/weekly_report.md`: what moved, what was held for review, and any club fee page that changed.
+
+- **Held for review:** open `data/review.jsonl`, delete anything wrong, then run `python pipeline/approve.py`.
+- **Fee page changed:** read the club's page and update `data/registry.json`.
+
+## The path to tokenized titles
+
+Built from day 1:
+- Every membership class has a permanent ID (`FB-SG-SICC-ORD-L`) that never changes.
+- Every figure is an append-only, hash-chained event. Changing history breaks the chain (`pipeline/ledger.py`).
+- Each build publishes the chain head and a Merkle root (a single fingerprint of the whole record) in `/data/ledger.json`.
+- Each class has a guilloché rosette generated from its ID, ready to be the token's face.
+- `supabase/schema.sql` has a `memberships` table with token columns, waiting.
+
+Next steps when trading starts:
+1. **Anchor the weekly Merkle root on Base.** One cheap transaction a week proves the record existed unaltered on that date.
+2. **Mint one token per membership traded through you**, holding the class ID and a hash of the membership number. Keep users' wallets invisible.
+3. **Only whole memberships.** Never sell fractions: fractions turn a membership into an investment product that needs a licence.
+
+## Honest limits
+
+- Prices are **asking** prices. Sold prices reported through the site will lead the index as they arrive.
+- Some listings don't state the membership type. Those are shown on the club page as "Type not stated" and are not counted.
+- Carousell is currently the main listing source. Read Carousell's terms before relying on it long term. If needed, switch it off in `data/sources.json` and rely on direct submissions.
+- `site.json` uses placeholder values for the domain and contact email. Replace them before launch.

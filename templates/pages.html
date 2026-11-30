@@ -1,0 +1,140 @@
+{% extends "base.html" %}
+{% from "macros.html" import board, runway, value_tool, track_form, sgd, src with context %}
+{% block main %}
+<section class="page-head">
+  <div class="wrap">
+    <h1>{{ page.h1 }}</h1>
+    {% if page.lede %}<p class="lede">{{ page.lede }}</p>{% endif %}
+  </div>
+</section>
+
+{% if page.kind == 'clubs' %}
+<section class="band"><div class="wrap">
+  <div class="cert">{{ board(market.clubs) }}</div>
+  <p class="fineprint">Not listed yet: National Service Resort &amp; Country Club and Sembawang Country Club, whose memberships are not openly traded, and social clubs without golf. Ask us to add a club by reporting a sale.</p>
+</div></section>
+
+{% elif page.kind == 'value' %}
+<section class="band"><div class="wrap">
+  {{ value_tool(market.clubs) }}
+</div></section>
+<section class="band band-rule"><div class="wrap two">
+  {{ track_form('vf') }}
+  <div>
+    <h2>How this figure is worked out</h2>
+    <p>The indicative price is the median asking price of listings posted in the last six months. The transfer fee is the club's published fee. Lease left uses the club's longest-running course lease. Price per lease year divides the price by those years, which makes closing and long-lease clubs comparable.</p>
+    <p><a href="{{ u('/method/') }}">Full method</a></p>
+  </div>
+</div></section>
+
+{% elif page.kind == 'leases' %}
+<section class="band"><div class="wrap">
+  {{ runway(market.clubs, market.as_of) }}
+</div></section>
+<section class="band band-rule"><div class="wrap">
+  <h2>Every course and its lease</h2>
+  <table class="tbl stack">
+    <thead><tr><th scope="col">Club</th><th scope="col">Course</th><th scope="col">Lease ends</th><th scope="col">What happens</th></tr></thead>
+    <tbody>
+    {% for c in market.clubs | sort(attribute='lease_first') %}{% for co in c.courses %}
+      <tr{% if 'not renewed' in co.status %} class="warn-row"{% endif %}><td><a href="{{ u('/clubs/' ~ c.id ~ '/') }}">{{ c.name }}</a></td><td>{{ co.name }}</td><td>{{ fmt_date(co.lease_end) }}</td><td>{{ co.status[:1] | upper }}{{ co.status[1:] }}</td></tr>
+    {% endfor %}{% endfor %}
+      <tr><td>Mandai Executive Golf Course (public)</td><td>Nine holes</td><td>31 Dec 2026</td><td>Not renewed; becomes a Ministry of Education outdoor learning centre</td></tr>
+    </tbody>
+  </table>
+  <p class="fineprint">Sources: {{ src('mlaw-2025') }}; {{ src('mlaw-infographic-2025') }}. Sembawang Country Club runs on MINDEF land under a licence with no lease date.</p>
+</div></section>
+<section class="band band-rule"><div class="wrap narrow">
+  <h2>What it means for a membership</h2>
+  <p>A transferable membership gives you the right to use a club for as long as the club holds its land. When a lease will not be renewed, every year that passes takes value out of the membership. Clubs set their own rules for what happens to members at the end, so ask yours directly before you buy or sell.</p>
+  <p>To compare clubs fairly, look at the price per year of lease left. It's on every club page and in the valuation tool.</p>
+</div></section>
+
+{% elif page.kind == 'method' %}
+<section class="band"><div class="wrap narrow prose">
+  <h2>Where prices come from</h2>
+  <p>Each week we collect asking prices from public listings, currently Carousell, and the clubs' own published fees and transfer records. We store the club, the membership type, the price, the date it was posted and the source. We never store or publish sellers' names or numbers.</p>
+  <h2>The indicative price</h2>
+  <p>For each membership type, the indicative price is the median of asking prices posted in the last {{ market.window_days }} days. The median ignores one unusually high or low listing. Listings older than that stay on the club page for the record but are not counted.</p>
+  <h2>Asking, reported and sold</h2>
+  <p>An asking price is what a seller wants. A reported price comes from a press report. A sold price is what a buyer paid, reported to us by a buyer, seller or broker. As sold prices come in, they will lead the index and asking prices will become a secondary guide.</p>
+  <h2>Checks before anything is published</h2>
+  <p>If a new figure would move a membership's indicative price by more than 20% in a week, or is far from the current price (below 60% or above 150% of it), it is held for review instead of going live. Duplicate listings are counted once.</p>
+  <h2>A record nobody can quietly edit</h2>
+  <p>Every price, fee and transfer count is an entry in an append-only record. Each entry carries a fingerprint (a SHA-256 hash) that covers its contents and the entry before it, so changing any past figure breaks every fingerprint after it. Each week we publish the latest fingerprint and a combined fingerprint of the whole record. That is the foundation for digital ownership titles later.</p>
+  <p>This week: {{ market.event_count }} entries, latest fingerprint <code>{{ market.chain_head }}</code>, combined <code>{{ market.merkle_root }}</code>.</p>
+  <h2>What this is not</h2>
+  <p>The index is a guide to the market, not a valuation for lending, tax or probate, and not an offer to buy or sell. Clubs approve every transfer and set their own fees.</p>
+</div></section>
+
+{% elif page.kind == 'report' %}
+<section class="band"><div class="wrap two">
+  <form class="form panel panel-pad" data-form="sale_reports" novalidate>
+    <label for="rs-club">Club</label>
+    <select id="rs-club" name="club_id" required>{% for c in market.clubs %}<option value="{{ c.id }}">{{ c.name }}</option>{% endfor %}</select>
+    <label for="rs-class">Membership</label>
+    <select id="rs-class" name="class_uid" required></select>
+    <label for="rs-price">Price paid (S$)</label>
+    <input id="rs-price" name="price" type="number" inputmode="numeric" min="100" step="1" required>
+    <fieldset class="seg"><legend>Does that include the transfer fee?</legend>
+      <div class="seg-opts">
+      <label><input type="radio" name="includes_transfer_fee" value="true">Yes</label>
+      <label><input type="radio" name="includes_transfer_fee" value="false" checked>No</label>
+      <label><input type="radio" name="includes_transfer_fee" value="unknown">Not sure</label>
+      </div>
+    </fieldset>
+    <label for="rs-date">Month the club approved the transfer</label>
+    <input id="rs-date" name="sold_month" type="month" required>
+    <label for="rs-role">You were the</label>
+    <select id="rs-role" name="role"><option value="seller">Seller</option><option value="buyer">Buyer</option><option value="broker">Broker</option></select>
+    <label for="rs-email">Email, so we can confirm (never published)</label>
+    <input id="rs-email" name="email" type="email" autocomplete="email">
+    <button class="btn" type="submit">Send sale price</button>
+    <p class="form-msg" role="status"></p>
+  </form>
+  <div>
+    <h2>What happens next</h2>
+    <p>We check the figure against the club's transfer records and other reports, then add it to the record as a sold price with the month only. Your name, email and the membership number are never published.</p>
+    <p>Reported sales are what turn an asking-price guide into a real price index. Thank you.</p>
+  </div>
+</div></section>
+
+{% elif page.kind == 'brokers' %}
+<section class="band"><div class="wrap two">
+  <div class="prose">
+    <h2>What you get</h2>
+    <p>A verified profile with the clubs you cover. Your name on every listing that comes from you, with enquiries sent straight to you. The weekly index in your inbox before it goes public.</p>
+    <h2>What we don't do</h2>
+    <p>We don't take commission on your deals or contact your clients. Revenue comes from optional featured listings.</p>
+    <h2>Founding brokers</h2>
+    <p>The first brokers to join keep the lowest listing fees for as long as they list with us.</p>
+  </div>
+  <form class="form panel panel-pad" data-form="broker_claims" novalidate>
+    <label for="bk-name">Your name</label><input id="bk-name" name="name" required autocomplete="name">
+    <label for="bk-firm">Firm</label><input id="bk-firm" name="firm" required autocomplete="organization">
+    <label for="bk-email">Email</label><input id="bk-email" name="email" type="email" required autocomplete="email">
+    <label for="bk-phone">Phone</label><input id="bk-phone" name="phone" type="tel" autocomplete="tel">
+    <fieldset class="checks"><legend>Clubs you cover</legend>
+      {% for c in market.clubs %}<label><input type="checkbox" name="clubs" value="{{ c.id }}">{{ c.short }}</label>{% endfor %}
+    </fieldset>
+    <button class="btn" type="submit">Claim my broker profile</button>
+    <p class="form-msg" role="status"></p>
+  </form>
+</div></section>
+
+{% elif page.kind == 'data' %}
+<section class="band"><div class="wrap narrow prose">
+  <h2>Download</h2>
+  <ul>
+    <li><a href="{{ u('/data/market.json') }}">market.json</a>: indicative prices, ranges, fees and leases for every club and membership type.</li>
+    <li><a href="{{ u('/data/listings.csv') }}">listings.csv</a>: every listing we've recorded, with date and source.</li>
+    <li><a href="{{ u('/data/ledger.json') }}">ledger.json</a>: the full hash-chained record and this week's combined fingerprint.</li>
+  </ul>
+  <h2>Licence</h2>
+  <p>Free to use under <a href="{{ site.data_licence_url }}" rel="license">{{ site.data_licence }}</a>. Credit "{{ site.name }}" with a link.</p>
+  <h2>Membership IDs</h2>
+  <p>Every membership type has a permanent ID, such as <code>FB-SG-SICC-ORD-L</code>. IDs never change, so you can store them and look prices up later.</p>
+</div></section>
+{% endif %}
+{% endblock %}
+{% block scripts %}{% if page.kind in ['value', 'report'] %}<script type="application/json" id="market-data">{{ tool_data | tojson }}</script>{% endif %}{% endblock %}

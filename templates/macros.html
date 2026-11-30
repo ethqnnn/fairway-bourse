@@ -1,0 +1,101 @@
+{% macro sgd(n) %}{% if n is not none %}S${{ "{:,.0f}".format(n) }}{% else %}–{% endif %}{% endmacro %}
+
+{% macro money(n) %}{% if n is not none %}<span class="cur">S$</span>{{ "{:,.0f}".format(n) }}{% else %}–{% endif %}{% endmacro %}
+
+{% macro src(id) %}{% set s = market.sources[id] %}<a class="src" href="{{ s.url }}" rel="nofollow noopener">{{ s.publisher }}{% if s.published %}, {{ fmt_month(s.published) }}{% endif %}</a>{% endmacro %}
+
+{% macro lease_pill(c) %}{% if c.closing_courses and c.closing_courses|length == c.courses|length %}<span class="pill pill-seal">Closes {{ fmt_month(c.lease_last) }}</span>{% elif c.closing_courses %}<span class="pill pill-seal">{{ c.closing_courses[0].name }} closes {{ fmt_year(c.lease_first) }}</span>{% else %}<span class="pill pill-quiet">To {{ fmt_year(c.lease_last) }}</span>{% endif %}{% endmacro %}
+
+{% macro board(clubs) %}
+<div class="board" role="table" aria-label="Indicative asking prices by club">
+  <div class="board-head" role="row">
+    <span role="columnheader">Club and membership</span>
+    <span role="columnheader">Indicative ask</span>
+    <span role="columnheader">Range</span>
+    <span role="columnheader" class="b-year">Per lease year</span>
+    <span role="columnheader">Land lease</span>
+  </div>
+  {% for c in clubs %}{% set h = c.headline %}
+  <a class="board-row" role="row" href="{{ u('/clubs/' ~ c.id ~ '/') }}" style="--club:{{ c.ink }}">
+    <span role="cell" class="b-club">{{ rosettes_small[c.id] | safe }}<span><strong>{{ c.name }}</strong><small>{% if h %}{{ h.name }}, {{ h.counted }} listing{{ "" if h.counted == 1 else "s" }}{% else %}{{ c.classes[0].name }}, no recent listing{% endif %}</small></span></span>
+    <span role="cell" class="b-price">{% if h %}<span class="fig">{{ money(h.indicative) }}</span>{% else %}<span class="nil">No recent listing</span>{% endif %}</span>
+    <span role="cell" class="b-range">{% if h and h.low != h.high %}{{ sgd(h.low) }} to {{ sgd(h.high) }}{% elif h %}One listing{% else %}{% set ls = c.classes[0].last_seen %}{% if ls %}Last {{ sgd(ls.price) }}, {{ fmt_month(ls.posted) }}{% endif %}{% endif %}</span>
+    <span role="cell" class="b-year">{% if h and h.per_year %}<strong>{{ sgd(h.per_year) }}</strong>{% else %}–{% endif %}</span>
+    <span role="cell" class="b-lease">{{ lease_pill(c) }}</span>
+  </a>
+  {% endfor %}
+</div>
+{% endmacro %}
+
+{% macro runway(clubs, as_of) %}
+{% set start = 2026 %}{% set end = 2041 %}
+<figure class="runway" aria-labelledby="runway-cap">
+  <div class="runway-row runway-head" aria-hidden="true">
+    <span></span>
+    <div class="runway-axis">{% for y in [2026, 2030, 2035, 2040] %}<span style="left:{{ ((y - start) / (end - start) * 100) | round(2) }}%">{{ y }}</span>{% endfor %}</div>
+    <span></span>
+  </div>
+  {% for c in clubs | sort(attribute='lease_first') %}
+  <div class="runway-row" style="--club:{{ c.ink }}">
+    <a class="runway-name" href="{{ u('/clubs/' ~ c.id ~ '/') }}">{{ c.short }}</a>
+    <div class="runway-track" style="--n:{{ c.courses|length }}">
+      <span class="runway-cliff" style="left:{{ ((year_frac('2030-12-31') - start) / (end - start) * 100) | round(2) }}%" aria-hidden="true"></span>
+      {% for co in c.courses | sort(attribute='lease_end') %}
+      <span class="runway-bar{% if 'not renewed' in co.status %} closing{% endif %}" style="width:{{ ((year_frac(co.lease_end) - start) / (end - start) * 100) | round(2) }}%;top:{{ loop.index0 * 12 }}px" title="{{ co.name }}: {{ fmt_date(co.lease_end) }}"></span>
+      {% endfor %}
+    </div>
+    <span class="runway-label{% if c.closing_courses %} warn{% endif %}">{% if c.closing_courses %}{{ c.closing_courses | map(attribute='name') | join(', ') }} closes {{ fmt_month(c.lease_first) }}{% else %}Runs to {{ fmt_month(c.lease_last) }}{% endif %}</span>
+  </div>
+  {% endfor %}
+  <figcaption id="runway-cap">Each bar runs to the end of a course's land lease. Hatched red bars are courses whose leases will not be renewed. Source: Ministry of Law, 7 July 2025.</figcaption>
+</figure>
+{% endmacro %}
+
+{% macro value_tool(clubs) %}
+<div class="panel tool" id="value-tool" data-tool>
+  <div class="tool-inputs">
+    <label for="vt-club">Club</label>
+    <select id="vt-club" name="club">{% for c in clubs %}<option value="{{ c.id }}"{% if c.id == "sicc" %} selected{% endif %}>{{ c.name }}</option>{% endfor %}</select>
+    <label for="vt-class">Membership</label>
+    <select id="vt-class" name="class"></select>
+    <fieldset class="seg">
+      <legend>Who pays the transfer fee?</legend>
+      <div class="seg-opts">
+      <label><input type="radio" name="vt-fee" value="buyer" checked>Buyer</label>
+      <label><input type="radio" name="vt-fee" value="seller">Seller</label>
+      </div>
+    </fieldset>
+    <p class="tool-note">Clubs leave this to buyer and seller to agree. Always check which way a quoted price works.</p>
+  </div>
+  <output class="tool-out" for="vt-club vt-class" aria-live="polite">
+    <span class="tool-label">Indicative asking price</span>
+    <span class="tool-fig" data-out="price">–</span>
+    <span class="tool-sub" data-out="range"></span>
+    <dl class="stats">
+      <div><dt data-out="net-label">Buyer pays in total</dt><dd data-out="net">–</dd></div>
+      <div><dt>Transfer fee</dt><dd data-out="fee">–</dd></div>
+      <div><dt>Lease left</dt><dd data-out="years">–</dd></div>
+      <div><dt>Price per lease year</dt><dd data-out="per-year">–</dd></div>
+    </dl>
+    <a class="btn btn-quiet" data-out="link" href="#">See every listing</a>
+  </output>
+</div>
+{% endmacro %}
+
+{% macro track_form(id_prefix) %}
+<form class="form panel panel-pad" id="track" data-form="owner_signups" novalidate>
+  <h3>Track what your membership is worth</h3>
+  <p>Get an email when the indicative price for your membership moves. Registered owners can list privately later.</p>
+  <label for="{{ id_prefix }}-email">Email</label>
+  <input id="{{ id_prefix }}-email" name="email" type="email" autocomplete="email" required>
+  <input type="hidden" name="class_uid" data-bind="class_uid">
+  <label for="{{ id_prefix }}-intent">Thinking of selling?</label>
+  <select id="{{ id_prefix }}-intent" name="intent">
+    <option value="tracking">No, just tracking</option>
+    <option value="12m">Maybe in the next year</option>
+    <option value="3m">Yes, within three months</option>
+  </select>
+  <button class="btn" type="submit">Track my membership</button>
+  <p class="form-msg" role="status"></p>
+</form>
+{% endmacro %}
