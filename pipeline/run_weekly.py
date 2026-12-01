@@ -44,6 +44,11 @@ def main():
             collected += sicc_transfers.fetch(today)
         except Exception as e:
             problems.append(f"SICC transfers: {e}")
+    try:
+        from fx import update as update_fx
+        update_fx()
+    except Exception as e:
+        problems.append(f"Exchange rates (kept last week's): {e}")
     fee_changes = []
     if CONFIG.get("fee_watch", {}).get("enabled"):
         from sources import fee_watch

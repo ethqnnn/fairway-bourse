@@ -1,10 +1,14 @@
 {
+  const CFG = window.FI_CONFIG || {};
+  const STR = CFG.i18n || {};
+  // T('English text', {name: value}) returns the page language's version
+  const T = (s, vars) => (STR[s] || s).replace(/\{(\w+)\}/g, (m, k) => (vars && k in vars ? vars[k] : m));
 
   // header: light/dark switch and the phone menu
   const root = document.documentElement;
   const themeBtn = document.querySelector('.theme-btn');
   const isDark = () => root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
-  const labelTheme = () => themeBtn && themeBtn.setAttribute('aria-label', isDark() ? 'Switch to light mode' : 'Switch to dark mode');
+  const labelTheme = () => themeBtn && themeBtn.setAttribute('aria-label', isDark() ? T('Switch to light mode') : T('Switch to dark mode'));
   if (themeBtn) {
     labelTheme();
     themeBtn.addEventListener('click', () => {
@@ -16,23 +20,104 @@
   }
   const navEl = document.querySelector('.nav'), menuBtn = document.querySelector('.menu-btn');
   if (navEl && menuBtn) {
-    const setMenu = open => { navEl.classList.toggle('open', open); menuBtn.setAttribute('aria-expanded', String(open)); menuBtn.textContent = open ? 'Close' : 'Menu'; };
+    const setMenu = open => { navEl.classList.toggle('open', open); menuBtn.setAttribute('aria-expanded', String(open)); menuBtn.textContent = open ? T('Close') : T('Menu'); };
     menuBtn.addEventListener('click', () => setMenu(!navEl.classList.contains('open')));
     document.addEventListener('keydown', e => { if (e.key === 'Escape' && navEl.classList.contains('open')) { setMenu(false); menuBtn.focus(); } });
     navEl.querySelectorAll('nav a').forEach(a => a.addEventListener('click', () => setMenu(false)));
   }
-  const CFG = window.FI_CONFIG || {};
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-  const sgd = n => (n == null ? '–' : 'S$' + Math.round(n).toLocaleString('en-SG'));
-  const MONTHS = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ');
-  const fmtMonth = s => { const d = new Date(s + 'T00:00:00'); return MONTHS[d.getMonth()] + ' ' + d.getFullYear(); };
+  const FX = CFG.fx || { rates: { SGD: 1 } };
+  const LOCALE = CFG.intl || 'en-SG';
+  let CUR = 'SGD';
+  try { CUR = localStorage.getItem('fb-cur-picked') || FX.default || 'SGD'; } catch (e) { CUR = FX.default || 'SGD'; }
+  if (!FX.rates[CUR]) CUR = 'SGD';
+  // amount in the chosen currency, split into symbol and number so the symbol can be set small
+  const moneyParts = n => {
+    if (CUR === 'SGD') return { cur: 'S$', amt: Math.round(n).toLocaleString('en-SG') };
+    const v = n * FX.rates[CUR];
+    const big = v >= 1e7;
+    const nf = new Intl.NumberFormat(LOCALE, { style: 'currency', currency: CUR, currencyDisplay: 'narrowSymbol',
+      notation: big ? 'compact' : 'standard', maximumFractionDigits: big ? 1 : 0, minimumFractionDigits: 0 });
+    const parts = nf.formatToParts(v);
+    return { cur: parts.filter(x => x.type === 'currency').map(x => x.value).join('').trim() || CUR,
+             amt: parts.filter(x => x.type !== 'currency' && x.type !== 'literal' || (x.type === 'literal' && x.value.trim())).map(x => x.value).join('').trim() };
+  };
+  const sgd = n => { if (n == null) return '–'; const p = moneyParts(n); return (CUR === 'SGD' ? '' : '≈') + p.cur + p.amt; };
+  const fmtMonth = s => new Intl.DateTimeFormat(LOCALE, { year: 'numeric', month: 'short' }).format(new Date(s + 'T00:00:00'));
+
+  // ---- currency display: the page is written in S$; figures are repainted in the chosen currency ----
+  const FIG = /S\$\s?(\d[\d,]*(?:\.\d+)?)([km](?![a-z]))?/g;
+  const SKIP = 'script,style,textarea,input,select,code,svg,.money,.fx,.prefs,[data-fx-note]';
+  function paintMoney(el) {
+    const n = Number(el.dataset.sgd), p = moneyParts(n);
+    const c = el.querySelector('.cur'), a = el.querySelector('.amt');
+    if (c) c.textContent = (CUR === 'SGD' ? '' : '≈') + p.cur;
+    if (a) a.textContent = p.amt;
+    el.title = CUR === 'SGD' ? '' : 'S$' + Math.round(n).toLocaleString('en-SG');
+  }
+  function paintFx(el) {
+    const n = Number(el.dataset.sgd);
+    el.textContent = CUR === 'SGD' ? el.dataset.orig : sgd(n);
+    el.title = CUR === 'SGD' ? '' : el.dataset.orig;
+  }
+  function wrapFigures(rootEl) {
+    if (!rootEl) return rootEl;
+    const walker = document.createTreeWalker(rootEl, NodeFilter.SHOW_TEXT, {
+      acceptNode: n => (n.parentElement && !n.parentElement.closest(SKIP) && /S\$\s?\d/.test(n.nodeValue) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT),
+    });
+    const nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    for (const node of nodes) {
+      const text = node.nodeValue, frag = document.createDocumentFragment();
+      let last = 0;
+      FIG.lastIndex = 0;
+      for (const m of text.matchAll(FIG)) {
+        frag.append(text.slice(last, m.index));
+        const span = document.createElement('span');
+        span.className = 'fx';
+        span.dataset.orig = m[0];
+        span.dataset.sgd = Number(m[1].replace(/,/g, '')) * ({ k: 1e3, m: 1e6 }[m[2]] || 1);
+        paintFx(span);
+        frag.append(span);
+        last = m.index + m[0].length;
+      }
+      frag.append(text.slice(last));
+      node.replaceWith(frag);
+    }
+    return rootEl;
+  }
+  window.fbWrap = wrapFigures;
+  function applyCurrency(code, announce = true) {
+    CUR = FX.rates[code] ? code : 'SGD';
+    if (announce) { try { localStorage.setItem('fb-cur-picked', CUR); } catch (e) { /* private mode */ } }
+    document.querySelectorAll('.money[data-sgd]').forEach(paintMoney);
+    document.querySelectorAll('.fx[data-sgd]').forEach(paintFx);
+    document.querySelectorAll('[data-cur-label]').forEach(el => { el.textContent = CUR; });
+    document.querySelectorAll('.prefs-curs [data-cur]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.cur === CUR)));
+    const note = document.querySelector('[data-fx-note]');
+    if (note) {
+      note.hidden = CUR === 'SGD';
+      const d = FX.date ? new Intl.DateTimeFormat(LOCALE, { year: 'numeric', month: 'short', day: 'numeric' }).format(new Date(FX.date + 'T00:00:00')) : '';
+      note.querySelector('[data-fx-text]').textContent = T("Showing prices in {cur}, converted from Singapore dollars at this week's rate ({date}). Memberships are bought and sold in S$.", { cur: CUR, date: d });
+    }
+    if (announce) window.dispatchEvent(new Event('fb-cur'));
+  }
+  const prefs = document.querySelector('.prefs');
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-cur]');
+    if (b) { applyCurrency(b.dataset.cur); if (prefs) prefs.open = false; return; }
+    if (prefs && prefs.open && !prefs.contains(e.target)) prefs.open = false;
+  });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && prefs && prefs.open) { prefs.open = false; prefs.querySelector('summary').focus(); } });
   const pageLink = path => (CFG.preview ? CFG.base + path.replace(/^\//, '') + 'index.html' : path);
   const setMoney = (el, n, fallback) => {
     el.textContent = '';
     if (n == null) { el.textContent = fallback || '–'; return; }
-    const c = document.createElement('span'); c.className = 'cur'; c.textContent = 'S$';
-    el.append(c, Math.round(n).toLocaleString('en-SG'));
+    const w = document.createElement('span'); w.className = 'money'; w.dataset.sgd = n;
+    const c = document.createElement('span'); c.className = 'cur';
+    const a = document.createElement('span'); a.className = 'amt';
+    w.append(c, a); el.append(w); paintMoney(w);
   };
   const dataEl = $('#market-data');
   const DATA = dataEl ? JSON.parse(dataEl.textContent) : null;
@@ -69,30 +154,32 @@
         setMoney(out('price'), k.indicative);
         out('range').textContent = k.basis_line || '';
       } else {
-        out('price').textContent = 'No recent listing';
-        out('range').textContent = k.last_seen ? `Last seen asking ${sgd(k.last_seen.price)} in ${fmtMonth(k.last_seen.posted)}` : '';
+        out('price').textContent = T('No recent listing');
+        out('range').textContent = k.last_seen ? T('Last seen asking {price} in {month}', { price: sgd(k.last_seen.price), month: fmtMonth(k.last_seen.posted) }) : '';
       }
       const fee = k.transfer_fee;
-      out('fee').textContent = fee ? sgd(fee) : 'Ask the club';
+      out('fee').textContent = fee ? sgd(fee) : T('Ask the club');
       if (payer === 'buyer') {
-        out('net-label').textContent = 'Buyer pays in total';
-        out('net').textContent = k.indicative && fee ? sgd(k.indicative + fee) : (k.indicative ? sgd(k.indicative) + ' plus fee' : '–');
+        out('net-label').textContent = T('Buyer pays in total');
+        out('net').textContent = k.indicative && fee ? sgd(k.indicative + fee) : (k.indicative ? T('{price} plus fee', { price: sgd(k.indicative) }) : '–');
       } else {
-        out('net-label').textContent = 'Seller keeps';
-        out('net').textContent = k.indicative && fee ? sgd(k.indicative - fee) : (k.indicative ? sgd(k.indicative) + ' less fee' : '–');
+        out('net-label').textContent = T('Seller keeps');
+        out('net').textContent = k.indicative && fee ? sgd(k.indicative - fee) : (k.indicative ? T('{price} less fee', { price: sgd(k.indicative) }) : '–');
       }
-      out('years').textContent = club.years_left + ' years';
+      out('years').textContent = T('{years} years', { years: club.years_left });
       out('per-year').textContent = k.per_year ? sgd(k.per_year) : '–';
       const link = out('link');
       link.href = pageLink(club.url_path);
-      link.textContent = `See every ${club.short} listing`;
+      link.textContent = T('See every {club} listing', { club: club.short });
       for (const h of $$('[data-bind="class_uid"]')) h.value = k.uid;
+      wrapFigures(tool);
     };
     clubSel.addEventListener('change', () => { fillClasses(classSel, clubById(clubSel.value)); update(); });
     classSel.addEventListener('change', update);
     $$('input[name="vt-fee"]', tool).forEach(r => r.addEventListener('change', update));
     fillClasses(classSel, clubById(clubSel.value));
     update();
+    window.addEventListener('fb-cur', update);
   }
 
 
@@ -109,25 +196,28 @@
       set('class-name', k.name); set('uid', k.uid);
       const fig = o('ask');
       if (k.indicative) {
-        set('ask-label', 'Indicative price'); setMoney(fig, k.indicative); fig.classList.remove('quiet');
+        set('ask-label', T('Indicative price')); setMoney(fig, k.indicative); fig.classList.remove('quiet');
       } else {
-        set('ask-label', 'No listing in the last six months'); setMoney(fig, k.last_seen ? k.last_seen.price : null); fig.classList.add('quiet');
+        set('ask-label', T('No listing in the last six months')); setMoney(fig, k.last_seen ? k.last_seen.price : null); fig.classList.add('quiet');
       }
       const sub = o('ask-sub'); sub.textContent = '';
-      sub.append(k.indicative ? (k.basis_line || '')
-        : (k.last_seen ? `Last seen asking in ${fmtMonth(k.last_seen.posted)}; too old to count` : 'No listing recorded yet'));
+      const basis = document.createElement('span');
+      basis.textContent = k.indicative ? (k.basis_line || '')
+        : (k.last_seen ? T('Last seen asking in {month}; too old to count', { month: fmtMonth(k.last_seen.posted) }) : T('No listing recorded yet'));
+      sub.append(basis);
       if (k.vs_prior) {
         const pill = document.createElement('span');
         pill.className = 'pill ' + (k.vs_prior.pct > 0 ? 'pill-up' : 'pill-down');
-        pill.textContent = `${k.vs_prior.pct > 0 ? '+' : ''}${k.vs_prior.pct}% vs ${k.vs_prior.type === 'sale' ? 'last sale' : fmtMonth(k.vs_prior.posted) + ' report'}`;
+        pill.textContent = k.vs_prior.text;
         sub.append(' ', pill);
       }
       const ls = o('last-sale');
       if (ls) { ls.textContent = k.last_sale_text || ''; ls.hidden = !k.last_sale_text; }
-      set('fee', k.transfer_fee ? sgd(k.transfer_fee) : 'Ask the club');
-      set('sub', k.subscription ? 'S$' + k.subscription.toLocaleString('en-SG', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : 'Ask the club');
+      set('fee', k.transfer_fee ? sgd(k.transfer_fee) : T('Ask the club'));
+      set('sub', k.subscription ? 'S$' + k.subscription.toLocaleString('en-SG', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : T('Ask the club'));
       set('per-year', k.per_year ? sgd(k.per_year) : '–');
       for (const h of $$('[data-bind="class_uid"]')) h.value = k.uid;
+      wrapFigures(o('ask-sub')); wrapFigures(o('last-sale')); wrapFigures(o('fee')); wrapFigures(o('sub'));
     };
     $$('.chip').forEach(c => c.addEventListener('click', () => show(c.dataset.class)));
   }
@@ -153,7 +243,7 @@
       const msg = $('.form-msg', form);
       msg.className = 'form-msg';
       const invalid = [...form.elements].find(el => el.willValidate && !el.checkValidity());
-      if (invalid) { msg.textContent = 'Please complete: ' + ((form.querySelector(`label[for="${invalid.id}"]`) || {}).textContent || invalid.name) + '.'; msg.classList.add('err'); invalid.focus(); return; }
+      if (invalid) { msg.textContent = T('Please complete: {field}.', { field: ((form.querySelector(`label[for="${invalid.id}"]`) || {}).textContent || invalid.name) }); msg.classList.add('err'); invalid.focus(); return; }
       const row = {};
       const fd = new FormData(form);
       for (const [k, v] of fd.entries()) {
@@ -163,7 +253,7 @@
       if (row.price) row.price = Number(row.price);
       row.page = location.pathname;
       if (!CFG.supabase_url || !CFG.supabase_anon_key) {
-        msg.textContent = 'This preview is not connected to a database yet, so nothing was sent.';
+        msg.textContent = T('This preview is not connected to a database yet, so nothing was sent.');
         msg.classList.add('err');
         return;
       }
@@ -177,14 +267,17 @@
         });
         if (!r.ok) throw new Error(r.status);
         form.reset();
-        msg.textContent = { owner_signups: 'Done. We will email you when the price moves.', sale_reports: 'Sale price received. Thank you.', broker_claims: 'Profile claim received. We will email you to verify it.' }[form.dataset.form] || 'Sent.';
+        msg.textContent = T({ owner_signups: 'Done. We will email you when the price moves.', sale_reports: 'Sale price received. Thank you.', broker_claims: 'Profile claim received. We will email you to verify it.', contact_messages: "Message sent. We'll reply by email." }[form.dataset.form] || 'Sent.');
         msg.classList.add('ok');
       } catch (e) {
-        msg.textContent = 'That did not go through. Check your connection and try again.';
+        msg.textContent = T('That did not go through. Check your connection and try again.');
         msg.classList.add('err');
       } finally { btn.disabled = false; }
     });
   }
+
+  wrapFigures(document.querySelector('main'));
+  applyCurrency(CUR, false);
 
   // price history chart: reported prices then today's ask
   for (const box of $$('.chart[data-chart]')) {
@@ -232,7 +325,7 @@
           s += `<text x="${tx}" y="${H - 14}" text-anchor="middle" font-size="13" fill="currentColor" fill-opacity=".65">${yr}</text>`;
         }
         s += `<text x="${m.l}" y="${H - 14}" font-size="13" fill="currentColor" fill-opacity=".65">${y0}</text>`;
-        s += `<text x="${W - m.r}" y="${H - 14}" text-anchor="end" font-size="13" fill="currentColor" fill-opacity=".65">Now</text>`;
+        s += `<text x="${W - m.r}" y="${H - 14}" text-anchor="end" font-size="13" fill="currentColor" fill-opacity=".65">${T('Now')}</text>`;
       }
       let svg = box.querySelector('svg');
       if (!svg) { svg = document.createElementNS(svgNS, 'svg'); box.append(svg); }
@@ -242,6 +335,7 @@
     const ro = new ResizeObserver(draw);
     ro.observe(box);
     window.addEventListener('fb-theme', draw);
+    window.addEventListener('fb-cur', draw);
   }
 }
 
@@ -274,8 +368,8 @@
       if (role === 'user') el.textContent = text; else el.innerHTML = render(text);
       log.append(el); log.scrollTop = log.scrollHeight; return el;
     };
-    const intro = () => add('assistant', 'Ask me about membership prices, transfer fees, course leases or how the index works. I only answer from what this site has on record.', 'msg-bot msg-note');
-    const paint = () => { log.textContent = ''; intro(); history.forEach(m => add(m.role, m.content)); starters.hidden = history.length > 0; };
+    const intro = () => add('assistant', T('Ask me about membership prices, transfer fees, course leases or how the index works. I only answer from what this site has on record.'), 'msg-bot msg-note');
+    const paint = () => { log.textContent = ''; intro(); history.forEach(m => (window.fbWrap || (x => x))(add(m.role, m.content))); starters.hidden = history.length > 0; };
 
     const open = () => { panel.hidden = false; launch.setAttribute('aria-expanded', 'true'); if (!log.childElementCount) paint(); input.focus(); };
     const close = () => { panel.hidden = true; launch.setAttribute('aria-expanded', 'false'); launch.focus(); };
@@ -292,23 +386,23 @@
       history.push({ role: 'user', content: q }); save();
       add('user', q); starters.hidden = true; input.value = ''; grow();
       sendBtn.disabled = true;
-      const wait = add('assistant', 'Checking the record', 'msg-bot msg-wait');
+      const wait = add('assistant', T('Checking the record'), 'msg-bot msg-wait');
       let reply;
       try {
         const r = await fetch('/api/chat/', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ messages: history }) });
         const data = await r.json().catch(() => ({}));
         if (r.ok && data.reply) reply = data.reply;
         else reply = {
-          not_configured: "The assistant isn't switched on yet. Every price and source is on the club pages in the meantime.",
-          rate: "You've asked a lot of questions in a short time. Give it a few minutes and try again.",
-        }[data.error] || "That didn't go through. Check your connection and try again.";
+          not_configured: T("The assistant isn't switched on yet. Every price and source is on the club pages in the meantime."),
+          rate: T("You've asked a lot of questions in a short time. Give it a few minutes and try again."),
+        }[data.error] || T("That didn't go through. Check your connection and try again.");
         if (r.ok && data.reply) history.push({ role: 'assistant', content: reply }); else history.pop();
         save();
       } catch (e) {
         history.pop(); save();
-        reply = "That didn't go through. Check your connection and try again.";
+        reply = T("That didn't go through. Check your connection and try again.");
       }
-      wait.remove(); add('assistant', reply);
+      wait.remove(); (window.fbWrap || (x => x))(add('assistant', reply));
       sendBtn.disabled = false; input.focus();
     };
     form.addEventListener('submit', e => { e.preventDefault(); ask(input.value); });

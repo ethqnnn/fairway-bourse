@@ -4,20 +4,20 @@
 <section class="mast">
   <div class="mast-inner">
     <div class="mast-title">
-      <h1>What Singapore golf memberships are asking this week</h1>
+      <h1>{{ t("What Singapore golf memberships are asking this week") }}</h1>
       <div>
-        <span class="mast-date">Week of {{ fmt_date(week_of) }}</span>
-        <p>Indicative prices for {{ priced_clubs }} private clubs, from {{ market.ask_count }} public listings and {{ market.broker_count }} brokers' price boards. Updated every Monday.</p>
+        <span class="mast-date">{{ t("Week of {date}", date=fmt_date(week_of)) }}</span>
+        <p>{{ t("Indicative prices for {clubs} private clubs, from {asks} public listings and {brokers} brokers' price boards. Updated every Monday.", clubs=priced_clubs, asks=market.ask_count, brokers=market.broker_count) }}</p>
       </div>
     </div>
     <div class="cert">
       <div class="cert-head">
-        <p class="cert-title">Register of transferable memberships</p>
-        <p class="cert-meta">Sorted by indicative price</p>
+        <p class="cert-title">{{ t("Register of transferable memberships") }}</p>
+        <p class="cert-meta">{{ t("Sorted by indicative price") }}</p>
         <div class="cert-seal">{{ seal | safe }}</div>
       </div>
       {{ board(market.clubs) }}
-      <div class="cert-foot"><span>Indicative prices are what sellers and brokers ask, not what buyers paid.</span><a href="{{ u('/method/') }}">How we measure</a></div>
+      <div class="cert-foot"><span>{{ t("Indicative prices are what sellers and brokers ask, not what buyers paid.") }}</span><a href="{{ u('/method/') }}">{{ t("How we measure") }}</a></div>
     </div>
   </div>
 </section>
@@ -25,8 +25,8 @@
 <section class="band" id="value" aria-labelledby="value-h">
   <div class="wrap">
     <div class="section-head">
-      <h2 id="value-h">Value a membership</h2>
-      <p>The going price, what the transfer fee adds, and the golf the lease still covers.</p>
+      <h2 id="value-h">{{ t("Value a membership") }}</h2>
+      <p>{{ t("The going price, what the transfer fee adds, and the golf the lease still covers.") }}</p>
     </div>
     {{ value_tool(market.clubs) }}
   </div>
@@ -34,29 +34,29 @@
 
 <section class="band band-rule" aria-labelledby="notes-h">
   <div class="wrap">
-    <h2 id="notes-h" class="section-head">What the numbers say</h2>
+    <h2 id="notes-h" class="section-head">{{ t("What the numbers say") }}</h2>
     <div class="notes">
       <article class="note note-lead">
         {% if sicc_meeting_value %}
-        <p class="note-fig"><span class="cur">S$</span>{{ sgd_short(sicc_meeting_value)[2:] }}</p>
-        <h3>of SICC memberships approved for transfer at one committee meeting</h3>
-        <p>SICC's committee approved 26 local ordinary transfers on 7 July 2025, plus 11 family and foreign transfers. Valued at this week's indicative ask of {{ sgd(sicc_ask) }}, that one meeting moved about {{ sgd(sicc_meeting_value) }} of memberships. These titles trade every month, yet most sale prices are never published.</p>
+        <p class="note-fig"><span class="fx-whole">{{ sgd_short(sicc_meeting_value) }}</span></p>
+        <h3>{{ t("of SICC memberships approved for transfer at one committee meeting") }}</h3>
+        <p>{{ t("SICC's committee approved 26 local ordinary transfers on 7 July 2025, plus 11 family and foreign transfers. Valued at this week's indicative price of {price}, that one meeting moved about {total} of memberships. These titles trade every month, yet most sale prices are never published.", price=sgd(sicc_ask), total=sgd(sicc_meeting_value)) }}</p>
         {% else %}
         <p class="note-fig">26</p>
-        <h3>SICC memberships approved for transfer at one committee meeting</h3>
-        <p>SICC's committee approved 26 local ordinary transfers on 7 July 2025, plus 11 family and foreign transfers. These titles trade every month, yet most sale prices are never published.</p>
+        <h3>{{ t("SICC memberships approved for transfer at one committee meeting") }}</h3>
+        <p>{{ t("SICC's committee approved 26 local ordinary transfers on 7 July 2025, plus 11 family and foreign transfers. These titles trade every month, yet most sale prices are never published.") }}</p>
         {% endif %}
         <p class="note-src">{{ src('sicc-gc-2025-07') }}</p>
       </article>
       <article class="note">
-        <h3>Tanah Merah sits below last year's reported price</h3>
-        <p>The indicative price is {{ sgd(tmcc_ask) }}, against S$208,000 reported in July 2025. That same month the government said the Garden course lease ends in 2035.</p>
+        <h3>{{ t("Tanah Merah sits below last year's reported price") }}</h3>
+        <p>{{ t("The indicative price is {price}, against S$208,000 reported in July 2025. That same month the government said the Garden course lease ends in 2035.", price=sgd(tmcc_ask)) }}</p>
         <p class="note-src">{{ src('caproasia-2025-07') }}, {{ src('mlaw-2025') }}</p>
       </article>
       <article class="note">
-        <h3>{% if warren_per_year %}A year of golf at Warren costs about {{ sgd(warren_per_year) }}{% else %}A closing club's price is really a price per year{% endif %}</h3>
-        <p>Warren asks {{ sgd(warren_ask) }} with {{ warren_years }} years of lease left. Changi, which runs to 2040, works out at about {{ sgd(changi_per_year) }} a year.</p>
-        <p class="note-src">Fairway Bourse calculation from listings and the {{ src('mlaw-infographic-2025') }}</p>
+        <h3>{% if warren_per_year %}{{ t("A year of golf at Warren costs about {price}", price=sgd(warren_per_year)) }}{% else %}{{ t("A closing club's price is really a price per year") }}{% endif %}</h3>
+        <p>{{ t("Warren's indicative price is {price} with {years} years of lease left. Changi, which runs to 2040, works out at about {per_year} a year.", price=sgd(warren_ask), years=warren_years, per_year=sgd(changi_per_year)) }}</p>
+        <p class="note-src">{{ t("Fairway Bourse calculation from listings and the") }} {{ src('mlaw-infographic-2025') }}</p>
       </article>
     </div>
   </div>
@@ -65,32 +65,32 @@
 <section class="band band-rule" aria-labelledby="lease-h">
   <div class="wrap">
     <div class="section-head">
-      <h2 id="lease-h">Five private courses leave their clubs by 2035</h2>
-      <p><a href="{{ u('/leases/') }}">Every course and lease date</a></p>
+      <h2 id="lease-h">{{ t("Five private courses leave their clubs by 2035") }}</h2>
+      <p><a href="{{ u('/leases/') }}">{{ t("Every course and lease date") }}</a></p>
     </div>
-    <p class="lede">Warren, Orchid, Keppel's Sime course and SICC's Bukit course lose their land at the end of 2030. Tanah Merah's Garden course follows in 2035. A membership is only worth the golf it can still buy.</p>
+    <p class="lede">{{ t("Warren, Orchid, Keppel's Sime course and SICC's Bukit course lose their land at the end of 2030. Tanah Merah's Garden course follows in 2035. A membership is only worth the golf it can still buy.") }}</p>
     {{ runway(market.clubs, market.as_of) }}
   </div>
 </section>
 
-<section class="band band-tight" aria-label="Report a sale or join as a broker">
+<section class="band band-tight" aria-label="{{ t('Report a sale or join as a broker') }}">
   <div class="wrap callout">
     <div>
-      <h2>Sold one recently?</h2>
-      <p>Every sale price reported here makes the index sharper for every owner, including you. Names and membership numbers are never published.</p>
-      <a class="btn" href="{{ u('/report-a-sale/') }}">Report a sale price</a>
+      <h2>{{ t("Sold one recently?") }}</h2>
+      <p>{{ t("Every sale price reported here makes the index sharper for every owner, including you. Names and membership numbers are never published.") }}</p>
+      <a class="btn" href="{{ u('/report-a-sale/') }}">{{ t("Report a sale price") }}</a>
     </div>
     <div>
-      <h2>Brokers</h2>
-      <p>Listings you bring carry your name, and enquiries go straight to you. We take no commission on your deals.</p>
-      <a class="btn btn-quiet" href="{{ u('/brokers/') }}">Claim your broker profile</a>
+      <h2>{{ t("Brokers") }}</h2>
+      <p>{{ t("Listings you bring carry your name, and enquiries go straight to you. We take no commission on your deals.") }}</p>
+      <a class="btn btn-quiet" href="{{ u('/brokers/') }}">{{ t("Claim your broker profile") }}</a>
     </div>
   </div>
 </section>
 
 <section class="band" aria-labelledby="faq-h">
   <div class="wrap narrow">
-    <h2 id="faq-h">Questions</h2>
+    <h2 id="faq-h">{{ t("Questions") }}</h2>
     {% for q in faqs %}
     <details class="faq"{% if loop.first %} open{% endif %}><summary>{{ q.q }}</summary><p>{{ q.a }}</p></details>
     {% endfor %}

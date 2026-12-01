@@ -34,6 +34,20 @@ create table broker_claims (
   clubs text[], verified boolean not null default false, page text
 );
 
+-- Contact form messages (also in 002_contact_messages.sql for existing databases)
+create table contact_messages (
+  id bigint generated always as identity primary key,
+  created_at timestamptz not null default now(),
+  topic text not null check (topic in ('general','buying','selling','correction','broker','club','data','press','partnership')),
+  name text not null check (char_length(name) between 1 and 120),
+  email text not null check (position('@' in email) > 1 and char_length(email) <= 200),
+  phone text check (char_length(phone) <= 40),
+  message text not null check (char_length(message) between 10 and 4000),
+  lang text check (lang in ('en','zh','ja','ko')),
+  page text,
+  handled boolean not null default false
+);
+
 -- The register, ready for digital titles. One row per individual membership an owner registers.
 -- membership_no_hash stores a hash of the club's membership number, never the number itself.
 create table memberships (
@@ -52,12 +66,14 @@ alter table owner_signups enable row level security;
 alter table sale_reports  enable row level security;
 alter table broker_claims enable row level security;
 alter table memberships   enable row level security;
+alter table contact_messages enable row level security;
 
 create policy "public can insert" on owner_signups for insert to anon with check (true);
 create policy "public can insert" on sale_reports  for insert to anon with check (true);
 create policy "public can insert" on broker_claims for insert to anon with check (true);
+create policy "public can insert" on contact_messages for insert to anon with check (handled = false);
 -- memberships: no public policy. Only you (service role) can write it.
 
 grant usage on schema public to anon;
-grant insert on owner_signups, sale_reports, broker_claims to anon;
+grant insert on owner_signups, sale_reports, broker_claims, contact_messages to anon;
 grant usage on all sequences in schema public to anon;

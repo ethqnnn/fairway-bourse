@@ -49,6 +49,16 @@ You do once, after the domain is live:
 - SICC committee transfer counts, club fee pages, Ministry of Law lease announcements.
 - Not collected: ClubMarket SG (its terms forbid scraping) and Facebook posts.
 
+## Languages and currencies
+
+English pages are at the root; Chinese, Japanese and Korean at /zh/, /ja/ and /ko/, each with hreflang links so search engines show the right one. Text lives in `translations/<code>.json`, keyed by the English wording. After any wording change, `python build.py` lists untranslated text in `translations/missing.json`. To add a language (for example Bahasa Melayu for Malaysia), add it to `LANGS` in `i18n.py` and create its JSON file.
+
+Prices are recorded in S$. Visitors can show them in 14 currencies; rates come from ExchangeRate-API each week (`pipeline/fx.py`). Each language opens in its own currency (Chinese CNY, Japanese JPY, Korean KRW) until the visitor picks one.
+
+## Contact page
+
+`/contact/` saves messages to the `contact_messages` table in Supabase. Run `supabase/002_contact_messages.sql` once in the Supabase SQL Editor, then read messages in the Table Editor.
+
 ## Site assistant (chatbot)
 
 `api/chat/index.js` is a Vercel function. It answers only from `chat-context.md`, which `build.py` writes every build from the same data as the pages, so it is always as current as the site. It uses Claude Haiku 5.5.

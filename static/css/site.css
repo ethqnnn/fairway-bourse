@@ -30,6 +30,11 @@ LAYOUT  Green masthead, then market pages modelled on the best collector marketp
   --display:"Bodoni Moda","Didot","Bodoni 72",Georgia,serif;
   --sans:"Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
 }
+:root:lang(zh){--display:"Bodoni Moda","Songti SC","STSong","Noto Serif SC","Source Han Serif SC",Georgia,serif;--sans:"Schibsted Grotesk","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif}
+:root:lang(ja){--display:"Bodoni Moda","Hiragino Mincho ProN","Yu Mincho","Noto Serif JP","Source Han Serif JP",Georgia,serif;--sans:"Schibsted Grotesk","Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic","Meiryo","Noto Sans JP",system-ui,sans-serif}
+:root:lang(ko){--display:"Bodoni Moda","AppleMyungjo","Nanum Myeongjo","Noto Serif KR","Source Han Serif KR",Georgia,serif;--sans:"Schibsted Grotesk","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif}
+:root:is(:lang(zh),:lang(ja),:lang(ko)) h1,:root:is(:lang(zh),:lang(ja),:lang(ko)) h2,:root:is(:lang(zh),:lang(ja),:lang(ko)) h3{letter-spacing:0;line-height:1.25;word-break:keep-all;overflow-wrap:anywhere}
+:root:is(:lang(zh),:lang(ja),:lang(ko)) body{line-height:1.75}
 :root,[style*="--club"]{--club-ink:light-dark(var(--club),color-mix(in oklab,var(--club) 42%,#F2F5F1))}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
@@ -67,13 +72,13 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.85em;ove
 /* nav */
 .nav{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:10px 32px;flex-wrap:wrap;padding:12px max(5vw,18px);background:color-mix(in oklab,var(--paper) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--rule)}
 .wordmark{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
-.wordmark span{font:600 22px/1 var(--display);letter-spacing:-.01em}
+.wordmark span{font:600 22px/1 var(--display);letter-spacing:-.01em;white-space:nowrap}
 .rosette-mark{color:var(--bond)}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .rosette-mark{color:#9CC3B6}}
 :root[data-theme=dark] .rosette-mark{color:#9CC3B6}
 .nav nav{display:flex;flex-wrap:wrap;gap:2px 24px;align-items:center;font-size:15px;margin-left:auto}
 .nav-tools{display:flex;align-items:center;gap:6px;order:3}
-.icon-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:44px;min-height:44px;padding:0 10px;border:1px solid transparent;border-radius:999px;background:transparent;color:var(--ink);font:500 15px var(--sans);cursor:pointer}
+.icon-btn{white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:44px;min-height:44px;padding:0 10px;border:1px solid transparent;border-radius:999px;background:transparent;color:var(--ink);font:500 15px var(--sans);cursor:pointer}
 .icon-btn:hover{background:color-mix(in oklab,var(--ink) 7%,transparent)}
 .icon-btn svg{width:20px;height:20px}
 .theme-btn .i-sun{display:none}
@@ -81,6 +86,30 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.85em;ove
 :root[data-theme=dark] .theme-btn .i-moon{display:none}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .theme-btn .i-sun{display:block}:root:not([data-theme=light]) .theme-btn .i-moon{display:none}}
 .menu-btn{display:none;border-color:var(--rule-strong);padding:0 16px}
+/* language and currency */
+.prefs{position:relative}
+.prefs summary{list-style:none;gap:6px;padding:0 10px}
+.prefs summary::-webkit-details-marker{display:none}
+.prefs-now{display:inline-flex;gap:5px;font-size:13px;font-weight:500;letter-spacing:.02em}
+.prefs-now span+span{color:var(--muted)}
+.prefs[open] summary{background:color-mix(in oklab,var(--ink) 7%,transparent)}
+.prefs-panel{position:absolute;right:0;top:calc(100% + 8px);z-index:30;width:min(320px,calc(100vw - 24px));padding:16px 18px 14px;background:var(--panel);border:1px solid var(--rule-strong);border-radius:14px;box-shadow:0 24px 50px -18px rgba(0,0,0,.4)}
+.prefs-h{font-size:12.5px;color:var(--muted);margin:0 0 8px}
+.prefs-h+ul,.prefs-h+div{margin-bottom:16px}
+.prefs-langs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.prefs-langs a{display:flex;align-items:center;min-height:40px;padding:0 12px;border:1px solid var(--rule-strong);border-radius:10px;text-decoration:none;font-size:15px}
+.prefs-langs a[aria-current]{border-color:var(--ink);background:color-mix(in oklab,var(--ink) 6%,transparent);font-weight:500}
+.prefs-curs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.prefs-curs button{min-height:36px;border:1px solid var(--rule-strong);border-radius:8px;background:transparent;color:var(--ink);font:500 13px var(--sans);cursor:pointer}
+.prefs-curs button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.prefs-note{font-size:12px;color:var(--muted);margin:0}
+.fx-note{background:color-mix(in oklab,var(--bond) 10%,var(--paper));border-bottom:1px solid var(--rule);padding:10px max(5vw,18px)}
+.fx-note[hidden]{display:none}
+.fx-note p{max-width:1200px;margin:0 auto;font-size:13.5px;color:var(--ink)}
+.fx-note button{margin-left:6px;padding:2px 10px;border:1px solid var(--rule-strong);border-radius:999px;background:var(--panel);color:var(--ink);font:500 13px var(--sans);cursor:pointer}
+.plain-list{list-style:none;padding:0;margin:0 0 1em}
+.plain-list li{padding:12px 0;border-bottom:1px solid var(--rule)}
+@media (min-width:761px) and (max-width:1180px){.nav nav .nav-contact{display:none}}
 .nav nav a{text-decoration:none;padding:10px 0;color:var(--muted)}
 .nav nav a:hover,.nav nav a[aria-current]{color:var(--ink)}
 .nav nav a[aria-current]{box-shadow:inset 0 -1px 0 var(--ink)}
@@ -159,8 +188,9 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.85em;ove
 /* forms */
 label,legend{display:block;font-size:14px;font-weight:500;margin:16px 0 6px}
 label:first-child,legend:first-child{margin-top:0}
-input,select{width:100%;min-height:48px;font:16px var(--sans);color:var(--ink);background:var(--paper);border:1px solid var(--rule-strong);border-radius:8px;padding:11px 14px}
-input:focus,select:focus{border-color:var(--ink);outline:none;box-shadow:0 0 0 3px color-mix(in oklab,var(--club-ink) 18%,transparent)}
+input,select,textarea{width:100%;min-height:48px;font:16px var(--sans);color:var(--ink);background:var(--paper);border:1px solid var(--rule-strong);border-radius:8px;padding:11px 14px}
+textarea{min-height:140px;resize:vertical;line-height:1.5}
+input:focus,select:focus,textarea:focus{border-color:var(--ink);outline:none;box-shadow:0 0 0 3px color-mix(in oklab,var(--club-ink) 18%,transparent)}
 select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-position:calc(100% - 20px) 22px,calc(100% - 15px) 22px;background-size:5px 5px;background-repeat:no-repeat;padding-right:40px}
 fieldset{border:0;padding:0;margin:16px 0 0;min-width:0}
 .seg-opts{display:flex;gap:4px;padding:4px;border-radius:999px;background:color-mix(in oklab,var(--ink) 6%,transparent)}
@@ -379,6 +409,10 @@ fieldset{border:0;padding:0;margin:16px 0 0;min-width:0}
 }
 @media (max-width:760px){
   .nav{padding-block:8px;gap:0 8px;flex-wrap:nowrap}
+  .nav-tools{gap:2px;flex:none}
+  .wordmark{min-width:0}
+  .prefs summary{padding:0 8px}
+  .prefs-now span+span{display:none}
   .wordmark span{font-size:20px}
   .menu-btn{display:inline-flex}
   .nav nav{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;gap:0;margin:0;padding:8px max(5vw,18px) 18px;background:var(--paper);border-bottom:1px solid var(--rule);box-shadow:0 18px 30px -18px rgba(0,0,0,.35);font-size:18px}
@@ -392,6 +426,12 @@ fieldset{border:0;padding:0;margin:16px 0 0;min-width:0}
   .chip{flex:none}
   .band{padding-block:clamp(40px,10vw,56px)}
   .faq summary{font-size:19px}
+}
+@media (max-width:430px){
+  .wordmark span{font-size:18px}
+  .wordmark .rosette-mark{width:22px;height:22px}
+  .menu-btn{padding:0 12px}
+  .icon-btn{min-width:40px}
 }
 @media (max-width:600px){
   table{font-size:14px}

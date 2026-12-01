@@ -1,12 +1,13 @@
 <!DOCTYPE html>
-<html lang="en-SG">
+<html lang="{{ I.info.html }}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{ page.title }}</title>
 <meta name="description" content="{{ page.description }}">
 <link rel="canonical" href="{{ site.url }}{{ page.path }}">
-<link rel="alternate" hreflang="en-SG" href="{{ site.url }}{{ page.path }}">
+{% for a in page.alternates %}<link rel="alternate" hreflang="{{ a.hreflang }}" href="{{ a.href }}">
+{% endfor %}<link rel="alternate" hreflang="x-default" href="{{ site.url }}{{ page.en_path }}">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
 <meta name="theme-color" content="#1D5446" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0C1412" media="(prefers-color-scheme: dark)">
@@ -18,7 +19,7 @@
 <meta property="og:title" content="{{ page.title }}">
 <meta property="og:description" content="{{ page.description }}">
 <meta property="og:url" content="{{ site.url }}{{ page.path }}">
-<meta property="og:locale" content="en_SG">
+<meta property="og:locale" content="{{ I.info.og }}">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="{{ page.title }}">
 <meta name="twitter:description" content="{{ page.description }}">
@@ -32,21 +33,37 @@
 {% endfor %}
 </head>
 <body{% if page.club %} style="--club:{{ page.club.ink }}"{% endif %}>
-<a class="skip" href="#main">Skip to content</a>
+<a class="skip" href="#main">{{ t("Skip to content") }}</a>
 <header class="nav">
-  <a class="wordmark" href="{{ u('/') }}" aria-label="{{ site.name }} home">{{ rosette_mark | safe }}<span>{{ site.name }}</span></a>
+  <a class="wordmark" href="{{ u('/') }}" aria-label="{{ t('{name} home', name=site.name) }}">{{ rosette_mark | safe }}<span>{{ site.name }}</span></a>
   <div class="nav-tools">
-    <button class="icon-btn theme-btn" type="button" aria-label="Switch to dark mode" title="Light or dark"><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg></button>
-    <button class="icon-btn menu-btn" type="button" aria-expanded="false" aria-controls="main-nav">Menu</button>
+    <details class="prefs">
+      <summary class="icon-btn" aria-label="{{ t('Language and currency') }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span class="prefs-now"><span>{{ I.code | upper }}</span><span data-cur-label>{{ I.info.currency }}</span></span></summary>
+      <div class="prefs-panel">
+        <p class="prefs-h">{{ t("Language") }}</p>
+        <ul class="prefs-langs">
+          {% for a in page.alternates %}<li><a href="{{ a.link }}" hreflang="{{ a.hreflang }}" lang="{{ a.hreflang }}"{% if a.code == I.code %} aria-current="true"{% endif %}>{{ a.name }}</a></li>{% endfor %}
+        </ul>
+        <p class="prefs-h">{{ t("Show prices in") }}</p>
+        <div class="prefs-curs" role="group" aria-label="{{ t('Show prices in') }}">
+          {% for c in currencies %}<button type="button" data-cur="{{ c }}">{{ c }}</button>{% endfor %}
+        </div>
+        <p class="prefs-note">{{ t("Memberships are bought and sold in Singapore dollars. Other currencies are converted at this week's rate.") }}</p>
+      </div>
+    </details>
+    <button class="icon-btn theme-btn" type="button" aria-label="{{ t('Switch to dark mode') }}" title="{{ t('Light or dark') }}"><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg></button>
+    <button class="icon-btn menu-btn" type="button" aria-expanded="false" aria-controls="main-nav">{{ t("Menu") }}</button>
   </div>
-  <nav id="main-nav" aria-label="Main">
-    <a href="{{ u('/clubs/') }}"{% if page.section == 'clubs' %} aria-current="page"{% endif %}>Clubs</a>
-    <a href="{{ u('/value/') }}"{% if page.section == 'value' %} aria-current="page"{% endif %}>Value a membership</a>
-    <a href="{{ u('/leases/') }}"{% if page.section == 'leases' %} aria-current="page"{% endif %}>Lease expiry</a>
-    <a href="{{ u('/method/') }}"{% if page.section == 'method' %} aria-current="page"{% endif %}>How we measure</a>
-    <a class="nav-cta" href="{{ u('/report-a-sale/') }}">Report a sale</a>
+  <nav id="main-nav" aria-label="{{ t('Main') }}">
+    <a href="{{ u('/clubs/') }}"{% if page.section == 'clubs' %} aria-current="page"{% endif %}>{{ t("Clubs") }}</a>
+    <a href="{{ u('/value/') }}"{% if page.section == 'value' %} aria-current="page"{% endif %}>{{ t("Value a membership") }}</a>
+    <a href="{{ u('/leases/') }}"{% if page.section == 'leases' %} aria-current="page"{% endif %}>{{ t("Lease expiry") }}</a>
+    <a href="{{ u('/method/') }}"{% if page.section == 'method' %} aria-current="page"{% endif %}>{{ t("How we measure") }}</a>
+    <a class="nav-contact" href="{{ u('/contact/') }}"{% if page.section == 'contact' %} aria-current="page"{% endif %}>{{ t("Contact") }}</a>
+    <a class="nav-cta" href="{{ u('/report-a-sale/') }}">{{ t("Report a sale") }}</a>
   </nav>
 </header>
+<div class="fx-note" data-fx-note hidden><p><span data-fx-text></span> <button type="button" data-cur="SGD">{{ t("Show S$") }}</button></p></div>
 <main id="main">
 {% block main %}{% endblock %}
 </main>
@@ -54,52 +71,53 @@
   <div class="foot-grid">
     <div>
       <p class="foot-name">{{ site.name }}</p>
-      <p>{{ site.tagline }}. Prices are asking prices from public listings unless marked as sold. They are a guide, not an offer or a valuation for lending.</p>
-      <p class="foot-ledger">The record holds {{ market.event_count }} entries. Latest fingerprint <code>{{ market.chain_head[:16] }}</code>. <a href="{{ u('/data/') }}">Open data and ledger</a></p>
+      <p>{{ t("Singapore golf membership prices, checked every week.") }} {{ t("Indicative prices are what sellers and brokers ask, unless marked as sold. They are a guide, not an offer or a valuation for lending.") }}</p>
+      <p class="foot-ledger">{{ t("The record holds {count} entries.", count=market.event_count) }} {{ t("Latest fingerprint") }} <code>{{ market.chain_head[:16] }}</code>. <a href="{{ u('/data/') }}">{{ t("Open data and ledger") }}</a></p>
     </div>
     <div>
-      <p class="foot-h">Clubs</p>
+      <p class="foot-h">{{ t("Clubs") }}</p>
       <ul>{% for c in market.clubs %}<li><a href="{{ u('/clubs/' ~ c.id ~ '/') }}">{{ c.short }}</a></li>{% endfor %}</ul>
     </div>
     <div>
-      <p class="foot-h">Use the index</p>
+      <p class="foot-h">{{ t("Use the index") }}</p>
       <ul>
-        <li><a href="{{ u('/value/') }}">Value a membership</a></li>
-        <li><a href="{{ u('/report-a-sale/') }}">Report a sale price</a></li>
-        <li><a href="{{ u('/brokers/') }}">For brokers</a></li>
-        <li><a href="{{ u('/leases/') }}">Golf lease expiry dates</a></li>
-        <li><a href="{{ u('/method/') }}">How we measure</a></li>
-        <li><a href="{{ u('/data/') }}">Open data</a></li>
+        <li><a href="{{ u('/value/') }}">{{ t("Value a membership") }}</a></li>
+        <li><a href="{{ u('/report-a-sale/') }}">{{ t("Report a sale price") }}</a></li>
+        <li><a href="{{ u('/brokers/') }}">{{ t("For brokers") }}</a></li>
+        <li><a href="{{ u('/leases/') }}">{{ t("Golf lease expiry dates") }}</a></li>
+        <li><a href="{{ u('/method/') }}">{{ t("How we measure") }}</a></li>
+        <li><a href="{{ u('/data/') }}">{{ t("Open data") }}</a></li>
+        <li><a href="{{ u('/contact/') }}">{{ t("Contact us") }}</a></li>
       </ul>
     </div>
   </div>
-  <p class="foot-small">Updated {{ fmt_date(market.as_of) }}. Not affiliated with any club. Club names belong to their clubs.</p>
+  <p class="foot-small">{{ t("Updated {date}.", date=fmt_date(market.as_of)) }} {{ t("Not affiliated with any club. Club names belong to their clubs.") }}{% if public_config.fx.source %} {{ t("Exchange rates:") }} <a href="https://www.exchangerate-api.com" rel="nofollow noopener">ExchangeRate-API</a>.{% endif %}</p>
 </footer>
 <div class="chat" data-chat>
-  <button class="chat-launch" type="button" aria-expanded="false" aria-controls="chat-panel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 5.5h16v10H10l-4.5 3.5v-3.5H4z" stroke-linejoin="round"/></svg><span>Ask a question</span></button>
+  <button class="chat-launch" type="button" aria-expanded="false" aria-controls="chat-panel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 5.5h16v10H10l-4.5 3.5v-3.5H4z" stroke-linejoin="round"/></svg><span>{{ t("Ask a question") }}</span></button>
   <section id="chat-panel" class="chat-panel" role="dialog" aria-labelledby="chat-h" hidden>
     <header class="chat-head">
-      <div><h2 id="chat-h">Ask {{ site.name }}</h2><p>Answers come only from the prices, sources and rules on this site.</p></div>
-      <button class="icon-btn chat-close" type="button" aria-label="Close the assistant"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      <div><h2 id="chat-h">{{ t("Ask {name}", name=site.name) }}</h2><p>{{ t("Answers come only from the prices, sources and rules on this site.") }}</p></div>
+      <button class="icon-btn chat-close" type="button" aria-label="{{ t('Close the assistant') }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     </header>
     <div class="chat-log" aria-live="polite"></div>
     <div class="chat-starters">
       {% if page.club %}{% set cs = page.club.short %}
-      <button type="button">What does a {{ cs }} membership cost now?</button>
-      <button type="button">How much lease is left at {{ cs }}?</button>
-      <button type="button">What fees does a buyer pay at {{ cs }}?</button>
+      <button type="button">{{ t("What does a {club} membership cost now?", club=cs) }}</button>
+      <button type="button">{{ t("How much lease is left at {club}?", club=cs) }}</button>
+      <button type="button">{{ t("What fees does a buyer pay at {club}?", club=cs) }}</button>
       {% else %}
-      <button type="button">Which golf courses close in 2030?</button>
-      <button type="button">How is the indicative price worked out?</button>
-      <button type="button">Which club costs least per year of lease?</button>
+      <button type="button">{{ t("Which golf courses close in 2030?") }}</button>
+      <button type="button">{{ t("How is the indicative price worked out?") }}</button>
+      <button type="button">{{ t("Which club costs least per year of lease?") }}</button>
       {% endif %}
     </div>
     <form class="chat-form">
-      <label class="sr-only" for="chat-input">Your question</label>
-      <textarea id="chat-input" rows="1" maxlength="1200" placeholder="Ask about prices, fees or leases" enterkeyhint="send"></textarea>
-      <button class="chat-send" type="submit" aria-label="Send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <label class="sr-only" for="chat-input">{{ t("Your question") }}</label>
+      <textarea id="chat-input" rows="1" maxlength="1200" placeholder="{{ t('Ask about prices, fees or leases') }}" enterkeyhint="send"></textarea>
+      <button class="chat-send" type="submit" aria-label="{{ t('Send') }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     </form>
-    <p class="chat-foot">A guide, not financial advice. Check with the club or a broker before you act.</p>
+    <p class="chat-foot">{{ t("A guide, not financial advice. Check with the club or a broker before you act.") }}</p>
   </section>
 </div>
 <script>window.FI_CONFIG={{ public_config | tojson }};</script>
