@@ -41,5 +41,18 @@
         }
       ]
     }
+  ],
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "fairway-bourse.vercel.app"
+        }
+      ],
+      "destination": "https://fairwaybourse.com/:path*",
+      "permanent": true
+    }
   ]
 }
