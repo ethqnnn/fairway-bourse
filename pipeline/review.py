@@ -30,7 +30,7 @@ def split(new_events: list[dict], as_of: date) -> tuple[list[dict], list[dict]]:
     accept, hold = [], []
     by_class: dict[str, list[dict]] = {}
     for e in new_events:
-        if e["type"] != "ask" or not e.get("class_uid"):
+        if e["type"] not in ("ask", "quote") or not e.get("class_uid"):
             accept.append(e)
             continue
         by_class.setdefault(e["class_uid"], []).append(e)

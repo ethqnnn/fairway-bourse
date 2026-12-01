@@ -1,5 +1,18 @@
 {
-  "carousell": {"enabled": true, "note": "Public listings. Check Carousell's terms before relying on it long term."},
-  "sicc_transfers": {"enabled": true, "note": "SICC committee decisions: monthly approved transfer counts."},
-  "fee_watch": {"enabled": true, "note": "Flags changes on club fee pages for review."}
+  "carousell": {
+    "enabled": true,
+    "note": "Public listings. Check Carousell's terms before relying on it long term."
+  },
+  "brokers": {
+    "enabled": true,
+    "note": "Published price boards of Singolf Services, Tee Up Marketing and Active Golf Services. ClubMarket SG is not collected: its terms forbid scraping."
+  },
+  "sicc_transfers": {
+    "enabled": true,
+    "note": "SICC committee decisions: monthly approved transfer counts."
+  },
+  "fee_watch": {
+    "enabled": true,
+    "note": "Flags changes on club fee pages for review."
+  }
 }

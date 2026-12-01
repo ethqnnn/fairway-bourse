@@ -69,6 +69,35 @@
       "url": "https://www.sicc.org.sg",
       "published": null,
       "publisher": "The Singapore Island Country Club"
+    },
+    "singolf": {
+      "title": "Singolf Services: membership price board (last done and available sellers)",
+      "url": "https://singolf.com/prices",
+      "published": null,
+      "publisher": "Singolf Services",
+      "kind": "broker"
+    },
+    "teeup": {
+      "title": "Tee Up Marketing: current membership prices",
+      "url": "https://www.teeup-golf.com/how%20to%20eng.htm",
+      "published": null,
+      "publisher": "Tee Up Marketing Enterprises",
+      "kind": "broker"
+    },
+    "activegolf": {
+      "title": "Active Golf Services: club info with membership prices",
+      "url": "https://activegolf.com.sg/club-info-with-the-membership-price/",
+      "published": null,
+      "publisher": "Active Golf Services",
+      "kind": "broker"
+    },
+    "teeup-history": {
+      "title": "Tee Up Marketing: Singapore golf membership price history, 1990 onwards",
+      "url": "https://www.teeup-golf.com/cc/pricehistory/sin_golf.htm",
+      "published": null,
+      "accessed": "2026-12-01",
+      "publisher": "Tee Up Marketing Enterprises",
+      "kind": "history"
     }
   },
   "clubs": [

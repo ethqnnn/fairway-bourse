@@ -17,9 +17,9 @@
   </div>
   {% for c in clubs %}{% set h = c.headline %}
   <a class="board-row" role="row" href="{{ u('/clubs/' ~ c.id ~ '/') }}" style="--club:{{ c.ink }}">
-    <span role="cell" class="b-club">{{ rosettes_small[c.id] | safe }}<span><strong>{{ c.name }}</strong><small>{% if h %}{{ h.name }}, {{ h.counted }} listing{{ "" if h.counted == 1 else "s" }}{% else %}{{ c.classes[0].name }}, no recent listing{% endif %}</small></span></span>
+    <span role="cell" class="b-club">{{ rosettes_small[c.id] | safe }}<span><strong>{{ c.name }}</strong><small>{% if h %}{{ h.name }}, {{ h.basis_short }}{% else %}{{ c.classes[0].name }}, no recent listing{% endif %}</small></span></span>
     <span role="cell" class="b-price">{% if h %}<span class="fig">{{ money(h.indicative) }}</span>{% else %}<span class="nil">No recent listing</span>{% endif %}</span>
-    <span role="cell" class="b-range">{% if h and h.low != h.high %}{{ sgd(h.low) }} to {{ sgd(h.high) }}{% elif h %}One listing{% else %}{% set ls = c.classes[0].last_seen %}{% if ls %}Last {{ sgd(ls.price) }}, {{ fmt_month(ls.posted) }}{% endif %}{% endif %}</span>
+    <span role="cell" class="b-range">{% if h and h.low != h.high %}{{ sgd(h.low) }} to {{ sgd(h.high) }}{% elif h %}{{ h.basis_line }}{% else %}{% set ls = c.classes[0].last_seen %}{% if ls %}Last {{ sgd(ls.price) }}, {{ fmt_month(ls.posted) }}{% endif %}{% endif %}</span>
     <span role="cell" class="b-year">{% if h and h.per_year %}<strong>{{ sgd(h.per_year) }}</strong>{% else %}–{% endif %}</span>
     <span role="cell" class="b-lease">{{ lease_pill(c) }}</span>
   </a>

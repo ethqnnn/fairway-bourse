@@ -22,12 +22,13 @@
         </div>
         {% endif %}
         <div class="ask">
-          <span class="panel-label" data-out="ask-label">{% if h.indicative %}Indicative asking price{% else %}No listing in the last six months{% endif %}</span>
+          <span class="panel-label" data-out="ask-label">{% if h.indicative %}Indicative price{% else %}No listing in the last six months{% endif %}</span>
           <span class="ask-fig{% if not h.indicative %} quiet{% endif %}" data-out="ask">{% if h.indicative %}{{ money(h.indicative) }}{% elif h.last_seen %}{{ money(h.last_seen.price) }}{% else %}–{% endif %}</span>
           <p class="ask-sub" data-out="ask-sub">
-            {% if h.indicative %}{% if h.counted > 1 %}Median of {{ h.counted }} listings, {{ sgd(h.low) }} to {{ sgd(h.high) }}{% else %}From one listing{% endif %}{% elif h.last_seen %}Last seen asking in {{ fmt_month(h.last_seen.posted) }}; too old to count{% endif %}
-            {% if h.vs_prior %}<span class="pill {{ 'pill-up' if h.vs_prior.pct > 0 else 'pill-down' }}">{{ "+" if h.vs_prior.pct > 0 else "" }}{{ h.vs_prior.pct }}% vs {{ fmt_month(h.vs_prior.posted) }} report</span>{% endif %}
+            {% if h.indicative %}{{ h.basis_line }}{% elif h.last_seen %}Last seen asking in {{ fmt_month(h.last_seen.posted) }}; too old to count{% endif %}
+            {% if h.vs_prior %}<span class="pill {{ 'pill-up' if h.vs_prior.pct > 0 else 'pill-down' }}">{{ "+" if h.vs_prior.pct > 0 else "" }}{{ h.vs_prior.pct }}% vs {{ 'last sale' if h.vs_prior.type == 'sale' else fmt_month(h.vs_prior.posted) ~ ' report' }}</span>{% endif %}
           </p>
+          <p class="last-done" data-out="last-sale"{% if not h.last_sale %} hidden{% endif %}>{{ h.last_sale_text or "" }}</p>
         </div>
         <dl class="stats">
           <div><dt>Transfer fee</dt><dd data-out="fee">{% if h.transfer_fee %}{{ sgd(h.transfer_fee) }}{% else %}Ask the club{% endif %}</dd></div>
@@ -51,7 +52,7 @@
       {% if history_series %}
       <p class="fineprint" style="margin:0">{{ history_title }}</p>
       <div class="fig chart" data-chart='{{ history_series | tojson }}' role="img" aria-label="{{ history_title }}"></div>
-      <p class="fineprint">Earlier points are prices reported in the press. The last point is this week's median asking price. Sold prices will replace both as they are reported.</p>
+      <p class="fineprint">Yearly figures from Tee Up Marketing's price history (local individual, transfer fee included), press reports and brokers' last completed sales. The last point is this week's indicative price.</p>
       {% else %}
       <p class="lede" style="font-size:16px">We found no published past prices for {{ club.short }}. Every weekly reading from now on is kept in the record, so the chart builds week by week.</p>
       {% endif %}
@@ -72,24 +73,50 @@
   <div class="wrap">
     <div class="section-head">
       <h2 id="list-h">Listings</h2>
-      <p>Listings older than six months stay here for the record but don't count.</p>
+      <p>Individual adverts. Ones older than six months stay here for the record but don't count.</p>
     </div>
-    <table class="tbl stack">
+    <table class="tbl stack listing-tbl">
       <thead><tr><th scope="col">Posted</th><th scope="col">Membership</th><th scope="col" class="num">Asking</th><th scope="col">Note</th><th scope="col">Source</th></tr></thead>
       <tbody>
       {% for e in all_listings %}
       <tr{% if e.stale %} class="stale"{% endif %}>
-        <td>{{ fmt_date(e.posted) }}{% if e.stale %}, not counted{% endif %}</td>
-        <td>{{ e.class_name }}</td>
-        <td class="num"><span class="price">{{ money(e.price) }}</span></td>
-        <td>{{ e.detail or "" }}</td>
-        <td>{{ src(e.source_id) }}</td>
+        <td data-l="Posted">{{ fmt_date(e.posted) }}{% if e.stale %}, not counted{% endif %}</td>
+        <td data-l="Membership">{{ e.class_name }}</td>
+        <td data-l="Asking" class="num"><span class="price">{{ money(e.price) }}</span></td>
+        <td data-l="Note">{{ e.detail or "" }}</td>
+        <td data-l="Source">{{ src(e.source_id) }}</td>
       </tr>
       {% endfor %}
       </tbody>
     </table>
   </div>
 </section>
+
+{% set boards = [] %}{% for k in club.classes %}{% for q in k.quotes %}{% set _ = boards.append((k, q)) %}{% endfor %}{% if k.last_sale %}{% set _ = boards.append((k, k.last_sale)) %}{% endif %}{% endfor %}
+{% if boards %}
+<section class="band band-rule" aria-labelledby="brokers-h">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="brokers-h">Broker price boards</h2>
+      <p>Each broker's current price counts once, like one listing. A board not updated for {{ market.quote_days }} days stops counting.</p>
+    </div>
+    <table class="tbl stack listing-tbl">
+      <thead><tr><th scope="col">Board date</th><th scope="col">Membership</th><th scope="col" class="num">Price</th><th scope="col">What it is</th><th scope="col">Broker</th></tr></thead>
+      <tbody>
+      {% for k, q in boards %}
+      <tr{% if q.stale %} class="stale"{% endif %}>
+        <td data-l="Board date">{{ fmt_date(q.posted) }}{% if q.stale %}, not counted{% endif %}</td>
+        <td data-l="Membership">{{ k.name }}</td>
+        <td data-l="Price" class="num"><span class="price">{{ money(q.price) }}</span></td>
+        <td data-l="What it is">{% if q.type == 'sale' %}Last completed sale (history, not counted){% elif 'Seller asking' in (q.detail or '') %}A seller's asking price{% else %}Broker's current price{% endif %}{% if q.includes_transfer_fee %}, transfer fee included{% endif %}</td>
+        <td data-l="Broker">{{ src(q.source_id) }}</td>
+      </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endif %}
 
 <section class="band band-rule" aria-labelledby="trust-h">
   <div class="wrap two">

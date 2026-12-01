@@ -16,9 +16,9 @@ CLUB_PATTERNS = [
     ("tmcc", r"tanah\s*merah|\btmcc\b"),
     ("laguna", r"laguna national|laguna golf"),
     ("seletar", r"seletar"),
-    ("orchid", r"orchid country|orchid club|\bocc\b"),
+    ("orchid", r"orchid country|orchid club|orchid cc|\bocc\b"),
     ("warren", r"\bwarren\b"),
-    ("changi", r"changi golf"),
+    ("changi", r"changi golf|changi cc|changi country"),
     ("keppel", r"\bkeppel\b"),
 ]
 NOT_SINGAPORE = r"horizon hills|hidden castle|johor|batam|bintan|malaysia|kuala lumpur|\bkl\b"

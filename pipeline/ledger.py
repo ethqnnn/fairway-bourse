@@ -48,6 +48,8 @@ def verify(events: list[dict]) -> bool:
 
 
 def dedupe_key(e: dict) -> str:
+    if e.get("type") == "quote":  # a broker's board price: one entry per price per board update
+        return f"quote|{e['source_id']}|{e.get('listing_id')}|{e.get('price')}|{e.get('posted')}"
     if e.get("listing_id"):  # one advert, one entry per asking price (a price cut is a new entry)
         return f"{e['type']}|{e['source_id']}|{e['listing_id']}|{e.get('price')}"
     return "|".join(str(e.get(k)) for k in ("type", "class_uid", "club_id", "price", "posted", "source_id", "detail"))

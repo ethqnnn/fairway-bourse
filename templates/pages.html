@@ -53,11 +53,11 @@
 {% elif page.kind == 'method' %}
 <section class="band"><div class="wrap narrow prose">
   <h2>Where prices come from</h2>
-  <p>Each week we collect asking prices from public listings, currently Carousell, and the clubs' own published fees and transfer records. We store the club, the membership type, the price, the date it was posted and the source. We never store or publish sellers' names or numbers.</p>
+  <p>Each week we collect asking prices from public listings on Carousell, the price boards that three membership brokers publish (Singolf Services, Tee Up Marketing and Active Golf Services), and the clubs' own published fees and transfer records. Tee Up's yearly prices back to 1990 give each club its long history. We store the club, the membership type, the price, the date and the source. We never store or publish anyone's name or number. Sites whose terms forbid automated collection are left out.</p>
   <h2>The indicative price</h2>
-  <p>For each membership type, the indicative price is the median of asking prices posted in the last {{ market.window_days }} days. The median ignores one unusually high or low listing. Listings older than that stay on the club page for the record but are not counted.</p>
+  <p>For each membership type, the indicative price is the median of two kinds of price: asking prices from individual listings posted in the last {{ market.window_days }} days, and the current price on each broker's board, if the board was updated in the last {{ market.quote_days }} days. Each broker counts once, the same as one listing, so no single broker outweighs the open market. The median ignores one unusually high or low price. Older listings stay on the club page for the record but are not counted.</p>
   <h2>Asking, reported and sold</h2>
-  <p>An asking price is what a seller wants. A reported price comes from a press report. A sold price is what a buyer paid, reported to us by a buyer, seller or broker. As sold prices come in, they will lead the index and asking prices will become a secondary guide.</p>
+  <p>An asking price is what a seller wants. A broker's current price is what the broker says a membership will change hands for now. A reported price comes from a press report or a broker's yearly figure. A sold price is what a buyer paid: brokers' "last done" prices and sales reported to us by buyers and sellers. Sold prices are shown beside the indicative price and in the history. As enough of them come in, they will lead the index.</p>
   <h2>Checks before anything is published</h2>
   <p>If a new figure would move a membership's indicative price by more than 20% in a week, or is far from the current price (below 60% or above 150% of it), it is held for review instead of going live. Duplicate listings are counted once.</p>
   <h2>A record nobody can quietly edit</h2>

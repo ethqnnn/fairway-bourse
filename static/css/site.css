@@ -2,7 +2,7 @@
 VOICE   A private bank's statement crossed with a golf club's honours board: quiet, exact, expensive.
 IDEA    A register of engraved titles. Each club is a denomination with its own ink and rosette.
 PICTURE Home: the leaderboard printed on a certificate. Club pages: the title itself, like a product shot.
-COLOUR  Paper white, deep bond green fields, one ink per club, seal red only for leases that end.
+COLOUR  Paper white, bond green fields (lifted a step lighter in Dec 2026), one ink per club, seal red only for leases that end.
 TYPE    Bodoni Moda for names, titles and prices; Schibsted Grotesk for everything else.
 LAYOUT  Green masthead, then market pages modelled on the best collector marketplaces, 1200px measure.
 */
@@ -20,12 +20,12 @@ LAYOUT  Green masthead, then market pages modelled on the best collector marketp
   --faint:light-dark(#8A938E,#6F7A75);
   --rule:light-dark(#E3E5DF,#24302C);
   --rule-strong:light-dark(#C9CDC5,#34423D);
-  --bond:#0F3D35;
-  --mast:light-dark(#0F3D35,#0A2622);
+  --bond:#1D5446;
+  --mast:light-dark(#1D5446,#11332C);
   --on-mast:#F1F4F0;
   --seal:light-dark(#A8321C,#EE7C63);
   --up:light-dark(#1E6B47,#6FCB98);
-  --club:#0F3D35;
+  --club:#1D5446;
   --shadow:0 1px 2px rgba(10,20,17,.06),0 12px 32px -16px rgba(10,20,17,.22);
   --display:"Bodoni Moda","Didot","Bodoni 72",Georgia,serif;
   --sans:"Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
@@ -71,7 +71,16 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.85em;ove
 .rosette-mark{color:var(--bond)}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .rosette-mark{color:#9CC3B6}}
 :root[data-theme=dark] .rosette-mark{color:#9CC3B6}
-.nav nav{display:flex;flex-wrap:wrap;gap:2px 24px;align-items:center;font-size:15px}
+.nav nav{display:flex;flex-wrap:wrap;gap:2px 24px;align-items:center;font-size:15px;margin-left:auto}
+.nav-tools{display:flex;align-items:center;gap:6px;order:3}
+.icon-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:44px;min-height:44px;padding:0 10px;border:1px solid transparent;border-radius:999px;background:transparent;color:var(--ink);font:500 15px var(--sans);cursor:pointer}
+.icon-btn:hover{background:color-mix(in oklab,var(--ink) 7%,transparent)}
+.icon-btn svg{width:20px;height:20px}
+.theme-btn .i-sun{display:none}
+:root[data-theme=dark] .theme-btn .i-sun{display:block}
+:root[data-theme=dark] .theme-btn .i-moon{display:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .theme-btn .i-sun{display:block}:root:not([data-theme=light]) .theme-btn .i-moon{display:none}}
+.menu-btn{display:none;border-color:var(--rule-strong);padding:0 16px}
 .nav nav a{text-decoration:none;padding:10px 0;color:var(--muted)}
 .nav nav a:hover,.nav nav a[aria-current]{color:var(--ink)}
 .nav nav a[aria-current]{box-shadow:inset 0 -1px 0 var(--ink)}
@@ -232,6 +241,8 @@ fieldset{border:0;padding:0;margin:16px 0 0;min-width:0}
 .ask-fig.quiet{color:var(--muted)}
 .ask-sub{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;font-size:15px;color:var(--muted);margin:0}
 .market-main .btn-row{margin:24px 0 4px}
+.last-done{margin:10px 0 0;font-size:14.5px;color:var(--ink)}
+.last-done[hidden]{display:none}
 
 /* tables */
 .tbl{width:100%;border-collapse:collapse;margin-top:8px}
@@ -318,9 +329,32 @@ fieldset{border:0;padding:0;margin:16px 0 0;min-width:0}
   .cert-head{padding-right:76px}
   .cert-seal{width:64px;top:18px;right:18px}
 }
+@media (max-width:900px){
+  .market-main{order:-1}
+  .title-cert{display:grid;grid-template-columns:96px minmax(0,1fr);gap:4px 18px;align-items:center;text-align:left;padding:22px 24px}
+  .title-cert .cert-kicker{grid-column:1/-1;margin:0 0 6px;font-size:16px}
+  .title-cert .rosette-big{grid-row:2/span 2;width:96px;margin:0}
+  .title-cert .cert-class{margin:0;font-size:22px;align-self:end}
+  .title-cert .cert-uid{margin:0;align-self:start}
+  .title-cert .cert-lease{grid-column:1/-1;margin-top:14px;padding-top:12px;font-size:13px}
+}
+@media (max-width:760px){
+  .nav{padding-block:8px;gap:0 8px;flex-wrap:nowrap}
+  .wordmark span{font-size:20px}
+  .menu-btn{display:inline-flex}
+  .nav nav{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;gap:0;margin:0;padding:8px max(5vw,18px) 18px;background:var(--paper);border-bottom:1px solid var(--rule);box-shadow:0 18px 30px -18px rgba(0,0,0,.35);font-size:18px}
+  .nav.open nav{display:flex}
+  .nav nav a{padding:14px 0;border-bottom:1px solid var(--rule)}
+  .nav nav a[aria-current]{box-shadow:none;font-weight:500}
+  .nav nav .nav-cta{margin-top:14px;text-align:center;border-bottom:0;padding:14px 16px}
+  .ask-fig{font-size:clamp(50px,15vw,64px)}
+  .market-main h1{margin-bottom:16px}
+  .chips{flex-wrap:nowrap;overflow-x:auto;margin-inline:calc(-1 * max(5vw,18px));padding-inline:max(5vw,18px);scrollbar-width:none}
+  .chip{flex:none}
+  .band{padding-block:clamp(40px,10vw,56px)}
+  .faq summary{font-size:19px}
+}
 @media (max-width:600px){
-  .nav nav{width:100%;flex-wrap:nowrap;overflow-x:auto;gap:20px;scrollbar-width:none}
-  .nav nav a{flex:none}
   table{font-size:14px}
   .stack thead{display:none}
   .stack tr{display:grid;padding-block:12px;border-bottom:1px solid var(--rule)}
@@ -331,5 +365,14 @@ fieldset{border:0;padding:0;margin:16px 0 0;min-width:0}
   .stack tbody th{display:block;border:0;padding:0 0 4px}
   .foot-grid{grid-template-columns:minmax(0,1fr)}
   .stats div:nth-child(even){padding-left:12px}
+  .listing-tbl tr{grid-template-columns:minmax(0,1fr) auto;gap:0 12px;padding-block:12px}
+  .listing-tbl td{padding:0;padding-inline-start:0}
+  .listing-tbl td::before{display:none}
+  .listing-tbl td:nth-child(1){grid-column:1;grid-row:1;font-weight:500}
+  .listing-tbl td:nth-child(2){grid-column:1;grid-row:2;color:var(--muted);font-size:13.5px}
+  .listing-tbl td:nth-child(3){grid-column:2;grid-row:1/span 2;align-self:center;text-align:end}
+  .listing-tbl td:nth-child(4),.listing-tbl td:nth-child(5){grid-column:1/-1;font-size:13px;color:var(--muted);margin-top:2px}
+  .listing-tbl td:nth-child(5){display:inline}
+  .listing-tbl .price{font-size:22px}
 }
 @media print{.nav,.foot,.form{display:none}.mast{background:none;color:#000}}

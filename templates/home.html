@@ -7,17 +7,17 @@
       <h1>What Singapore golf memberships are asking this week</h1>
       <div>
         <span class="mast-date">Week of {{ fmt_date(week_of) }}</span>
-        <p>Indicative prices for {{ priced_clubs }} private clubs, from {{ market.listing_count }} public listings posted in the last six months. Updated every Monday.</p>
+        <p>Indicative prices for {{ priced_clubs }} private clubs, from {{ market.ask_count }} public listings and {{ market.broker_count }} brokers' price boards. Updated every Monday.</p>
       </div>
     </div>
     <div class="cert">
       <div class="cert-head">
         <p class="cert-title">Register of transferable memberships</p>
-        <p class="cert-meta">Sorted by indicative asking price</p>
+        <p class="cert-meta">Sorted by indicative price</p>
         <div class="cert-seal">{{ seal | safe }}</div>
       </div>
       {{ board(market.clubs) }}
-      <div class="cert-foot"><span>Asking prices are what sellers want, not what buyers paid.</span><a href="{{ u('/method/') }}">How we measure</a></div>
+      <div class="cert-foot"><span>Indicative prices are what sellers and brokers ask, not what buyers paid.</span><a href="{{ u('/method/') }}">How we measure</a></div>
     </div>
   </div>
 </section>
@@ -40,17 +40,17 @@
         {% if sicc_meeting_value %}
         <p class="note-fig"><span class="cur">S$</span>{{ sgd_short(sicc_meeting_value)[2:] }}</p>
         <h3>of SICC memberships approved for transfer at one committee meeting</h3>
-        <p>SICC's committee approved 26 local ordinary transfers on 7 July 2025, plus 11 family and foreign transfers. Valued at this week's indicative ask of {{ sgd(sicc_ask) }}, that one meeting moved about {{ sgd(sicc_meeting_value) }} of memberships. These titles trade every month; the prices just aren't published anywhere.</p>
+        <p>SICC's committee approved 26 local ordinary transfers on 7 July 2025, plus 11 family and foreign transfers. Valued at this week's indicative ask of {{ sgd(sicc_ask) }}, that one meeting moved about {{ sgd(sicc_meeting_value) }} of memberships. These titles trade every month, yet most sale prices are never published.</p>
         {% else %}
         <p class="note-fig">26</p>
         <h3>SICC memberships approved for transfer at one committee meeting</h3>
-        <p>SICC's committee approved 26 local ordinary transfers on 7 July 2025, plus 11 family and foreign transfers. These titles trade every month; the prices just aren't published anywhere.</p>
+        <p>SICC's committee approved 26 local ordinary transfers on 7 July 2025, plus 11 family and foreign transfers. These titles trade every month, yet most sale prices are never published.</p>
         {% endif %}
         <p class="note-src">{{ src('sicc-gc-2025-07') }}</p>
       </article>
       <article class="note">
-        <h3>Tanah Merah asks sit below last year's reported price</h3>
-        <p>Listings ask {{ sgd(tmcc_ask) }}, against S$208,000 reported in July 2025. That same month the government said the Garden course lease ends in 2035.</p>
+        <h3>Tanah Merah sits below last year's reported price</h3>
+        <p>The indicative price is {{ sgd(tmcc_ask) }}, against S$208,000 reported in July 2025. That same month the government said the Garden course lease ends in 2035.</p>
         <p class="note-src">{{ src('caproasia-2025-07') }}, {{ src('mlaw-2025') }}</p>
       </article>
       <article class="note">

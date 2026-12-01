@@ -1,6 +1,6 @@
 """The weekly job. Run by GitHub Actions every Monday morning (Singapore time).
 
-1. Collect asking prices and transfer counts from each enabled source.
+1. Collect asking prices, broker board prices and transfer counts from each enabled source.
 2. Hold anything suspicious for review; append the rest to the hash-chained ledger.
 3. Check club fee pages for changes.
 4. Write data/weekly_report.md, a plain summary of what moved.
@@ -33,6 +33,11 @@ def main():
             collected += carousell.fetch(today)
         except Exception as e:
             problems.append(f"Carousell: {e}")
+    if CONFIG.get("brokers", {}).get("enabled"):
+        from sources import brokers
+        got, issues = brokers.fetch(today)
+        collected += got
+        problems += [f"Broker board {i}" for i in issues]
     if CONFIG.get("sicc_transfers", {}).get("enabled"):
         from sources import sicc_transfers
         try:
@@ -66,7 +71,7 @@ def main():
              f"New entries added to the record: {len(added)}. Held for review: {len(hold)}.", ""]
     lines += ["## Price moves", ""] + (moves or ["- No indicative price changed."]) + [""]
     if hold:
-        lines += ["## Held for review", ""] + [f"- {e['club_id']} {e.get('class_uid')}: S${e['price']:,} posted {e['posted']} ({e.get('source_url')})" for e in hold] + [""]
+        lines += ["## Held for review", ""] + [f"- {e['club_id']} {e.get('class_uid')} ({e['type']}, {e['source_id']}): S${e['price']:,} posted {e['posted']} ({e.get('source_url')})" for e in hold] + [""]
     if fee_changes:
         lines += ["## Fee pages to check", ""] + [f"- {f['club_id']}: {f['issue']} ({f['url']})" for f in fee_changes] + [""]
     if problems:

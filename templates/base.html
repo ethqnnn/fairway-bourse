@@ -8,7 +8,9 @@
 <link rel="canonical" href="{{ site.url }}{{ page.path }}">
 <link rel="alternate" hreflang="en-SG" href="{{ site.url }}{{ page.path }}">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
-<meta name="theme-color" content="#0F3D35">
+<meta name="theme-color" content="#1D5446" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0C1412" media="(prefers-color-scheme: dark)">
+<script>try{var t=localStorage.getItem("fb-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
 {% if site.google_site_verification %}<meta name="google-site-verification" content="{{ site.google_site_verification }}">{% endif %}
 {% if site.bing_site_verification %}<meta name="msvalidate.01" content="{{ site.bing_site_verification }}">{% endif %}
 <meta property="og:type" content="{{ page.og_type or 'website' }}">
@@ -33,7 +35,11 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav">
   <a class="wordmark" href="{{ u('/') }}" aria-label="{{ site.name }} home">{{ rosette_mark | safe }}<span>{{ site.name }}</span></a>
-  <nav aria-label="Main">
+  <div class="nav-tools">
+    <button class="icon-btn theme-btn" type="button" aria-label="Switch to dark mode" title="Light or dark"><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg></button>
+    <button class="icon-btn menu-btn" type="button" aria-expanded="false" aria-controls="main-nav">Menu</button>
+  </div>
+  <nav id="main-nav" aria-label="Main">
     <a href="{{ u('/clubs/') }}"{% if page.section == 'clubs' %} aria-current="page"{% endif %}>Clubs</a>
     <a href="{{ u('/value/') }}"{% if page.section == 'value' %} aria-current="page"{% endif %}>Value a membership</a>
     <a href="{{ u('/leases/') }}"{% if page.section == 'leases' %} aria-current="page"{% endif %}>Lease expiry</a>

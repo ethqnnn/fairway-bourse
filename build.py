@@ -102,6 +102,12 @@ ROSETTES_SMALL = {c["id"]: rosette_svg((c["headline"] or c["classes"][0])["uid"]
 SEAL = rosette_svg("FAIRWAY-BOURSE-SEAL", "currentColor", None, "rosette rosette-seal", "full", "Fairway Bourse seal")
 MARK = rosette_svg("FAIRWAY-BOURSE-SEAL", "currentColor", 26, "rosette rosette-mark", "lite")
 
+for _c in MARKET["clubs"]:
+    for _k in _c["classes"]:
+        ls = _k.get("last_sale")
+        _k["last_sale_text"] = (f"Last done {sgd(ls['price'])}: {MARKET['sources'][ls['source_id']]['publisher']}, {fmt_date(ls['posted'])}"
+                                if ls else None)
+
 # ---------- data for the valuation tool ----------
 TOOL_DATA = {"as_of": MARKET["as_of"], "clubs": []}
 for c in MARKET["clubs"]:
@@ -109,7 +115,7 @@ for c in MARKET["clubs"]:
         "id": c["id"], "name": c["name"], "short": c["short"], "years_left": c["years_left"],
         "url_path": f"/clubs/{c['id']}/",
         "classes": [{"uid": k["uid"], "name": k["name"], "indicative": k["indicative"], "low": k.get("low"),
-                     "high": k.get("high"), "counted": k["counted"], "transfer_fee": k["transfer_fee"],
+                     "high": k.get("high"), "counted": k["counted"], "transfer_fee": k["transfer_fee"], "basis_line": k["basis_line"],
                      "per_year": k["per_year"], "last_seen": k.get("last_seen")} for k in c["classes"]],
     })
 
@@ -126,7 +132,7 @@ def home_faqs():
     if priced:
         lo = min(priced, key=lambda c: c["headline"]["indicative"])
         hi = max(priced, key=lambda c: c["headline"]["indicative"])
-        cost = (f"As of {fmt_date(MARKET['as_of'])}, indicative asking prices run from {sgd(lo['headline']['indicative'])} at {lo['name']} "
+        cost = (f"As of {fmt_date(MARKET['as_of'])}, indicative prices run from {sgd(lo['headline']['indicative'])} at {lo['name']} "
                 f"to {sgd(hi['headline']['indicative'])} at {hi['name']}. ")
     else:
         cost = "This week's listings are still being collected. "
@@ -139,13 +145,13 @@ def home_faqs():
               "Keppel Club's Sime course and SICC's Bukit course end on 31 Dec 2030 and become a public course. Tanah Merah's Garden course ends on 31 Dec 2035. "
               "The public Mandai Executive Golf Course closes on 31 Dec 2026. Source: Ministry of Law, 7 July 2025."},
         {"q": "Is the indicative price what I would get if I sold?",
-         "a": "Not exactly. It is the median asking price of listings from the last six months. Sellers often accept less, and transfer fees and agent fees change what each side ends up paying or receiving. Sold prices reported to us will lead the index as they come in."},
+         "a": "Not exactly. It is the median of asking prices from listings in the last six months and the current prices on brokers' published price boards. Sellers often accept less, and transfer fees and agent fees change what each side ends up paying or receiving. Brokers' last completed sales are shown next to it on each club page."},
         {"q": "Who pays the transfer fee when a membership is sold?",
          "a": "Buyer and seller agree it between them. Orchid Country Club's rules, for example, ask both sides to state whether the agreed price includes the transfer fee. Always confirm which way a quoted price works."},
         {"q": "How often are prices updated?",
-         "a": "Every Monday. Each club page shows the date of every listing counted."},
+         "a": "Every Monday. Each club page shows the date of every listing and broker price counted."},
         {"q": "Where does the data come from?",
-         "a": "Public listings, the clubs' own published fees and transfer records, government lease announcements, and sale prices reported by owners and brokers. Every figure links to its source."},
+         "a": "Public listings on Carousell, the price boards of three membership brokers (Singolf Services, Tee Up Marketing and Active Golf Services), Tee Up's yearly price history back to 1990, the clubs' own published fees and transfer records, and government lease announcements. Every figure links to its source."},
     ]
 
 
@@ -155,8 +161,9 @@ def club_faqs(c):
     yr = AS_OF.year
     if h:
         out.append({"q": f"How much is a {c['short']} membership in {yr}?",
-                    "a": f"The indicative asking price for a {c['short']} {h['name'].lower()} membership is {sgd(h['indicative'])} as of {fmt_date(MARKET['as_of'])}"
-                         + (f", the median of {h['counted']} listings from {sgd(h['low'])} to {sgd(h['high'])}." if h["counted"] > 1 else ", from one listing.")})
+                    "a": f"The indicative price for a {c['short']} {h['name'].lower()} membership is {sgd(h['indicative'])} as of {fmt_date(MARKET['as_of'])}. "
+                         + h["basis_line"] + "."
+                         + (f" {h['last_sale_text']}." if h.get("last_sale_text") else "")})
     else:
         ls = c["classes"][0].get("last_seen")
         out.append({"q": f"How much is a {c['short']} membership in {yr}?",
@@ -207,9 +214,10 @@ def history_for(c):
     h = c["headline"]
     if not h or not h["history"]:
         return None, None
-    pts = [{"date": e["posted"], "price": e["price"], "kind": "Reported"} for e in h["history"]]
-    pts.append({"date": MARKET["as_of"], "price": h["indicative"], "kind": "Asking now"})
-    title = f"{h['name']}: reported prices, then this week's ask"
+    pts = [{"date": e["posted"], "price": e["price"], "kind": "Sold" if e["type"] == "sale" else "Reported"} for e in h["history"]]
+    pts.append({"date": MARKET["as_of"], "price": h["indicative"], "kind": "Now"})
+    first = min(e["posted"] for e in h["history"])[:4]
+    title = f"{h['name']}, {first} to this week"
     return {"points": pts, "ink": c["ink"]}, title
 
 
@@ -230,7 +238,7 @@ def main():
         shutil.rmtree(OUT)
     OUT.mkdir()
     shutil.copytree(ROOT / "static", OUT / "static", ignore=shutil.ignore_patterns("archivo*", "brygada*"))
-    css = (OUT / "static/css/site.css").read_text().replace("__WAVE_URI__", wave_band_data_uri("#9FC2B7", 0.22))
+    css = (OUT / "static/css/site.css").read_text().replace("__WAVE_URI__", wave_band_data_uri("#A9CDBF", 0.22))
     (OUT / "static/css/site.css").write_text(css)
 
     paths = []
@@ -276,7 +284,7 @@ def main():
                        "offers": {"@type": "AggregateOffer", "priceCurrency": "SGD", "lowPrice": h["low"], "highPrice": h["high"],
                                   "offerCount": h["counted"], "availability": "https://schema.org/InStock"}})
         class_rosettes = {k["uid"]: rosette_svg(k["uid"], "currentColor", None, "rosette rosette-big", "full", f"Rosette for {k['uid']}") for k in c["classes"]}
-        club_data = {"classes": [{key: k.get(key) for key in ("uid", "name", "indicative", "low", "high", "counted", "transfer_fee", "subscription", "per_year", "last_seen", "vs_prior")} for k in c["classes"]]}
+        club_data = {"classes": [{key: k.get(key) for key in ("uid", "name", "indicative", "low", "high", "counted", "transfer_fee", "subscription", "per_year", "last_seen", "vs_prior", "basis_line", "last_sale_text")} for k in c["classes"]]}
         sids = [co["source"] for co in c["courses"]] + [n["source"] for n in c["notes"]]
         for k in c["classes"]:
             sids += [k.get("transfer_fee_source"), k.get("subscription_source")] + [e["source_id"] for e in k["listings"] + k["history"]]
@@ -352,15 +360,17 @@ def write_seo_files(paths):
     robots = "".join(f"User-agent: {b}\nAllow: /\n\n" for b in bots) + "User-agent: *\nAllow: /\n\n" + f"Sitemap: {base}/sitemap.xml\n"
     (OUT / "robots.txt").write_text(robots)
     (OUT / f"{SITE['indexnow_key']}.txt").write_text(SITE["indexnow_key"])
-    (OUT / "favicon.svg").write_text(rosette_svg("FAIRWAY-BOURSE-SEAL", "#12463D", None, "rosette", "lite").replace("<svg ", '<svg xmlns="http://www.w3.org/2000/svg" ', 1))
+    (OUT / "favicon.svg").write_text(rosette_svg("FAIRWAY-BOURSE-SEAL", "#1D5446", None, "rosette", "lite").replace("<svg ", '<svg xmlns="http://www.w3.org/2000/svg" ', 1))
     lines = [f"# {SITE['name']}", "",
              f"> Weekly indicative asking prices, transfer fees and land lease dates for transferable golf club memberships in Singapore. Updated every Monday. Last update: {fmt_date(MARKET['as_of'])}.",
-             "", "Prices are medians of public asking prices posted in the last six months, not sold prices. Every figure on the site links to its source.", "",
+             "", "Indicative prices are medians of public asking prices posted in the last six months and the current prices on three brokers' published price boards (each broker counts once). Brokers' last completed sales and yearly prices back to 1990 are shown as history. Every figure on the site links to its source.", "",
              "## Indicative asking prices this week", ""]
     for c in MARKET["clubs"]:
         h = c["headline"]
         lease = "; ".join(f"{co['name']} to {co['lease_end']}" for co in c["courses"])
-        price = f"{sgd(h['indicative'])} ({h["name"].lower()}, {h["counted"]} listing{"s" if h["counted"] != 1 else ""})" if h else "no listing in the last six months"
+        price = f"{sgd(h['indicative'])} ({h['name'].lower()}; {h['basis_line'][0].lower() + h['basis_line'][1:]})" if h else "no listing in the last six months"
+        if h and h.get("last_sale_text"):
+            price += f". {h['last_sale_text']}"
         lines.append(f"- [{c['name']}]({base}/clubs/{c['id']}/): {price}. Lease: {lease}.")
     lines += ["", "## Key pages", "",
               f"- [Value a membership]({base}/value/): price, transfer fee, lease left, price per lease year",

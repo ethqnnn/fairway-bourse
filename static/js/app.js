@@ -1,4 +1,26 @@
 {
+
+  // header: light/dark switch and the phone menu
+  const root = document.documentElement;
+  const themeBtn = document.querySelector('.theme-btn');
+  const isDark = () => root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+  const labelTheme = () => themeBtn && themeBtn.setAttribute('aria-label', isDark() ? 'Switch to light mode' : 'Switch to dark mode');
+  if (themeBtn) {
+    labelTheme();
+    themeBtn.addEventListener('click', () => {
+      root.dataset.theme = isDark() ? 'light' : 'dark';
+      try { localStorage.setItem('fb-theme', root.dataset.theme); } catch (e) {}
+      labelTheme();
+      window.dispatchEvent(new Event('fb-theme'));
+    });
+  }
+  const navEl = document.querySelector('.nav'), menuBtn = document.querySelector('.menu-btn');
+  if (navEl && menuBtn) {
+    const setMenu = open => { navEl.classList.toggle('open', open); menuBtn.setAttribute('aria-expanded', String(open)); menuBtn.textContent = open ? 'Close' : 'Menu'; };
+    menuBtn.addEventListener('click', () => setMenu(!navEl.classList.contains('open')));
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && navEl.classList.contains('open')) { setMenu(false); menuBtn.focus(); } });
+    navEl.querySelectorAll('nav a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+  }
   const CFG = window.FI_CONFIG || {};
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -45,7 +67,7 @@
       tool.style.setProperty('--club', getComputedStyle(document.body).getPropertyValue('--club'));
       if (k.indicative) {
         setMoney(out('price'), k.indicative);
-        out('range').textContent = k.counted > 1 ? `Median of ${k.counted} listings, ${sgd(k.low)} to ${sgd(k.high)}` : 'From one recent listing';
+        out('range').textContent = k.basis_line || '';
       } else {
         out('price').textContent = 'No recent listing';
         out('range').textContent = k.last_seen ? `Last seen asking ${sgd(k.last_seen.price)} in ${fmtMonth(k.last_seen.posted)}` : '';
@@ -87,19 +109,21 @@
       set('class-name', k.name); set('uid', k.uid);
       const fig = o('ask');
       if (k.indicative) {
-        set('ask-label', 'Indicative asking price'); setMoney(fig, k.indicative); fig.classList.remove('quiet');
+        set('ask-label', 'Indicative price'); setMoney(fig, k.indicative); fig.classList.remove('quiet');
       } else {
         set('ask-label', 'No listing in the last six months'); setMoney(fig, k.last_seen ? k.last_seen.price : null); fig.classList.add('quiet');
       }
       const sub = o('ask-sub'); sub.textContent = '';
-      sub.append(k.indicative ? (k.counted > 1 ? `Median of ${k.counted} listings, ${sgd(k.low)} to ${sgd(k.high)}` : 'From one listing')
+      sub.append(k.indicative ? (k.basis_line || '')
         : (k.last_seen ? `Last seen asking in ${fmtMonth(k.last_seen.posted)}; too old to count` : 'No listing recorded yet'));
       if (k.vs_prior) {
         const pill = document.createElement('span');
         pill.className = 'pill ' + (k.vs_prior.pct > 0 ? 'pill-up' : 'pill-down');
-        pill.textContent = `${k.vs_prior.pct > 0 ? '+' : ''}${k.vs_prior.pct}% vs ${fmtMonth(k.vs_prior.posted)} report`;
+        pill.textContent = `${k.vs_prior.pct > 0 ? '+' : ''}${k.vs_prior.pct}% vs ${k.vs_prior.type === 'sale' ? 'last sale' : fmtMonth(k.vs_prior.posted) + ' report'}`;
         sub.append(' ', pill);
       }
+      const ls = o('last-sale');
+      if (ls) { ls.textContent = k.last_sale_text || ''; ls.hidden = !k.last_sale_text; }
       set('fee', k.transfer_fee ? sgd(k.transfer_fee) : 'Ask the club');
       set('sub', k.subscription ? 'S$' + k.subscription.toLocaleString('en-SG', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : 'Ask the club');
       set('per-year', k.per_year ? sgd(k.per_year) : '–');
@@ -180,13 +204,36 @@
       const line = pts.map(p => x(p.t) + ',' + y(p.price)).join(' ');
       s += `<polygon fill="${ink}" fill-opacity=".08" points="${x(pts[0].t)},${H - m.b + 6} ${line} ${x(pts[pts.length - 1].t)},${H - m.b + 6}"/>`;
       s += `<polyline fill="none" stroke="${ink}" stroke-width="1.75" stroke-linejoin="round" points="${line}"/>`;
+      const many = pts.length > 8;
+      const peak = pts.reduce((a, p, i) => (p.price > pts[a].price ? i : a), 0);
+      const last = pts.length - 1;
+      const peakClear = peak !== 0 && peak !== last && Math.abs(x(pts[peak].t) - x(pts[last].t)) > 120 && Math.abs(x(pts[peak].t) - x(pts[0].t)) > 120;
+      const labelled = new Set(many ? [0, last].concat(peakClear ? [peak] : []) : pts.map((_, i) => i));
       pts.forEach((p, i) => {
         const cx = x(p.t), cy = y(p.price), anchor = i === 0 ? 'start' : i === pts.length - 1 ? 'end' : 'middle';
-        const now = p.kind !== 'Reported';
-        s += `<circle cx="${cx}" cy="${cy}" r="${now ? 6 : 4.5}" fill="${now ? ink : 'var(--cert)'}" stroke="${ink}" stroke-width="2"/>`;
-        s += `<text x="${cx}" y="${cy - 14}" text-anchor="${anchor}" font-size="${narrow ? 15 : 19}" font-family="Bodoni Moda, Georgia, serif" font-weight="500" fill="currentColor">${sgd(p.price)}</text>`;
-        s += `<text x="${cx}" y="${H - 14}" text-anchor="${anchor}" font-size="13" fill="currentColor" fill-opacity=".65">${fmtMonth(p.date)}${narrow ? '' : ', ' + p.kind.toLowerCase()}</text>`;
+        const now = p.kind === 'Now', sold = p.kind === 'Sold';
+        if (!many || now || sold) {
+          s += `<circle cx="${cx}" cy="${cy}" r="${now ? 6 : 4.5}" fill="${now || sold ? ink : 'var(--cert)'}" stroke="${ink}" stroke-width="2"/>`;
+        }
+        if (labelled.has(i)) {
+          const above = !(many && i === peak && cy < m.t + 10);
+          s += `<text x="${cx}" y="${above ? cy - 14 : cy + 24}" text-anchor="${anchor}" font-size="${narrow ? 15 : 19}" font-family="Bodoni Moda, Georgia, serif" font-weight="500" fill="currentColor">${sgd(p.price)}</text>`;
+        }
+        if (!many) {
+          s += `<text x="${cx}" y="${H - 14}" text-anchor="${anchor}" font-size="13" fill="currentColor" fill-opacity=".65">${fmtMonth(p.date)}${narrow ? '' : ', ' + p.kind.toLowerCase()}</text>`;
+        }
       });
+      if (many) {  // year ticks instead of a date under every point
+        const y0 = new Date(tMin).getFullYear(), y1 = new Date(tMax).getFullYear();
+        const step = Math.max(1, Math.ceil((y1 - y0) / (narrow ? 4 : 7) / 5) * 5);
+        for (let yr = Math.ceil(y0 / step) * step; yr <= y1; yr += step) {
+          const tx = x(new Date(yr + '-01-01T00:00:00').getTime());
+          if (tx < m.l + 44 || tx > W - m.r - 44) continue;
+          s += `<text x="${tx}" y="${H - 14}" text-anchor="middle" font-size="13" fill="currentColor" fill-opacity=".65">${yr}</text>`;
+        }
+        s += `<text x="${m.l}" y="${H - 14}" font-size="13" fill="currentColor" fill-opacity=".65">${y0}</text>`;
+        s += `<text x="${W - m.r}" y="${H - 14}" text-anchor="end" font-size="13" fill="currentColor" fill-opacity=".65">Now</text>`;
+      }
       let svg = box.querySelector('svg');
       if (!svg) { svg = document.createElementNS(svgNS, 'svg'); box.append(svg); }
       svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
@@ -194,5 +241,6 @@
     };
     const ro = new ResizeObserver(draw);
     ro.observe(box);
+    window.addEventListener('fb-theme', draw);
   }
 }

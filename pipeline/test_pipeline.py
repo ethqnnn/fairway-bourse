@@ -34,5 +34,24 @@ dup = to_events([{"title": "Warren Golf & Country Club Social Membership", "pric
                  {"title": "Warren Golf & Country Club Social Membership", "price_sgd": 3188, "posted_ago": "8 days ago", "url": u2}], SEEN, "x", {})
 assert dup[0]["listing_id"] == "1474723948" and "?" not in dup[0]["source_url"]
 assert ledger.dedupe_key(dup[0]) == ledger.dedupe_key(dup[1])
+# broker boards: rows map to the right class, untracked types are skipped, one price per class per board
+from sources.brokers import to_events as board_events, class_for
+rows = {"page_updated": "2026-11-28", "rows": [
+    {"club": "SICC", "membership": "Local Individual", "price_sgd": 350000, "price_kind": "last_sale"},
+    {"club": "SICC", "membership": "Local Individual", "price_sgd": 356000, "price_kind": "asking"},
+    {"club": "SICC", "membership": "Local Corporate", "price_sgd": 450000, "price_kind": "last_sale"},
+    {"club": "Orchid CC", "membership": "Local Individual", "price_sgd": 22000, "price_kind": "last_sale"},
+    {"club": "Changi CC", "membership": "Local Individual", "price_sgd": 9500, "price_kind": "last_sale"},
+    {"club": "Horizon Hills", "membership": "", "price_sgd": 15000, "price_kind": "last_sale"}]}
+b = [(e["type"], e["class_uid"], e["price"]) for e in board_events("singolf", rows, SEEN)]
+assert b == [("sale", "FB-SG-SICC-ORD-L", 350000), ("quote", "FB-SG-SICC-ORD-L", 356000),
+             ("sale", "FB-SG-ORCHID-GOLD-L", 22000), ("sale", "FB-SG-CHANGI-FULL", 9500)], b
+assert class_for("laguna", "Full Individual (Local)") == "FB-SG-LAGUNA-FULL"
+assert class_for("laguna", "Full Corporate (Local), 1 Nominee") is None
+assert class_for("sentosa", "Local Corporate with 2 Nominees") == "FB-SG-SENTOSA-CORP-L"
+assert class_for("orchid", "Silver Golfing") is None and class_for("warren", "Social") == "FB-SG-WARREN-SOC"
+q1 = board_events("teeup", {"page_updated": "2026-12-01", "rows": [{"club": "Keppel Club", "membership": "", "price_sgd": 9000, "price_kind": "indicative"}]}, SEEN)[0]
+q2 = dict(q1, posted="2026-12-08")
+assert ledger.dedupe_key(q1) != ledger.dedupe_key(q2)  # same price on a newer board date is a new reading
 assert ledger.verify(ledger.load())
 print(f"all checks passed: {len(ev)} listings classified, 2 ignored (Malaysian club, S$1 placeholder)")
