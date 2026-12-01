@@ -3,20 +3,46 @@
   const STR = CFG.i18n || {};
   // T('English text', {name: value}) returns the page language's version
   const T = (s, vars) => (STR[s] || s).replace(/\{(\w+)\}/g, (m, k) => (vars && k in vars ? vars[k] : m));
+  window.fbT = T;
 
   // header: light/dark switch and the phone menu
   const root = document.documentElement;
-  const themeBtn = document.querySelector('.theme-btn');
+  const themeBtns = document.querySelectorAll('.theme-btn');
   const isDark = () => root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
-  const labelTheme = () => themeBtn && themeBtn.setAttribute('aria-label', isDark() ? T('Switch to light mode') : T('Switch to dark mode'));
-  if (themeBtn) {
+  const labelTheme = () => themeBtns.forEach(b => {
+    if (b.getAttribute('role') === 'switch') b.setAttribute('aria-checked', String(isDark()));
+    else b.setAttribute('aria-label', isDark() ? T('Switch to light mode') : T('Switch to dark mode'));
+  });
+  labelTheme();
+  themeBtns.forEach(b => b.addEventListener('click', () => {
+    root.dataset.theme = isDark() ? 'light' : 'dark';
+    try { localStorage.setItem('fb-theme', root.dataset.theme); } catch (e) {}
     labelTheme();
-    themeBtn.addEventListener('click', () => {
-      root.dataset.theme = isDark() ? 'light' : 'dark';
-      try { localStorage.setItem('fb-theme', root.dataset.theme); } catch (e) {}
-      labelTheme();
-      window.dispatchEvent(new Event('fb-theme'));
-    });
+    window.dispatchEvent(new Event('fb-theme'));
+  }));
+
+  // phone: the More sheet and the Ask tab
+  const sheet = document.getElementById('more-sheet'), backdrop = document.querySelector('[data-sheet-backdrop]');
+  const moreBtn = document.querySelector('[data-open-more]');
+  const setSheet = open => {
+    if (!sheet) return;
+    sheet.hidden = !open; backdrop.hidden = !open;
+    moreBtn.setAttribute('aria-expanded', String(open));
+    document.documentElement.style.overflow = open ? 'hidden' : '';
+    if (open) (sheet.querySelector('a,button') || sheet).focus(); else moreBtn.focus();
+  };
+  if (moreBtn) {
+    moreBtn.addEventListener('click', () => setSheet(sheet.hidden));
+    backdrop.addEventListener('click', () => setSheet(false));
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && sheet && !sheet.hidden) setSheet(false); });
+    sheet.addEventListener('click', e => { if (e.target.closest('[data-cur]')) setTimeout(() => setSheet(false), 150); });
+  }
+  const askTab = document.querySelector('[data-open-chat]');
+  if (askTab) askTab.addEventListener('click', () => { const l = document.querySelector('.chat-launch'); if (l) l.click(); });
+
+  // phone: long sections start folded so the page reads like an app, not a printout
+  if (matchMedia('(max-width: 760px)').matches) {
+    document.querySelectorAll('[data-fold]').forEach(d => { let keep = false; try { keep = !!(location.hash && d.querySelector(location.hash)); } catch (e) { keep = false; } if (!keep) d.open = false; });
   }
   const navEl = document.querySelector('.nav'), menuBtn = document.querySelector('.menu-btn');
   if (navEl && menuBtn) {
@@ -310,7 +336,7 @@
         }
         if (labelled.has(i)) {
           const above = !(many && i === peak && cy < m.t + 10);
-          s += `<text x="${cx}" y="${above ? cy - 14 : cy + 24}" text-anchor="${anchor}" font-size="${narrow ? 15 : 19}" font-family="Bodoni Moda, Georgia, serif" font-weight="500" fill="currentColor">${sgd(p.price)}</text>`;
+          s += `<text x="${cx}" y="${above ? cy - 14 : cy + 24}" text-anchor="${anchor}" font-size="${narrow ? 14 : 16}" style="font-family:var(--sans)" font-weight="600" fill="currentColor">${sgd(p.price)}</text>`;
         }
         if (!many) {
           s += `<text x="${cx}" y="${H - 14}" text-anchor="${anchor}" font-size="13" fill="currentColor" fill-opacity=".65">${fmtMonth(p.date)}${narrow ? '' : ', ' + p.kind.toLowerCase()}</text>`;
@@ -341,6 +367,7 @@
 
 // site assistant: answers from the site's own data via /api/chat
 {
+  const T = window.fbT || (x => x);
   const box = document.querySelector('[data-chat]');
   if (box) {
     const launch = box.querySelector('.chat-launch'), panel = box.querySelector('.chat-panel');

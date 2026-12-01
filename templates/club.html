@@ -48,7 +48,7 @@
 <section class="band band-rule" aria-labelledby="hist-h">
   <div class="wrap grid-2">
     <div class="panel panel-pad">
-      <h2 id="hist-h" style="font-size:28px">{% if history_series %}{{ t("Price history") }}{% else %}{{ t("Price history starts this week") }}{% endif %}</h2>
+      <h2 id="hist-h">{% if history_series %}{{ t("Price history") }}{% else %}{{ t("Price history starts this week") }}{% endif %}</h2>
       {% if history_series %}
       <p class="fineprint" style="margin:0">{{ history_title }}</p>
       <div class="fig chart" data-chart='{{ history_series | tojson }}' role="img" aria-label="{{ history_title }}"></div>
@@ -58,7 +58,7 @@
       {% endif %}
     </div>
     <div class="panel panel-pad" style="--club:{{ club.ink }}">
-      <h2 style="font-size:28px">{{ t("Land lease") }}</h2>
+      <h2>{{ t("Land lease") }}</h2>
       {% for co in club.courses %}
       <p style="margin:14px 0 4px"><strong style="font-weight:500">{{ t("{course} course", course=co.name) }}</strong>{{ t(", to {date}", date=fmt_date(co.lease_end)) }}</p>
       <p class="{{ 'warn' if 'not renewed' in co.status else 'note-src' }}" style="margin:0">{{ status(co) }}</p>
@@ -70,11 +70,11 @@
 </section>
 
 <section class="band band-rule" aria-labelledby="list-h">
-  <div class="wrap">
-    <div class="section-head">
-      <h2 id="list-h">{{ t("Listings") }}</h2>
+  <details class="wrap fold" open data-fold>
+    <summary class="section-head">
+      <h2 id="list-h">{{ t("Listings") }} <span class="fold-n">{{ all_listings | length }}</span></h2>
       <p>{{ t("Individual adverts. Ones older than six months stay here for the record but don't count.") }}</p>
-    </div>
+    </summary>
     <table class="tbl stack listing-tbl">
       <thead><tr><th scope="col">{{ t("Posted") }}</th><th scope="col">{{ t("Membership") }}</th><th scope="col" class="num">{{ t("Asking") }}</th><th scope="col">{{ t("Note") }}</th><th scope="col">{{ t("Source") }}</th></tr></thead>
       <tbody>
@@ -89,17 +89,17 @@
       {% endfor %}
       </tbody>
     </table>
-  </div>
+  </details>
 </section>
 
 {% set boards = [] %}{% for k in club.classes %}{% for q in k.quotes %}{% set _ = boards.append((k, q)) %}{% endfor %}{% if k.last_sale %}{% set _ = boards.append((k, k.last_sale)) %}{% endif %}{% endfor %}
 {% if boards %}
 <section class="band band-rule" aria-labelledby="brokers-h">
-  <div class="wrap">
-    <div class="section-head">
-      <h2 id="brokers-h">{{ t("Broker price boards") }}</h2>
+  <details class="wrap fold" open data-fold>
+    <summary class="section-head">
+      <h2 id="brokers-h">{{ t("Broker price boards") }} <span class="fold-n">{{ boards | length }}</span></h2>
       <p>{{ t("Each broker's current price counts once, like one listing. A board not updated for {days} days stops counting.", days=market.quote_days) }}</p>
-    </div>
+    </summary>
     <table class="tbl stack listing-tbl">
       <thead><tr><th scope="col">{{ t("Board date") }}</th><th scope="col">{{ t("Membership") }}</th><th scope="col" class="num">{{ t("Price") }}</th><th scope="col">{{ t("What it is") }}</th><th scope="col">{{ t("Broker") }}</th></tr></thead>
       <tbody>
@@ -114,14 +114,15 @@
       {% endfor %}
       </tbody>
     </table>
-  </div>
+  </details>
 </section>
 {% endif %}
 
 <section class="band band-rule" aria-labelledby="trust-h">
-  <div class="wrap two">
+  <details class="wrap fold" open data-fold>
+    <summary class="section-head"><h2 id="trust-h">{{ t("Where these numbers come from") }} <span class="fold-n">{{ club_sources | length }}</span></h2></summary>
+  <div class="two">
     <div>
-      <h2 id="trust-h">{{ t("Where these numbers come from") }}</h2>
       <p class="lede" style="font-size:16px">{{ t("Every figure on this page comes from a named source with a date. Nothing is estimated by hand.") }}</p>
       {% for n in club.notes %}<p>{{ t(n.text) }} <span class="note-src">{{ src(n.source) }}</span></p>{% endfor %}
       <p class="ledger-line">{{ t("Each figure is an entry in a record nobody can quietly edit.") }} {{ t("Latest fingerprint") }} <code>{{ market.chain_head[:24] }}</code>. <a href="{{ u('/method/') }}">{{ t("How the record works") }}</a></p>
@@ -132,6 +133,7 @@
       {% endfor %}
     </ul>
   </div>
+  </details>
 </section>
 
 <section class="band band-rule">
