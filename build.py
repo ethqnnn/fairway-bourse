@@ -357,7 +357,7 @@ def _page_text(path: str) -> str:
     import html as _html
     import re as _re
     raw = (OUT / (path.lstrip("/") + "index.html")).read_text()
-    main = raw.split("<main", 1)[1].split("</main>", 1)[0]
+    main = raw.split("<main", 1)[1].split(">", 1)[1].split("</main>", 1)[0]
     main = _re.sub(r"(?s)<(script|style|svg|form)\b.*?</\1>", " ", main)
     main = _re.sub(r"<(br|/p|/h[1-6]|/li|/tr|/summary|/details|/div|/dt|/dd)\b[^>]*>", "\n", main)
     text = _html.unescape(_re.sub(r"<[^>]+>", " ", main))
