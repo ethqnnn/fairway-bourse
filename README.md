@@ -41,6 +41,20 @@ You do once, after the domain is live:
 3. **Press:** the lease-closure page and the SICC transfer numbers are newsworthy. Send them to CNA, The Straits Times, The Edge Singapore and The Peak. One citation from a news site does more than any amount of on-page work.
 4. **Golf communities:** post the weekly board in Singapore golf Facebook groups and on Reddit (r/singapore, r/golf), linking to the club pages.
 
+## Data sources
+
+- Carousell: individual asking prices (check Carousell's terms before relying on it long term).
+- Broker price boards, read weekly by `pipeline/sources/brokers.py`: Singolf Services (last done and available sellers), Tee Up Marketing and Active Golf Services. Each broker's current price counts once toward the indicative price; a board not updated for 60 days stops counting.
+- Tee Up's yearly price history 1990 to 2025, loaded once by `pipeline/backfill_teeup_history.py`.
+- SICC committee transfer counts, club fee pages, Ministry of Law lease announcements.
+- Not collected: ClubMarket SG (its terms forbid scraping) and Facebook posts.
+
+## Site assistant (chatbot)
+
+`api/chat.js` is a Vercel function. It answers only from `chat-context.md`, which `build.py` writes every build from the same data as the pages, so it is always as current as the site. It uses Claude Haiku 5.5.
+
+To switch it on: create an API key at console.anthropic.com, set a monthly spend limit there, then in Vercel go to the project, Settings, Environment Variables, add `ANTHROPIC_API_KEY` for Production, and redeploy. Until then the chat window says it isn't switched on yet.
+
 ## Weekly routine
 
 The workflow commits `data/weekly_report.md`: what moved, what was held for review, and any club fee page that changed.

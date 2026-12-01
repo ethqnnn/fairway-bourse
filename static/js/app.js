@@ -244,3 +244,74 @@
     window.addEventListener('fb-theme', draw);
   }
 }
+
+// site assistant: answers from the site's own data via /api/chat
+{
+  const box = document.querySelector('[data-chat]');
+  if (box) {
+    const launch = box.querySelector('.chat-launch'), panel = box.querySelector('.chat-panel');
+    const log = box.querySelector('.chat-log'), form = box.querySelector('.chat-form');
+    const input = box.querySelector('textarea'), sendBtn = box.querySelector('.chat-send');
+    const starters = box.querySelector('.chat-starters');
+    const KEY = 'fb-chat';
+    let history = [];
+    try { history = JSON.parse(sessionStorage.getItem(KEY) || '[]'); } catch (e) { history = []; }
+    const save = () => { try { sessionStorage.setItem(KEY, JSON.stringify(history.slice(-20))); } catch (e) {} };
+
+    const esc = t => t.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const inline = t => esc(t)
+      .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, (m, a, u) => `<a href="${u}"${u.includes(location.host) ? '' : ' rel="noopener" target="_blank"'}>${a}</a>`)
+      .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+    const render = text => text.trim().split(/\n{2,}/).map(block => {
+      const lines = block.split('\n');
+      if (lines.every(l => /^\s*[-*•]\s+/.test(l))) return '<ul>' + lines.map(l => `<li>${inline(l.replace(/^\s*[-*•]\s+/, ''))}</li>`).join('') + '</ul>';
+      return `<p>${lines.map(l => inline(l.replace(/^#+\s*/, ''))).join('<br>')}</p>`;
+    }).join('');
+
+    const add = (role, text, cls) => {
+      const el = document.createElement('div');
+      el.className = 'msg ' + (cls || (role === 'user' ? 'msg-user' : 'msg-bot'));
+      if (role === 'user') el.textContent = text; else el.innerHTML = render(text);
+      log.append(el); log.scrollTop = log.scrollHeight; return el;
+    };
+    const intro = () => add('assistant', 'Ask me about membership prices, transfer fees, course leases or how the index works. I only answer from what this site has on record.', 'msg-bot msg-note');
+    const paint = () => { log.textContent = ''; intro(); history.forEach(m => add(m.role, m.content)); starters.hidden = history.length > 0; };
+
+    const open = () => { panel.hidden = false; launch.setAttribute('aria-expanded', 'true'); if (!log.childElementCount) paint(); input.focus(); };
+    const close = () => { panel.hidden = true; launch.setAttribute('aria-expanded', 'false'); launch.focus(); };
+    launch.addEventListener('click', open);
+    box.querySelector('.chat-close').addEventListener('click', close);
+    panel.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+
+    const grow = () => { input.style.height = 'auto'; input.style.height = Math.min(input.scrollHeight, 140) + 'px'; };
+    input.addEventListener('input', grow);
+    input.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); form.requestSubmit(); } });
+
+    const ask = async q => {
+      q = q.trim(); if (!q || sendBtn.disabled) return;
+      history.push({ role: 'user', content: q }); save();
+      add('user', q); starters.hidden = true; input.value = ''; grow();
+      sendBtn.disabled = true;
+      const wait = add('assistant', 'Checking the record', 'msg-bot msg-wait');
+      let reply;
+      try {
+        const r = await fetch('/api/chat', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ messages: history }) });
+        const data = await r.json().catch(() => ({}));
+        if (r.ok && data.reply) reply = data.reply;
+        else reply = {
+          not_configured: "The assistant isn't switched on yet. Every price and source is on the club pages in the meantime.",
+          rate: "You've asked a lot of questions in a short time. Give it a few minutes and try again.",
+        }[data.error] || "That didn't go through. Check your connection and try again.";
+        if (r.ok && data.reply) history.push({ role: 'assistant', content: reply }); else history.pop();
+        save();
+      } catch (e) {
+        history.pop(); save();
+        reply = "That didn't go through. Check your connection and try again.";
+      }
+      wait.remove(); add('assistant', reply);
+      sendBtn.disabled = false; input.focus();
+    };
+    form.addEventListener('submit', e => { e.preventDefault(); ask(input.value); });
+    starters.querySelectorAll('button').forEach(b => b.addEventListener('click', () => ask(b.textContent)));
+  }
+}

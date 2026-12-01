@@ -75,6 +75,33 @@
   </div>
   <p class="foot-small">Updated {{ fmt_date(market.as_of) }}. Not affiliated with any club. Club names belong to their clubs.</p>
 </footer>
+<div class="chat" data-chat>
+  <button class="chat-launch" type="button" aria-expanded="false" aria-controls="chat-panel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 5.5h16v10H10l-4.5 3.5v-3.5H4z" stroke-linejoin="round"/></svg><span>Ask a question</span></button>
+  <section id="chat-panel" class="chat-panel" role="dialog" aria-labelledby="chat-h" hidden>
+    <header class="chat-head">
+      <div><h2 id="chat-h">Ask {{ site.name }}</h2><p>Answers come only from the prices, sources and rules on this site.</p></div>
+      <button class="icon-btn chat-close" type="button" aria-label="Close the assistant"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </header>
+    <div class="chat-log" aria-live="polite"></div>
+    <div class="chat-starters">
+      {% if page.club %}{% set cs = page.club.short %}
+      <button type="button">What does a {{ cs }} membership cost now?</button>
+      <button type="button">How much lease is left at {{ cs }}?</button>
+      <button type="button">What fees does a buyer pay at {{ cs }}?</button>
+      {% else %}
+      <button type="button">Which golf courses close in 2030?</button>
+      <button type="button">How is the indicative price worked out?</button>
+      <button type="button">Which club costs least per year of lease?</button>
+      {% endif %}
+    </div>
+    <form class="chat-form">
+      <label class="sr-only" for="chat-input">Your question</label>
+      <textarea id="chat-input" rows="1" maxlength="1200" placeholder="Ask about prices, fees or leases" enterkeyhint="send"></textarea>
+      <button class="chat-send" type="submit" aria-label="Send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </form>
+    <p class="chat-foot">A guide, not financial advice. Check with the club or a broker before you act.</p>
+  </section>
+</div>
 <script>window.FI_CONFIG={{ public_config | tojson }};</script>
 <script src="{{ u('/static/js/app.js') }}" defer></script>
 {% block scripts %}{% endblock %}

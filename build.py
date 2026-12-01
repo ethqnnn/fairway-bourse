@@ -324,6 +324,7 @@ def main():
 
     write_data_files()
     write_seo_files(paths)
+    write_chat_context()
     print(f"built {len(paths)} pages into {OUT.relative_to(ROOT)}/ (as of {MARKET['as_of']}, preview={PREVIEW})")
 
 
@@ -349,6 +350,93 @@ def write_data_files():
         if e["type"] in ("ask", "reported", "sale"):
             w.writerow([e["posted"], e["club_id"], e.get("class_uid") or "", e["type"], e["price"], e["source_id"], e.get("detail") or "", e["hash"]])
     (data_dir / "listings.csv").write_text(buf.getvalue())
+
+
+def _page_text(path: str) -> str:
+    """Visible text of a built page's main content, for the assistant's knowledge file."""
+    import html as _html
+    import re as _re
+    raw = (OUT / (path.lstrip("/") + "index.html")).read_text()
+    main = raw.split("<main", 1)[1].split("</main>", 1)[0]
+    main = _re.sub(r"(?s)<(script|style|svg|form)\b.*?</\1>", " ", main)
+    main = _re.sub(r"<(br|/p|/h[1-6]|/li|/tr|/summary|/details|/div|/dt|/dd)\b[^>]*>", "\n", main)
+    text = _html.unescape(_re.sub(r"<[^>]+>", " ", main))
+    lines = [" ".join(line.split()) for line in text.splitlines()]
+    return "\n".join(line for line in lines if line)
+
+
+def write_chat_context():
+    """chat-context.md: everything the site assistant may use. Built from the same data as the pages."""
+    base, L = SITE["url"], []
+    L += [f"# {SITE['name']}: knowledge for the site assistant", "",
+          f"Site: {base}. Data as of {fmt_date(MARKET['as_of'])} (updated every Monday). Currency: Singapore dollars (S$).",
+          f"{SITE['name']} tracks prices of transferable golf club memberships in Singapore. It is an independent price guide, not a broker, "
+          "not affiliated with any club, and not an offer or a valuation for lending. Clubs approve every transfer and set their own fees.",
+          f"Contact: {SITE['contact_email'] or 'no public email yet; use the forms on the site'}.", "",
+          "Key pages: " + "; ".join(f"{n}: {base}{p}" for n, p in [("Home and price board", "/"), ("All clubs", "/clubs/"), ("Value a membership", "/value/"),
+                                                                    ("Lease expiry dates", "/leases/"), ("How we measure", "/method/"), ("Report a sale", "/report-a-sale/"),
+                                                                    ("For brokers", "/brokers/"), ("Open data", "/data/")]), "",
+          "## Glossary", "",
+          "- Indicative price: the median (middle value) of asking prices from individual listings in the last six months plus each broker's current board price (each broker counts once). Not a sold price.",
+          "- Asking price: what a seller is asking in an advert.",
+          "- Broker's current price: the price a membership broker publishes on its price board.",
+          "- Last done / last completed sale: the most recent sale price a broker reports.",
+          "- Transfer fee: the fee the club charges when a membership changes hands. Who pays it is agreed between buyer and seller.",
+          "- Lease left: years until the club's land lease ends. Price per lease year = indicative price divided by years of lease left.", ""]
+    L += ["## This week's price board", ""]
+    for c in MARKET["clubs"]:
+        h = c["headline"]
+        L.append(f"- {c['name']}: " + (f"{sgd(h['indicative'])} indicative ({h['name'].lower()}; {h['basis_line']})" if h else "no price in the last six months")
+                 + f". Lease: {c['years_left']} years left. Page: {base}/clubs/{c['id']}/")
+    L.append("")
+    for c in MARKET["clubs"]:
+        L += [f"## {c['name']} ({c['short']})", "", f"Page: {base}/clubs/{c['id']}/"]
+        if c.get("website"):
+            L.append(f"Club website: {c['website']}")
+        for co in c["courses"]:
+            L.append(f"- {co['name']} course lease ends {fmt_date(co['lease_end'])}: {co['status']}.")
+        L.append(f"- Years of lease left (longest course): {c['years_left']}.")
+        for n in c["notes"]:
+            L.append(f"- Note: {n['text']} (source: {MARKET['sources'][n['source']]['title']})")
+        for k in c["classes"]:
+            L += ["", f"### {c['short']} {k['name']} (id {k['uid']})"]
+            if k["indicative"]:
+                L.append(f"- Indicative price: {sgd(k['indicative'])}. {k['basis_line']}.")
+            else:
+                ls = k.get("last_seen")
+                L.append("- No indicative price: nothing counted in the window." + (f" Last price seen {sgd(ls['price'])} on {fmt_date(ls['posted'])}." if ls else ""))
+            if k.get("last_sale_text"):
+                L.append(f"- {k['last_sale_text']}.")
+            if k.get("vs_prior"):
+                v = k["vs_prior"]
+                L.append(f"- Change: {v['pct']:+}% against the {'last sale' if v['type'] == 'sale' else 'report'} of {sgd(v['price'])} on {fmt_date(v['posted'])}.")
+            L.append(f"- Transfer fee: {sgd(k['transfer_fee']) if k['transfer_fee'] else 'not published; ask the club'}. "
+                     f"Monthly fee: {('S$' + format(k['subscription'], ',.2f')) if k['subscription'] else 'not published; ask the club'}. "
+                     f"Price per lease year: {sgd(k['per_year']) if k['per_year'] else 'n/a'}.")
+            for q in k["quotes"]:
+                L.append(f"- Broker price: {sgd(q['price'])} from {MARKET['sources'][q['source_id']]['publisher']}, board dated {fmt_date(q['posted'])}"
+                         + (" (transfer fee included)" if q.get("includes_transfer_fee") else "") + (" (too old to count)" if q["stale"] else "") + ".")
+            for e in k["listings"][:12]:
+                old = (AS_OF - date.fromisoformat(e["posted"])).days > MARKET["window_days"]
+                L.append(f"- Listing: asking {sgd(e['price'])}, posted {fmt_date(e['posted'])} on {MARKET['sources'][e['source_id']]['publisher']}"
+                         + (" (older than six months, not counted)" if old else "") + ".")
+            yearly = [e for e in k["history"] if e["source_id"] == "teeup-history"]
+            if yearly:
+                L.append("- Yearly prices (Tee Up Marketing, local individual, transfer fee included): "
+                         + ", ".join(f"{e['posted'][:4]} {sgd_short(e['price'])}" for e in yearly) + ".")
+            for e in k["history"]:
+                if e["source_id"] != "teeup-history":
+                    L.append(f"- {'Sale' if e['type'] == 'sale' else 'Reported'}: {sgd(e['price'])} on {fmt_date(e['posted'])} ({MARKET['sources'][e['source_id']]['publisher']}).")
+        unc = c["unclassified"]
+        if unc:
+            L.append(f"- Also {len(unc)} listing(s) that don't state the membership type, so they are not counted.")
+        L += ["", f"### {c['short']} questions", ""] + [f"Q: {f['q']}\nA: {f['a']}" for f in club_faqs(c)] + [""]
+    L += ["## General questions", ""] + [f"Q: {f['q']}\nA: {f['a']}" for f in home_faqs()] + [""]
+    for name, path in [("How we measure", "/method/"), ("Lease expiry dates", "/leases/"), ("Report a sale", "/report-a-sale/"),
+                       ("For brokers", "/brokers/"), ("Open data", "/data/"), ("Value a membership", "/value/")]:
+        L += [f"## Page: {name} ({base}{path})", "", _page_text(path), ""]
+    L += ["## Sources", ""] + [f"- {s['title']}: {s['url']}" for s in MARKET["sources"].values()]
+    (OUT / "chat-context.md").write_text("\n".join(L) + "\n")
 
 
 def write_seo_files(paths):
