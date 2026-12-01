@@ -1,11 +1,11 @@
-// The site assistant. A Vercel function: POST /api/chat with {messages: [{role, content}, ...]}.
+// The site assistant. A Vercel function: POST /api/chat/ with {messages: [{role, content}, ...]}.
 //
 // It answers only from /chat-context.md, a plain-text file the build writes from the same data
 // as the pages (prices, listings, broker boards, fees, leases, method, FAQs). Needs the
 // ANTHROPIC_API_KEY environment variable in Vercel. Without it the widget says it is switched off.
 
 const MODEL = process.env.CHAT_MODEL || 'claude-haiku-5-5';
-const SITE = (process.env.SITE_URL || 'https://fairwaybourse.com').replace(/\/$/, '');
+const SITE = (process.env.SITE_URL || 'https://www.fairwaybourse.com').replace(/\/$/, '');
 const ALLOWED_HOSTS = ['fairwaybourse.com', 'www.fairwaybourse.com', 'fairway-bourse.vercel.app', 'localhost'];
 const MAX_TURNS = 10;          // earlier turns are dropped
 const MAX_CHARS = 1200;        // per message from the visitor

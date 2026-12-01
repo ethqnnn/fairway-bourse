@@ -51,7 +51,7 @@ You do once, after the domain is live:
 
 ## Site assistant (chatbot)
 
-`api/chat.js` is a Vercel function. It answers only from `chat-context.md`, which `build.py` writes every build from the same data as the pages, so it is always as current as the site. It uses Claude Haiku 5.5.
+`api/chat/index.js` is a Vercel function. It answers only from `chat-context.md`, which `build.py` writes every build from the same data as the pages, so it is always as current as the site. It uses Claude Haiku 5.5.
 
 To switch it on: create an API key at console.anthropic.com, set a monthly spend limit there, then in Vercel go to the project, Settings, Environment Variables, add `ANTHROPIC_API_KEY` for Production, and redeploy. Until then the chat window says it isn't switched on yet.
 

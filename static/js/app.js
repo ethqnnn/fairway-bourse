@@ -295,7 +295,7 @@
       const wait = add('assistant', 'Checking the record', 'msg-bot msg-wait');
       let reply;
       try {
-        const r = await fetch('/api/chat', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ messages: history }) });
+        const r = await fetch('/api/chat/', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ messages: history }) });
         const data = await r.json().catch(() => ({}));
         if (r.ok && data.reply) reply = data.reply;
         else reply = {

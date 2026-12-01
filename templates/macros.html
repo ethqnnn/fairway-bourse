@@ -7,7 +7,7 @@
 {% macro lease_pill(c) %}{% if c.closing_courses and c.closing_courses|length == c.courses|length %}<span class="pill pill-seal">Closes {{ fmt_month(c.lease_last) }}</span>{% elif c.closing_courses %}<span class="pill pill-seal">{{ c.closing_courses[0].name }} closes {{ fmt_year(c.lease_first) }}</span>{% else %}<span class="pill pill-quiet">To {{ fmt_year(c.lease_last) }}</span>{% endif %}{% endmacro %}
 
 {% macro board(clubs) %}
-<div class="board" role="table" aria-label="Indicative asking prices by club">
+<div class="board" role="table" aria-label="Indicative prices by club">
   <div class="board-head" role="row">
     <span role="columnheader">Club and membership</span>
     <span role="columnheader">Indicative ask</span>
@@ -68,7 +68,7 @@
     <p class="tool-note">Clubs leave this to buyer and seller to agree. Always check which way a quoted price works.</p>
   </div>
   <output class="tool-out" for="vt-club vt-class" aria-live="polite">
-    <span class="tool-label">Indicative asking price</span>
+    <span class="tool-label">Indicative price</span>
     <span class="tool-fig" data-out="price">–</span>
     <span class="tool-sub" data-out="range"></span>
     <dl class="stats">

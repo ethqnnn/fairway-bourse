@@ -51,8 +51,13 @@
           "value": "fairway-bourse.vercel.app"
         }
       ],
-      "destination": "https://fairwaybourse.com/:path*",
+      "destination": "https://www.fairwaybourse.com/:path*",
       "permanent": true
     }
-  ]
+  ],
+  "functions": {
+    "api/chat/index.js": {
+      "maxDuration": 30
+    }
+  }
 }
