@@ -74,7 +74,7 @@ def sgd_short(n):
     return sgd(n)
 
 
-ASSET_PREFIXES = ("/static/", "/data/", "/api/")
+ASSET_PREFIXES = ("/static/", "/api/")  # data files are caught by their file extension
 
 
 def lp(path: str) -> str:
