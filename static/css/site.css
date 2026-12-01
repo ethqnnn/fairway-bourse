@@ -273,6 +273,10 @@ fieldset{border:0;padding:0;margin:16px 0 0;min-width:0}
 .chip:not([aria-pressed=true]):hover{border-color:var(--ink)}
 .ask{padding:22px 0;border-top:1px solid var(--rule-strong);border-bottom:1px solid var(--rule)}
 .ask-fig{display:block;font:500 clamp(54px,7vw,92px)/.95 var(--display);font-variant-numeric:lining-nums;color:var(--club-ink);letter-spacing:-.02em;margin:6px 0 12px;white-space:nowrap}
+/* Figures use Bodoni's text cut. At large sizes the browser would otherwise pick the display cut,
+   whose hairlines all but vanish (the diagonal of a 4, the serif of a 1). The text cut keeps the
+   Bodoni look with strokes that read at a glance. */
+.b-price .fig,.tool-fig,.note-lead .note-fig,.ask-fig{font-variation-settings:"opsz" 11;font-optical-sizing:none;letter-spacing:-.005em}
 .ask-fig.quiet{color:var(--muted)}
 .ask-sub{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;font-size:15px;color:var(--muted);margin:0}
 .market-main .btn-row{margin:24px 0 4px}
