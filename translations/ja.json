@@ -547,5 +547,6 @@
  "{country} golf membership prices from {lo} to {hi} as of {date}.": "{date}時点の{country}のゴルフ会員権価格は{lo}〜{hi}。",
  "{count} clubs with prices": "価格のあるクラブ{count}か所",
  "{count} club with prices": "価格のあるクラブ{count}か所",
- "{n} clubs watched; resale prices rarely published": "{n}クラブをウォッチ中。転売価格はほとんど非公開"
+ "{n} clubs watched; resale prices rarely published": "{n}クラブをウォッチ中。転売価格はほとんど非公開",
+ "the Philippines": "フィリピン"
 }

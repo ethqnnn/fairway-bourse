@@ -547,5 +547,6 @@
  "{country} golf membership prices from {lo} to {hi} as of {date}.": "{date} 기준 {country} 골프 회원권 가격은 {lo}~{hi}.",
  "{count} clubs with prices": "가격이 있는 클럽 {count}곳",
  "{count} club with prices": "가격이 있는 클럽 {count}곳",
- "{n} clubs watched; resale prices rarely published": "{n}개 클럽 관찰 중, 재판매 가격은 거의 비공개"
+ "{n} clubs watched; resale prices rarely published": "{n}개 클럽 관찰 중, 재판매 가격은 거의 비공개",
+ "the Philippines": "필리핀"
 }

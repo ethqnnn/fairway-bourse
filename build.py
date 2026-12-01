@@ -178,6 +178,11 @@ def country_name(code):
     return t(COUNTRIES[code]["name"])
 
 
+def in_country(code):
+    """The country's name as it reads mid-sentence ("in the Philippines")."""
+    return t("the Philippines") if code == "PH" else country_name(code)
+
+
 def vs_prior_text(v):
     if not v:
         return None
@@ -369,7 +374,7 @@ def home_faqs():
 
 def country_faqs(code):
     k = COUNTRIES[code]
-    name = country_name(code)
+    name = in_country(code)
     rng = country_range(code)
     out = []
     if rng:
@@ -384,7 +389,7 @@ def country_faqs(code):
                     "a": t("We have not recorded a resale price in {country} yet. Clubs here mostly sell memberships themselves, so ask the club for its current price. "
                            "If you have bought or sold one, reporting the price helps everyone.", country=name)})
     out.append({"q": t("Can I buy a membership from another member in {country}?", country=name), "a": t(COUNTRY_TEXT[code]["resale"])})
-    out.append({"q": t("Where do the {country} prices come from?", country=name), "a": t(COUNTRY_TEXT[code]["sources"])})
+    out.append({"q": t("Where do the {country} prices come from?", country=country_name(code)), "a": t(COUNTRY_TEXT[code]["sources"])})
     return out
 
 

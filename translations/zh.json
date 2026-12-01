@@ -547,5 +547,6 @@
  "{country} golf membership prices from {lo} to {hi} as of {date}.": "截至{date}，{country}高尔夫会籍价格从{lo}到{hi}。",
  "{count} clubs with prices": "{count}家有价格的俱乐部",
  "{count} club with prices": "{count}家有价格的俱乐部",
- "{n} clubs watched; resale prices rarely published": "关注{n}家俱乐部；转售价格很少公开"
+ "{n} clubs watched; resale prices rarely published": "关注{n}家俱乐部；转售价格很少公开",
+ "the Philippines": "菲律宾"
 }
