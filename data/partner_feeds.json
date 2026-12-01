@@ -1,0 +1,4 @@
+{
+ "_about": "Feeds from brokers and marketplaces that agreed in writing to share prices. See pipeline/sources/partner_feeds.py for the sheet format. Nothing is read from a partner until enabled is true.",
+ "feeds": []
+}

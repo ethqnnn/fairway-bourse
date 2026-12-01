@@ -277,6 +277,38 @@ fieldset{border:0;padding:0;margin:16px 0 0;min-width:0}
    whose hairlines all but vanish (the diagonal of a 4, the serif of a 1). The text cut keeps the
    Bodoni look with strokes that read at a glance. */
 .b-price .fig,.tool-fig,.note-lead .note-fig,.ask-fig{font-variation-settings:"opsz" 11;font-optical-sizing:none;letter-spacing:-.005em}
+/* the register, one block per country */
+.board-country{display:flex;justify-content:space-between;align-items:baseline;gap:6px 18px;flex-wrap:wrap;margin:30px 0 2px}
+.board-country:first-of-type{margin-top:18px}
+.board-country .board-country-name,.mast .board-country-name{margin:0;font:600 13px/1.3 var(--sans);letter-spacing:.02em;color:var(--ink)}
+.board-country-name span{font-weight:500;color:var(--muted);margin-left:6px}
+.board-country a{font-size:13px;color:var(--muted)}
+.cert-country+.cert-country{margin-top:28px}
+.cert-country .board-country{margin-top:0}
+.board-row-quiet{cursor:default}
+.board-row-quiet:hover::before{opacity:0}
+.b-price .fig-ref{color:color-mix(in oklab,var(--club-ink) 72%,var(--muted))}
+.pill-place{white-space:normal;text-align:right;line-height:1.25;border-color:transparent;padding-right:0}
+.board-thin{margin:26px 0 0;padding:16px 0 0;border-top:1px solid var(--rule-strong);font-size:14px;color:var(--muted)}
+.board-thin p{margin:0 0 6px;max-width:68ch}
+.board-thin-links{display:flex;gap:6px 20px;flex-wrap:wrap}
+.board-thin-links a{color:var(--ink)}
+/* countries index */
+.markets{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule)}
+.market-card{display:grid;grid-template-columns:1fr auto;gap:6px 12px;padding:24px 22px 22px;background:var(--paper,var(--cert));color:inherit;text-decoration:none;align-content:start}
+.market-card:hover{background:color-mix(in oklab,var(--bond) 5%,var(--cert))}
+.market-card-name{font:500 30px/1.05 var(--display);font-variation-settings:"opsz" 24}
+.market-card-cur{font-size:13px;color:var(--muted);align-self:center}
+.market-card-line{grid-column:1/-1;font-size:14px;color:var(--muted)}
+.market-card-tier{grid-column:1/-1;justify-self:start;font-size:12.5px;padding:2px 9px;border-radius:999px;border:1px solid var(--rule-strong);color:var(--muted)}
+.market-card-tier.tier-deep,.market-card-tier.tier-active{color:var(--bond);border-color:currentColor}
+/* country pages */
+.country-stats{margin-top:22px;max-width:720px}
+.watch-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:0 28px}
+.watch-list li{display:flex;align-items:center;gap:14px;padding:12px 0;border-top:1px solid var(--rule)}
+.watch-list strong{display:block;font:600 16px/1.2 var(--sans)}
+.watch-list small{display:block;font-size:13px;color:var(--muted);margin-top:2px}
+.watch-list .rosette{color:var(--club);opacity:.75}
 .ask-fig.quiet{color:var(--muted)}
 .ask-sub{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;font-size:15px;color:var(--muted);margin:0}
 .market-main .btn-row{margin:24px 0 4px}

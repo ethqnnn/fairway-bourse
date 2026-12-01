@@ -55,13 +55,18 @@
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const FX = CFG.fx || { rates: { SGD: 1 } };
   const LOCALE = CFG.intl || 'en-SG';
-  let CUR = 'SGD';
-  try { CUR = localStorage.getItem('fb-cur-picked') || FX.default || 'SGD'; } catch (e) { CUR = FX.default || 'SGD'; }
-  if (!FX.rates[CUR]) CUR = 'SGD';
+  // every price is written in its club's own currency; LOCAL keeps it that way, any other choice converts
+  const LOCAL = 'LOCAL';
+  const SYM = { SGD: 'S$', MYR: 'RM', PHP: '₱', THB: '฿', IDR: 'Rp', VND: '₫' };
+  const CODE = { 'S$': 'SGD', RM: 'MYR', '₱': 'PHP', '฿': 'THB', Rp: 'IDR', '₫': 'VND' };
+  let CUR = LOCAL;
+  try { CUR = localStorage.getItem('fb-cur-picked') || FX.default || LOCAL; } catch (e) { CUR = FX.default || LOCAL; }
+  if (CUR !== LOCAL && !FX.rates[CUR]) CUR = LOCAL;
+  const native = from => CUR === LOCAL || CUR === from || !FX.rates[from];
   // amount in the chosen currency, split into symbol and number so the symbol can be set small
-  const moneyParts = n => {
-    if (CUR === 'SGD') return { cur: 'S$', amt: Math.round(n).toLocaleString('en-SG') };
-    const v = n * FX.rates[CUR];
+  const moneyParts = (n, from = 'SGD') => {
+    if (native(from)) return { cur: SYM[from] || from + ' ', amt: Math.round(n).toLocaleString('en-SG') };
+    const v = n / FX.rates[from] * FX.rates[CUR];
     const big = v >= 1e7;
     const nf = new Intl.NumberFormat(LOCALE, { style: 'currency', currency: CUR, currencyDisplay: 'narrowSymbol',
       notation: big ? 'compact' : 'standard', maximumFractionDigits: big ? 1 : 0, minimumFractionDigits: 0 });
@@ -69,28 +74,31 @@
     return { cur: parts.filter(x => x.type === 'currency').map(x => x.value).join('').trim() || CUR,
              amt: parts.filter(x => x.type !== 'currency' && x.type !== 'literal' || (x.type === 'literal' && x.value.trim())).map(x => x.value).join('').trim() };
   };
-  const sgd = n => { if (n == null) return '–'; const p = moneyParts(n); return (CUR === 'SGD' ? '' : '≈') + p.cur + p.amt; };
+  const fmt = (n, from = 'SGD') => { if (n == null) return '–'; const p = moneyParts(n, from); return (native(from) ? '' : '≈') + p.cur + p.amt; };
+  const orig = (n, from) => (SYM[from] || from + ' ') + Math.round(n).toLocaleString('en-SG');
   const fmtMonth = s => new Intl.DateTimeFormat(LOCALE, { year: 'numeric', month: 'short' }).format(new Date(s + 'T00:00:00'));
 
-  // ---- currency display: the page is written in S$; figures are repainted in the chosen currency ----
-  const FIG = /S\$\s?(\d[\d,]*(?:\.\d+)?)([km](?![a-z]))?/g;
+  // ---- currency display: figures written in their local currency are repainted in the chosen one ----
+  const FIG = /(?<![A-Za-z])(S\$|RM|₱|฿|Rp|₫)\s?(\d[\d,]*(?:\.\d+)?)([km](?![a-z]))?/g;
+  const HAS_FIG = /(?<![A-Za-z])(S\$|RM|₱|฿|Rp|₫)\s?\d/;
   const SKIP = 'script,style,textarea,input,select,code,svg,.money,.fx,.prefs,[data-fx-note]';
   function paintMoney(el) {
-    const n = Number(el.dataset.sgd), p = moneyParts(n);
+    const n = Number(el.dataset.v), from = el.dataset.c || 'SGD';
+    const p = el.dataset.k && native(from) && n >= 1e7 ? { cur: SYM[from] || from + ' ', amt: (n / 1e6).toFixed(1).replace(/\.0$/, '') + 'm' } : moneyParts(n, from);
     const c = el.querySelector('.cur'), a = el.querySelector('.amt');
-    if (c) c.textContent = (CUR === 'SGD' ? '' : '≈') + p.cur;
+    if (c) c.textContent = (native(from) ? '' : '≈') + p.cur;
     if (a) a.textContent = p.amt;
-    el.title = CUR === 'SGD' ? '' : 'S$' + Math.round(n).toLocaleString('en-SG');
+    el.title = native(from) ? '' : orig(n, from);
   }
   function paintFx(el) {
-    const n = Number(el.dataset.sgd);
-    el.textContent = CUR === 'SGD' ? el.dataset.orig : sgd(n);
-    el.title = CUR === 'SGD' ? '' : el.dataset.orig;
+    const n = Number(el.dataset.v), from = el.dataset.c || 'SGD';
+    el.textContent = native(from) ? el.dataset.orig : fmt(n, from);
+    el.title = native(from) ? '' : el.dataset.orig;
   }
   function wrapFigures(rootEl) {
     if (!rootEl) return rootEl;
     const walker = document.createTreeWalker(rootEl, NodeFilter.SHOW_TEXT, {
-      acceptNode: n => (n.parentElement && !n.parentElement.closest(SKIP) && /S\$\s?\d/.test(n.nodeValue) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT),
+      acceptNode: n => (n.parentElement && !n.parentElement.closest(SKIP) && HAS_FIG.test(n.nodeValue) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT),
     });
     const nodes = [];
     while (walker.nextNode()) nodes.push(walker.currentNode);
@@ -103,7 +111,8 @@
         const span = document.createElement('span');
         span.className = 'fx';
         span.dataset.orig = m[0];
-        span.dataset.sgd = Number(m[1].replace(/,/g, '')) * ({ k: 1e3, m: 1e6 }[m[2]] || 1);
+        span.dataset.c = CODE[m[1]] || 'SGD';
+        span.dataset.v = Number(m[2].replace(/,/g, '')) * ({ k: 1e3, m: 1e6 }[m[3]] || 1);
         paintFx(span);
         frag.append(span);
         last = m.index + m[0].length;
@@ -115,17 +124,18 @@
   }
   window.fbWrap = wrapFigures;
   function applyCurrency(code, announce = true) {
-    CUR = FX.rates[code] ? code : 'SGD';
+    CUR = code === LOCAL || FX.rates[code] ? code : LOCAL;
     if (announce) { try { localStorage.setItem('fb-cur-picked', CUR); } catch (e) { /* private mode */ } }
-    document.querySelectorAll('.money[data-sgd]').forEach(paintMoney);
-    document.querySelectorAll('.fx[data-sgd]').forEach(paintFx);
-    document.querySelectorAll('[data-cur-label]').forEach(el => { el.textContent = CUR; });
+    document.querySelectorAll('.money[data-v]').forEach(paintMoney);
+    document.querySelectorAll('.fx[data-v]').forEach(paintFx);
+    document.querySelectorAll('[data-cur-label]').forEach(el => { el.textContent = CUR === LOCAL ? T('Local') : CUR; });
     document.querySelectorAll('.prefs-curs [data-cur]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.cur === CUR)));
     const note = document.querySelector('[data-fx-note]');
     if (note) {
-      note.hidden = CUR === 'SGD';
+      const converted = [...document.querySelectorAll('main .money[data-c], main .fx[data-c]')].some(el => !native(el.dataset.c));
+      note.hidden = CUR === LOCAL || !converted;
       const d = FX.date ? new Intl.DateTimeFormat(LOCALE, { year: 'numeric', month: 'short', day: 'numeric' }).format(new Date(FX.date + 'T00:00:00')) : '';
-      note.querySelector('[data-fx-text]').textContent = T("Showing prices in {cur}, converted from Singapore dollars at this week's rate ({date}). Memberships are bought and sold in S$.", { cur: CUR, date: d });
+      note.querySelector('[data-fx-text]').textContent = T("Showing prices in {cur}, converted at this week's rates ({date}). Each membership is bought and sold in its own country's currency.", { cur: CUR, date: d });
     }
     if (announce) window.dispatchEvent(new Event('fb-cur'));
   }
@@ -137,10 +147,10 @@
   });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && prefs && prefs.open) { prefs.open = false; prefs.querySelector('summary').focus(); } });
   const pageLink = path => (CFG.preview ? CFG.base + path.replace(/^\//, '') + 'index.html' : path);
-  const setMoney = (el, n, fallback) => {
+  const setMoney = (el, n, fallback, cur = 'SGD') => {
     el.textContent = '';
     if (n == null) { el.textContent = fallback || '–'; return; }
-    const w = document.createElement('span'); w.className = 'money'; w.dataset.sgd = n;
+    const w = document.createElement('span'); w.className = 'money'; w.dataset.v = n; w.dataset.c = cur;
     const c = document.createElement('span'); c.className = 'cur';
     const a = document.createElement('span'); a.className = 'amt';
     w.append(c, a); el.append(w); paintMoney(w);
@@ -176,24 +186,32 @@
       const k = club.classes.find(x => x.uid === classSel.value) || club.classes[0];
       const payer = ($('input[name="vt-fee"]:checked', tool) || {}).value || 'buyer';
       tool.style.setProperty('--club', getComputedStyle(document.body).getPropertyValue('--club'));
+      const cur = club.currency || 'SGD', m = n => fmt(n, cur);
+      const ref = !k.indicative && k.reference ? k.reference : null;
+      const base = k.indicative || (ref && ref.price) || null;
+      const label = tool.querySelector('.tool-label');
+      if (label) label.textContent = ref ? T('Last reported price') : T('Indicative price');
       if (k.indicative) {
-        setMoney(out('price'), k.indicative);
+        setMoney(out('price'), k.indicative, null, cur);
         out('range').textContent = k.basis_line || '';
+      } else if (ref) {
+        setMoney(out('price'), ref.price, null, cur);
+        out('range').textContent = ref.text || '';
       } else {
         out('price').textContent = T('No recent listing');
-        out('range').textContent = k.last_seen ? T('Last seen asking {price} in {month}', { price: sgd(k.last_seen.price), month: fmtMonth(k.last_seen.posted) }) : '';
+        out('range').textContent = k.last_seen ? T('Last seen asking {price} in {month}', { price: m(k.last_seen.price), month: fmtMonth(k.last_seen.posted) }) : '';
       }
       const fee = k.transfer_fee;
-      out('fee').textContent = fee ? sgd(fee) : T('Ask the club');
+      out('fee').textContent = fee ? m(fee) : T('Ask the club');
       if (payer === 'buyer') {
         out('net-label').textContent = T('Buyer pays in total');
-        out('net').textContent = k.indicative && fee ? sgd(k.indicative + fee) : (k.indicative ? T('{price} plus fee', { price: sgd(k.indicative) }) : '–');
+        out('net').textContent = base && fee ? m(base + fee) : (base ? T('{price} plus fee', { price: m(base) }) : '–');
       } else {
         out('net-label').textContent = T('Seller keeps');
-        out('net').textContent = k.indicative && fee ? sgd(k.indicative - fee) : (k.indicative ? T('{price} less fee', { price: sgd(k.indicative) }) : '–');
+        out('net').textContent = base && fee ? m(base - fee) : (base ? T('{price} less fee', { price: m(base) }) : '–');
       }
-      out('years').textContent = T('{years} years', { years: club.years_left });
-      out('per-year').textContent = k.per_year ? sgd(k.per_year) : '–';
+      out('years').textContent = club.has_lease ? T('{years} years', { years: club.years_left }) : T('No lease date');
+      out('per-year').textContent = k.per_year ? m(k.per_year) : '–';
       const link = out('link');
       link.href = pageLink(club.url_path);
       link.textContent = T('See every {club} listing', { club: club.short });
@@ -220,15 +238,17 @@
       $$('.chip').forEach(c => c.setAttribute('aria-pressed', String(c.dataset.class === uid)));
       $$('[data-rosette]').forEach(r => { r.hidden = r.dataset.rosette !== uid; });
       set('class-name', k.name); set('uid', k.uid);
-      const fig = o('ask');
+      const fig = o('ask'), cur = CD.currency || 'SGD';
       if (k.indicative) {
-        set('ask-label', T('Indicative price')); setMoney(fig, k.indicative); fig.classList.remove('quiet');
+        set('ask-label', T('Indicative price')); setMoney(fig, k.indicative, null, cur); fig.classList.remove('quiet');
+      } else if (k.reference) {
+        set('ask-label', T('Last reported price')); setMoney(fig, k.reference.price, null, cur); fig.classList.remove('quiet');
       } else {
-        set('ask-label', T('No listing in the last six months')); setMoney(fig, k.last_seen ? k.last_seen.price : null); fig.classList.add('quiet');
+        set('ask-label', T('No listing in the last six months')); setMoney(fig, k.last_seen ? k.last_seen.price : null, null, cur); fig.classList.add('quiet');
       }
       const sub = o('ask-sub'); sub.textContent = '';
       const basis = document.createElement('span');
-      basis.textContent = k.indicative ? (k.basis_line || '')
+      basis.textContent = k.indicative ? (k.basis_line || '') : k.reference ? (k.reference.text || '')
         : (k.last_seen ? T('Last seen asking in {month}; too old to count', { month: fmtMonth(k.last_seen.posted) }) : T('No listing recorded yet'));
       sub.append(basis);
       if (k.vs_prior) {
@@ -239,9 +259,9 @@
       }
       const ls = o('last-sale');
       if (ls) { ls.textContent = k.last_sale_text || ''; ls.hidden = !k.last_sale_text; }
-      set('fee', k.transfer_fee ? sgd(k.transfer_fee) : T('Ask the club'));
-      set('sub', k.subscription ? 'S$' + k.subscription.toLocaleString('en-SG', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : T('Ask the club'));
-      set('per-year', k.per_year ? sgd(k.per_year) : '–');
+      set('fee', k.transfer_fee ? fmt(k.transfer_fee, cur) : T('Ask the club'));
+      set('sub', k.subscription ? (SYM[cur] || cur + ' ') + k.subscription.toLocaleString('en-SG', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : T('Ask the club'));
+      set('per-year', k.per_year ? fmt(k.per_year, cur) : '–');
       for (const h of $$('[data-bind="class_uid"]')) h.value = k.uid;
       wrapFigures(o('ask-sub')); wrapFigures(o('last-sale')); wrapFigures(o('fee')); wrapFigures(o('sub'));
     };
@@ -323,7 +343,8 @@
       const line = pts.map(p => x(p.t) + ',' + y(p.price)).join(' ');
       s += `<polygon fill="${ink}" fill-opacity=".08" points="${x(pts[0].t)},${H - m.b + 6} ${line} ${x(pts[pts.length - 1].t)},${H - m.b + 6}"/>`;
       s += `<polyline fill="none" stroke="${ink}" stroke-width="1.75" stroke-linejoin="round" points="${line}"/>`;
-      const many = pts.length > 8;
+      const many = pts.length > 5;
+      const short = v => { const c = spec.currency || 'SGD'; return native(c) && v >= 1e7 ? (SYM[c] || c + ' ') + (v / 1e6).toFixed(1).replace(/\.0$/, '') + 'm' : fmt(v, c); };
       const peak = pts.reduce((a, p, i) => (p.price > pts[a].price ? i : a), 0);
       const last = pts.length - 1;
       const peakClear = peak !== 0 && peak !== last && Math.abs(x(pts[peak].t) - x(pts[last].t)) > 120 && Math.abs(x(pts[peak].t) - x(pts[0].t)) > 120;
@@ -336,7 +357,7 @@
         }
         if (labelled.has(i)) {
           const above = !(many && i === peak && cy < m.t + 10);
-          s += `<text x="${cx}" y="${above ? cy - 14 : cy + 24}" text-anchor="${anchor}" font-size="${narrow ? 14 : 16}" style="font-family:var(--sans)" font-weight="600" fill="currentColor">${sgd(p.price)}</text>`;
+          s += `<text x="${cx}" y="${above ? cy - 14 : cy + 24}" text-anchor="${anchor}" font-size="${narrow ? 14 : 16}" style="font-family:var(--sans)" font-weight="600" fill="currentColor">${short(p.price)}</text>`;
         }
         if (!many) {
           s += `<text x="${cx}" y="${H - 14}" text-anchor="${anchor}" font-size="13" fill="currentColor" fill-opacity=".65">${fmtMonth(p.date)}${narrow ? '' : ', ' + p.kind.toLowerCase()}</text>`;
@@ -351,7 +372,7 @@
           s += `<text x="${tx}" y="${H - 14}" text-anchor="middle" font-size="13" fill="currentColor" fill-opacity=".65">${yr}</text>`;
         }
         s += `<text x="${m.l}" y="${H - 14}" font-size="13" fill="currentColor" fill-opacity=".65">${y0}</text>`;
-        s += `<text x="${W - m.r}" y="${H - 14}" text-anchor="end" font-size="13" fill="currentColor" fill-opacity=".65">${T('Now')}</text>`;
+        s += `<text x="${W - m.r}" y="${H - 14}" text-anchor="end" font-size="13" fill="currentColor" fill-opacity=".65">${pts[last].kind === 'Now' ? T('Now') : new Date(tMax).getFullYear()}</text>`;
       }
       let svg = box.querySelector('svg');
       if (!svg) { svg = document.createElementNS(svgNS, 'svg'); box.append(svg); }

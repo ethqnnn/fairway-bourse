@@ -1,7 +1,9 @@
 """Weekly exchange rates for showing prices in other currencies.
 
-Memberships trade in Singapore dollars and the record stays in S$. These rates
-only change how prices are displayed. Source: ExchangeRate-API's free open
+Each membership is recorded in its own country's currency (S$, RM, P and so on).
+These rates change how prices are displayed, and convert the odd listing
+advertised in another currency (a Johor club priced in S$, say) into the
+club's own currency before it is recorded. Source: ExchangeRate-API's free open
 endpoint (no key; the site credits them in the footer, as their terms ask).
 If the fetch fails, last week's rates stay in place.
 """
@@ -27,6 +29,20 @@ def update() -> str:
     when = datetime.fromtimestamp(data["time_last_update_unix"], tz=timezone.utc).date().isoformat()
     FILE.write_text(json.dumps({"date": when, "base": "SGD", "source": "https://www.exchangerate-api.com", "rates": rates}, indent=2) + "\n")
     return when
+
+
+def rates() -> dict:
+    return json.loads(FILE.read_text())["rates"] if FILE.exists() else {"SGD": 1}
+
+
+def convert(amount: float, from_cur: str, to_cur: str) -> int | None:
+    """Converts using this week's rates (all quoted per S$1). None if a rate is missing."""
+    r = rates()
+    if from_cur == to_cur:
+        return int(round(amount))
+    if from_cur not in r or to_cur not in r:
+        return None
+    return int(round(amount / r[from_cur] * r[to_cur]))
 
 
 if __name__ == "__main__":

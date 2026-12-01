@@ -1,6 +1,8 @@
 """The weekly job. Run by GitHub Actions every Monday morning (Singapore time).
 
-1. Collect asking prices, broker board prices and transfer counts from each enabled source.
+1. Collect asking prices, broker board prices and transfer counts from each enabled source,
+   in Singapore, Malaysia and the Philippines. On the first Monday of the month also
+   check the press and Philippine clubs' SEC filings across all six countries.
 2. Hold anything suspicious for review; append the rest to the hash-chained ledger.
 3. Check club fee pages for changes.
 4. Write data/weekly_report.md, a plain summary of what moved.
@@ -15,8 +17,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from ledger import append, dedupe_key, load, verify  # noqa: E402
-from market import build_market  # noqa: E402
-from review import split  # noqa: E402
+from market import build_market, money  # noqa: E402
+from review import QUEUE, split  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 CONFIG = json.loads((ROOT / "data" / "sources.json").read_text())
@@ -24,15 +26,37 @@ CONFIG = json.loads((ROOT / "data" / "sources.json").read_text())
 
 def main():
     today = date.today()
-    before = {k["uid"]: k["indicative"] for c in build_market(today)["clubs"] for k in c["classes"]}
-    collected, problems = [], []
+    monthly = today.day <= 7  # first Monday of the month
+    market_now = build_market(today)
+    before = {k["uid"]: k["indicative"] for c in market_now["clubs"] for k in c["classes"]}
+    collected, problems, extra_hold = [], [], []
 
-    if CONFIG.get("carousell", {}).get("enabled"):
-        from sources import carousell
-        try:
-            collected += carousell.fetch(today)
-        except Exception as e:
-            problems.append(f"Carousell: {e}")
+    from sources import carousell
+    for mk, spec in carousell.MARKETS.items():
+        if CONFIG.get(spec["config"], {}).get("enabled"):
+            try:
+                collected += carousell.fetch(today, mk)
+            except Exception as e:
+                problems.append(f"Carousell {mk.upper()}: {e}")
+    if CONFIG.get("partner_feeds", {}).get("enabled"):
+        from sources import partner_feeds
+        got, issues = partner_feeds.fetch(today)
+        collected += got
+        problems += issues
+    if monthly and CONFIG.get("news_watch", {}).get("enabled"):
+        from sources import news_watch
+        current = {c["id"]: (c["headline"]["indicative"] if c["headline"] else c["reference"]["reference"]["price"] if c["reference"] else None)
+                   for c in market_now["clubs"]}
+        got, held, issues = news_watch.fetch(today, {k: v for k, v in current.items() if v})
+        collected += got
+        extra_hold += held
+        problems += issues
+    if monthly and CONFIG.get("ph_filings", {}).get("enabled"):
+        from sources import ph_filings
+        got, held, issues = ph_filings.fetch(today, [c for c in market_now["clubs"] if c["country"] == "PH"])
+        collected += got
+        extra_hold += held
+        problems += issues
     if CONFIG.get("brokers", {}).get("enabled"):
         from sources import brokers
         got, issues = brokers.fetch(today)
@@ -62,6 +86,11 @@ def main():
         unique.setdefault(dedupe_key(e), e)
     collected = list(unique.values())
     accept, hold = split(collected, today)
+    if extra_hold:
+        with QUEUE.open("a") as f:
+            for e in extra_hold:
+                f.write(json.dumps({**e, "held_on": today.isoformat()}, ensure_ascii=False) + "\n")
+        hold += extra_hold
     added = append(accept)
     assert verify(load()), "ledger hash chain is broken"
     after_market = build_market(today)
@@ -70,13 +99,13 @@ def main():
         for k in c["classes"]:
             b, a = before.get(k["uid"]), k["indicative"]
             if a and b and a != b:
-                moves.append(f"- {c['short']} {k['name'].lower()}: S${b:,.0f} to S${a:,.0f} ({(a - b) / b * 100:+.1f}%)")
+                moves.append(f"- {c['short']} {k['name'].lower()}: {money(b, c['currency'])} to {money(a, c['currency'])} ({(a - b) / b * 100:+.1f}%)")
 
     lines = [f"# Weekly run, {today.isoformat()}", "",
              f"New entries added to the record: {len(added)}. Held for review: {len(hold)}.", ""]
     lines += ["## Price moves", ""] + (moves or ["- No indicative price changed."]) + [""]
     if hold:
-        lines += ["## Held for review", ""] + [f"- {e['club_id']} {e.get('class_uid')} ({e['type']}, {e['source_id']}): S${e['price']:,} posted {e['posted']} ({e.get('source_url')})" for e in hold] + [""]
+        lines += ["## Held for review", ""] + [f"- {e['club_id']} {e.get('class_uid')} ({e['type']}, {e['source_id']}): {money(e['price'], e.get('currency', 'SGD'))} posted {e['posted']} ({e.get('source_url')})" for e in hold] + [""]
     if fee_changes:
         lines += ["## Fee pages to check", ""] + [f"- {f['club_id']}: {f['issue']} ({f['url']})" for f in fee_changes] + [""]
     if problems:

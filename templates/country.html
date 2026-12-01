@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% from "macros.html" import board, track_form, src with context %}
+{% block main %}
+<section class="page-head">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="{{ t('Breadcrumb') }}"><a href="{{ u('/') }}">{{ t("Register") }}</a> / <a href="{{ u('/markets/') }}">{{ t("Countries") }}</a> / <span>{{ country_name(country.code) }}</span></nav>
+    <h1>{{ page.h1 }}</h1>
+    <p class="lede">{{ page.lede }}</p>
+    <dl class="stats country-stats">
+      <div><dt>{{ t("Clubs with prices") }}</dt><dd>{{ priced_clubs | selectattr('sort_value') | list | length }}</dd></div>
+      <div><dt>{{ t("Live listings") }}</dt><dd>{{ country.ask_count }}</dd></div>
+      <div><dt>{{ t("Currency") }}</dt><dd>{{ country.currency }}</dd></div>
+      <div><dt>{{ t("Clubs tracked") }}</dt><dd>{{ country_clubs | length }}</dd></div>
+    </dl>
+  </div>
+</section>
+
+{% if priced_clubs %}
+<section class="band band-tight">
+  <div class="wrap">
+    <div class="cert cert-country">
+      <div class="cert-head">
+        <p class="cert-title">{{ t("Register of transferable memberships") }}</p>
+        <p class="cert-meta">{{ t("Highest price first") }}</p>
+      </div>
+      {{ board(priced_clubs, country.code) }}
+      <div class="cert-foot"><span>{% if country.code == 'SG' %}{{ t("Indicative prices are what sellers and brokers ask, not what buyers paid.") }}{% else %}{{ t("Where a club has no live listing, the figure is its last reported price, labelled with who reported it and when.") }}{% endif %}</span><a href="{{ u('/method/') }}">{{ t("How we measure") }}</a></div>
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% if watched %}
+<section class="band band-rule" aria-labelledby="watch-h">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="watch-h">{{ t("Clubs we watch") }}</h2>
+      <p>{{ t("No resale price has been recorded for these clubs yet. Each gets its own page as soon as one is listed or reported.") }}</p>
+    </div>
+    <ul class="watch-list">
+      {% for c in watched %}<li style="--club:{{ c.ink }}">{{ rosettes_small[c.id] | safe }}<span><strong>{{ c.name }}</strong><small>{{ c.city }}</small></span></li>{% endfor %}
+    </ul>
+    {% for c in watched %}{% for n in c.notes %}<p class="fineprint">{{ t(n.text) }} {{ src(n.source) }}</p>{% endfor %}{% endfor %}
+  </div>
+</section>
+{% endif %}
+
+<section class="band band-rule" aria-labelledby="how-h">
+  <div class="wrap two">
+    <div class="prose">
+      <h2 id="how-h">{{ t("How prices are collected here") }}</h2>
+      <ul class="plain-list">{% for line in how %}<li>{{ line }}</li>{% endfor %}</ul>
+      <p class="fineprint">{{ t("Every figure keeps its source and date. Sites whose terms or robots rules forbid automated collection are never scraped; brokers and marketplaces can share a price feed with us instead.") }} <a href="{{ u('/brokers/') }}">{{ t("Share a price feed") }}</a></p>
+    </div>
+    <div>
+      <h2>{{ t("Sold one recently?") }}</h2>
+      <p>{{ t("Every sale price reported here makes the index sharper for every owner, including you. Names and membership numbers are never published.") }}</p>
+      <a class="btn" href="{{ u('/report-a-sale/') }}">{{ t("Report a sale price") }}</a>
+    </div>
+  </div>
+</section>
+
+<section class="band band-rule" aria-labelledby="faq-h">
+  <div class="wrap narrow">
+    <h2 id="faq-h">{{ t("Questions") }}</h2>
+    {% for q in faqs %}<details class="faq"{% if loop.first %} open{% endif %}><summary>{{ q.q }}</summary><p>{{ q.a }}</p></details>{% endfor %}
+  </div>
+</section>
+{% endblock %}

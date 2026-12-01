@@ -1,0 +1,15 @@
+{
+ "_about": "Known Philippine club annual reports to read once. The monthly check also searches for new ones.",
+ "known": [
+  {
+   "club_id": "tagaytayhighlands",
+   "url": "https://www.tagaytayhighlands.com/wp-content/uploads/2026/07/Tagaytay-Highlands-International-Golf-Club-Inc.1.pdf",
+   "source_id": "thigc-17a-2025"
+  },
+  {
+   "club_id": "midlands",
+   "url": "https://www.tagaytayhighlands.com/wp-content/uploads/2026/07/Tagaytay-Midlands-Golf-Club-Inc_1.pdf",
+   "source_id": "tmgc-17a-2025"
+  }
+ ]
+}

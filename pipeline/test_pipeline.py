@@ -11,13 +11,17 @@ import ledger
 SEEN = date(2026, 11, 26)
 raw = json.loads((Path(__file__).parent / "fixtures/carousell_2026-11-26.json").read_text())["listings"]
 ev = to_events(raw, SEEN, "x")
-got = [(e["club_id"], e["class_uid"], e["price"], e["posted"]) for e in ev]
+# a Johor club advertised in S$ is kept, converted to ringgit (rate varies, so the price is checked separately)
+got = [(e["club_id"], e["class_uid"], None if e["currency"] != "SGD" else e["price"], e["posted"]) for e in ev]
+jb = next(e for e in ev if e["club_id"] == "horizonhills")
+assert jb["currency"] == "MYR" and jb["original"] == {"price": 4200, "currency": "SGD"} and 10_000 < jb["price"] < 20_000
 expect = [
  ("sicc", "FB-SG-SICC-ORD-L", 358000, "2026-11-25"), ("warren", "FB-SG-WARREN-GOLF", 13500, "2026-11-23"),
  ("warren", "FB-SG-WARREN-GOLF", 15000, "2026-11-22"), ("seletar", "FB-SG-SELETAR-ORD-L", 77000, "2026-11-16"),
  ("warren", "FB-SG-WARREN-SOC", 3188, "2026-11-18"), ("changi", "FB-SG-CHANGI-FULL", 7200, "2026-08-28"),
  ("laguna", "FB-SG-LAGUNA-FULL", 141888, "2026-11-05"), ("sentosa", "FB-SG-SENTOSA-ORD-F", 800000, "2026-10-27"),
- ("laguna", "FB-SG-LAGUNA-WKDY", 93000, "2026-10-29"), ("warren", None, 7500, "2026-09-27"),
+ ("laguna", "FB-SG-LAGUNA-WKDY", 93000, "2026-10-29"), ("horizonhills", "FB-MY-HORIZON-GOLF", None, "2026-11-06"),
+ ("warren", None, 7500, "2026-09-27"),
  ("sicc", "FB-SG-SICC-ORD-L", 350000, "2026-11-22"), ("tmcc", "FB-SG-TMCC-ORD-L", 155000, "2026-08-28"),
  ("laguna", None, 120000, "2026-11-09"), ("orchid", None, 2000, "2026-11-26"),
 ]
@@ -54,4 +58,42 @@ q1 = board_events("teeup", {"page_updated": "2026-12-01", "rows": [{"club": "Kep
 q2 = dict(q1, posted="2026-12-08")
 assert ledger.dedupe_key(q1) != ledger.dedupe_key(q2)  # same price on a newer board date is a new reading
 assert ledger.verify(ledger.load())
-print(f"all checks passed: {len(ev)} listings classified, 2 ignored (Malaysian club, S$1 placeholder)")
+print(f"all checks passed: {len(ev)} listings classified, 1 Johor club converted to ringgit, the rest ignored (S$1 placeholder and similar)")
+
+
+# ---------- Southeast Asia ----------
+from classify import club_of as co, class_of as clo, plausible_price
+assert co("Glenmarie Golf Club Membership", "MY") == "glenmarie"
+assert co("Glenmarie Golf Club Membership", "SG") is None  # a Singapore search ignores non-Johor Malaysian clubs
+assert clo("tropicana", "Tropicana Golf Club Family Membership for Lease") == (None, "For lease, not a sale")
+assert clo("kotapermai", "Kota Permai Sports Club Membership") == (None, "Non-golf membership")
+assert clo("tropicana", "Tropicana Golf Club Family Membership")[0] == "FB-MY-TROPICANA-FAM"
+assert clo("klgcc", "KLGCC corporate 2 nominees")[0] == "FB-MY-KLGCC-CORP"
+assert co("Wack Wack share for sale", "PH") == "wackwack" and co("Sta. Elena golf share A", "PH") == "staelena"
+assert plausible_price(90_000_000, "PHP") and not plausible_price(90_000_000, "SGD")
+my = to_events([{"title": "Saujana family golf membership", "price": 30000, "posted_ago": "3 days ago", "url": "https://www.carousell.com.my/p/x-123456789/"}],
+               SEEN, "x", {}, "my")
+assert my[0]["club_id"] == "saujana" and my[0]["currency"] == "MYR" and my[0]["source_id"] == "carousell-my" and my[0]["price"] == 30000
+
+from sources.ph_filings import quarter_end, to_events as filing_events
+assert quarter_end("March 2025") == "2025-03-31" and quarter_end("Dec. 2024") == "2024-12-31"
+club = {"id": "midlands", "classes": [{"uid": "FB-PH-TMGC-SHARE", "default": True}]}
+fe = filing_events({"quarters": [{"quarter_ended": "June 2025", "high": 2_500_000, "low": 2_400_000},
+                                 {"quarter_ended": "June 2099", "high": 1, "low": 1}]}, club, "u", "ph-filings", SEEN)
+assert len(fe) == 1 and fe[0]["price"] == 2_450_000 and fe[0]["posted"] == "2025-06-30"
+
+from sources.partner_feeds import parse as feed_parse
+csv_text = "club,membership,price,kind,posted\nGlenmarie,Golf,40200,ask,2026-11-20\nNowhere CC,Golf,1,ask,2026-11-29\n"
+fev, issues = feed_parse(csv_text, {"id": "aneka", "name": "Aneka", "country": "MY", "url": "u"}, SEEN, {"glenmarie"})
+assert len(fev) == 1 and fev[0]["club_id"] == "glenmarie" and fev[0]["source_id"] == "aneka" and len(issues) == 1
+
+from sources.news_watch import to_events as news_events
+ne_ok, ne_hold = news_events({"article_date": "2026-05-16", "prices": [
+    {"club": "Manila Golf", "price": 200_000_000, "currency": "PHP", "kind": "market"},
+    {"club": "Wack Wack", "price": 300_000_000, "currency": "PHP", "kind": "market"}]},
+    "https://www.philstar.com/a", "PH", SEEN, {"manilagolf": 202_500_000, "wackwack": 90_000_000})
+assert [e["club_id"] for e in ne_ok] == ["manilagolf"] and [e["club_id"] for e in ne_hold] == ["wackwack"]
+_, held_untrusted = news_events({"prices": [{"club": "Manila Golf", "price": 200_000_000, "currency": "PHP", "kind": "market"}]},
+                                "https://randomblog.example/a", "PH", SEEN, {})
+assert len(held_untrusted) == 1
+print("southeast asia tests passed")

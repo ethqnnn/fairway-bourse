@@ -1,28 +1,33 @@
 {% macro sgd(n) %}{% if n is not none %}S${{ "{:,.0f}".format(n) }}{% else %}–{% endif %}{% endmacro %}
 
-{% macro money(n) %}{% if n is not none %}<span class="money" data-sgd="{{ n }}"><span class="cur">S$</span><span class="amt">{{ "{:,.0f}".format(n) }}</span></span>{% else %}–{% endif %}{% endmacro %}
+{% macro money(n, cur="SGD", compact=False) %}{% if n is not none %}{% set k = compact and n >= 10000000 %}<span class="money" data-v="{{ n }}" data-c="{{ cur }}"{% if k %} data-k="1"{% endif %}><span class="cur">{{ SYMBOL[cur] }}</span><span class="amt">{% if k %}{{ ("%.1f" % (n / 1000000)).replace(".0", "") }}m{% else %}{{ "{:,.0f}".format(n) }}{% endif %}</span></span>{% else %}–{% endif %}{% endmacro %}
 
 {% macro src(id) %}{% set s = market.sources[id] %}<a class="src" href="{{ s.url }}" rel="nofollow noopener">{{ s.publisher }}{% if s.published %}, {{ fmt_month(s.published) }}{% endif %}</a>{% endmacro %}
 
 {% macro lease_pill(c) %}{% set kind, text = lease_pill_text(c) %}<span class="pill pill-{{ kind }}">{{ text }}</span>{% endmacro %}
 
-{% macro board(clubs) %}
-<div class="board" role="table" aria-label="{{ t('Indicative prices by club') }}">
+{% macro board(clubs, country="SG") %}{% set sg = country == "SG" %}
+<div class="board" role="table" aria-label="{{ t('Prices by club in {country}', country=country_name(country)) }}">
   <div class="board-head" role="row">
     <span role="columnheader">{{ t("Club and membership") }}</span>
-    <span role="columnheader">{{ t("Indicative price") }}</span>
-    <span role="columnheader">{{ t("Range") }}</span>
-    <span role="columnheader" class="b-year">{{ t("Per lease year") }}</span>
-    <span role="columnheader">{{ t("Land lease") }}</span>
+    <span role="columnheader">{{ t("Indicative price") if sg else t("Price") }}</span>
+    <span role="columnheader">{{ t("Range") if sg else t("Basis") }}</span>
+    <span role="columnheader" class="b-year">{{ t("Per lease year") if sg else t("Transfer fee") }}</span>
+    <span role="columnheader">{{ t("Land lease") if sg else t("Location") }}</span>
   </div>
-  {% for c in clubs %}{% set h = c.headline %}
-  <a class="board-row" role="row" href="{{ u('/clubs/' ~ c.id ~ '/') }}" style="--club:{{ c.ink }}">
-    <span role="cell" class="b-club">{{ rosettes_small[c.id] | safe }}<span><strong>{{ c.name }}</strong><small>{% if h %}{{ cls_name(h) }}{{ t(", ") }}{{ basis_short(h) }}{% else %}{{ cls_name(c.classes[0]) }}{{ t(", ") }}{{ t("no recent listing") }}{% endif %}</small></span></span>
-    <span role="cell" class="b-price">{% if h %}<span class="fig">{{ money(h.indicative) }}</span>{% else %}<span class="nil">{{ t("No recent listing") }}</span>{% endif %}</span>
-    <span role="cell" class="b-range">{% if h and h.low != h.high %}{{ t("{lo} to {hi}", lo=sgd(h.low), hi=sgd(h.high)) }}{% elif h %}{{ basis_line(h) }}{% else %}{% set ls = c.classes[0].last_seen %}{% if ls %}{{ t("Last {price}, {month}", price=sgd(ls.price), month=fmt_month(ls.posted)) }}{% endif %}{% endif %}</span>
+  {% for c in clubs %}{% set h = c.headline %}{% set r = c.reference %}{% set k = h or r or c.classes[0] %}
+  {% if c.has_page %}<a class="board-row" role="row" href="{{ u('/clubs/' ~ c.id ~ '/') }}" style="--club:{{ c.ink }}">{% else %}<div class="board-row board-row-quiet" role="row" style="--club:{{ c.ink }}">{% endif %}
+    <span role="cell" class="b-club">{{ rosettes_small[c.id] | safe }}<span><strong>{{ c.name }}</strong><small>{% if h %}{{ cls_name(h) }}{{ t(", ") }}{{ basis_short(h) }}{% elif r %}{{ cls_name(r) }}{{ t(", ") }}{{ t("last reported price") }}{% elif c.has_page %}{{ cls_name(k) }}{{ t(", ") }}{{ t("no recent listing") }}{% else %}{{ t("Watched, no price recorded yet") }}{% endif %}</small></span></span>
+    <span role="cell" class="b-price">{% if h %}<span class="fig">{{ money(h.indicative, c.currency, True) }}</span>{% elif r %}<span class="fig fig-ref">{{ money(r.reference.price, c.currency, True) }}</span>{% else %}<span class="nil">{{ t("No recent listing") if c.has_page else "–" }}</span>{% endif %}</span>
+    <span role="cell" class="b-range">{% if h and h.low != h.high %}{{ t("{lo} to {hi}", lo=cash(h.low, c.currency), hi=cash(h.high, c.currency)) }}{% elif h %}{{ basis_line(h) }}{% elif r %}{{ t("Reported {month}", month=fmt_month(r.reference.posted)) }}{% else %}{% set ls = c.classes[0].last_seen %}{% if ls %}{{ t("Last {price}, {month}", price=cash(ls.price, c.currency), month=fmt_month(ls.posted)) }}{% endif %}{% endif %}</span>
+    {% if sg %}
     <span role="cell" class="b-year">{% if h and h.per_year %}<strong>{{ sgd(h.per_year) }}</strong>{% else %}–{% endif %}</span>
     <span role="cell" class="b-lease">{{ lease_pill(c) }}</span>
-  </a>
+    {% else %}
+    <span role="cell" class="b-year">{% if k.transfer_fee %}<strong>{{ cash(k.transfer_fee, c.currency) }}</strong>{% else %}–{% endif %}</span>
+    <span role="cell" class="b-lease"><span class="pill pill-quiet pill-place">{{ c.city }}</span></span>
+    {% endif %}
+  {% if c.has_page %}</a>{% else %}</div>{% endif %}
   {% endfor %}
 </div>
 {% endmacro %}
@@ -35,7 +40,7 @@
     <div class="runway-axis">{% for y in [2026, 2030, 2035, 2040] %}<span style="left:{{ ((y - start) / (end - start) * 100) | round(2) }}%">{{ y }}</span>{% endfor %}</div>
     <span></span>
   </div>
-  {% for c in clubs | sort(attribute='lease_first') %}
+  {% for c in clubs | selectattr('has_lease') | sort(attribute='lease_first') %}
   <div class="runway-row" style="--club:{{ c.ink }}">
     <a class="runway-name" href="{{ u('/clubs/' ~ c.id ~ '/') }}">{{ c.short }}</a>
     <div class="runway-track" style="--n:{{ c.courses|length }}">
@@ -55,7 +60,7 @@
 <div class="panel tool" id="value-tool" data-tool>
   <div class="tool-inputs">
     <label for="vt-club">{{ t("Club") }}</label>
-    <select id="vt-club" name="club">{% for c in clubs %}<option value="{{ c.id }}"{% if c.id == "sicc" %} selected{% endif %}>{{ c.name }}</option>{% endfor %}</select>
+    <select id="vt-club" name="club">{% for k in market.countries %}{% set cc = clubs | selectattr('country', 'equalto', k.code) | selectattr('has_page') | list %}{% if cc %}<optgroup label="{{ country_name(k.code) }}">{% for c in cc %}<option value="{{ c.id }}"{% if c.id == "sicc" %} selected{% endif %}>{{ c.name }}</option>{% endfor %}</optgroup>{% endif %}{% endfor %}</select>
     <label for="vt-class">{{ t("Membership") }}</label>
     <select id="vt-class" name="class"></select>
     <fieldset class="seg">

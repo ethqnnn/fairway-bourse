@@ -1,23 +1,33 @@
 {% extends "base.html" %}
-{% from "macros.html" import board, runway, value_tool, sgd, src with context %}
+{% from "macros.html" import board, runway, value_tool, sgd, src, money with context %}
 {% block main %}
 <section class="mast">
   <div class="mast-inner">
     <div class="mast-title">
-      <h1>{{ t("What Singapore golf memberships are asking this week") }}</h1>
+      <h1>{{ t("What golf memberships across Southeast Asia are asking this week") }}</h1>
       <div>
         <span class="mast-date">{{ t("Week of {date}", date=fmt_date(week_of)) }}</span>
-        <p>{{ t("Indicative prices for {clubs} private clubs, from {asks} public listings and {brokers} brokers' price boards. Updated every Monday.", clubs=priced_clubs, asks=market.ask_count, brokers=market.broker_count) }}</p>
+        <p>{{ t("Prices for {clubs} private clubs in Singapore, Malaysia and the Philippines, from {asks} public listings, {brokers} brokers' price boards and published reports. Updated every Monday.", clubs=priced_clubs, asks=market.ask_count, brokers=market.broker_count) }}</p>
       </div>
     </div>
     <div class="cert">
       <div class="cert-head">
         <p class="cert-title">{{ t("Register of transferable memberships") }}</p>
-        <p class="cert-meta">{{ t("Sorted by indicative price") }}</p>
+        <p class="cert-meta">{{ t("By country, highest price first") }}</p>
         <div class="cert-seal">{{ seal | safe }}</div>
       </div>
-      {{ board(market.clubs) }}
-      <div class="cert-foot"><span>{{ t("Indicative prices are what sellers and brokers ask, not what buyers paid.") }}</span><a href="{{ u('/method/') }}">{{ t("How we measure") }}</a></div>
+      {% for k in open_markets %}{% set cc = market.clubs | selectattr('country', 'equalto', k.code) | selectattr('has_page') | selectattr('sort_value') | list %}
+      <div class="board-country" id="m-{{ k.slug }}">
+        <h2 class="board-country-name">{{ country_name(k.code) }} <span>{{ k.currency }}</span></h2>
+        <a href="{{ u('/markets/' ~ k.slug ~ '/') }}">{{ t("All {country} prices", country=country_name(k.code)) }}</a>
+      </div>
+      {{ board(cc, k.code) }}
+      {% endfor %}
+      <div class="board-thin">
+        <p>{{ t("Thailand, Indonesia and Vietnam: clubs mostly sell memberships themselves and resale prices are rarely published. We watch the main clubs and add prices as they are reported.") }}</p>
+        <p class="board-thin-links">{% for k in thin_markets %}<a href="{{ u('/markets/' ~ k.slug ~ '/') }}">{{ country_name(k.code) }}</a>{% endfor %}</p>
+      </div>
+      <div class="cert-foot"><span>{{ t("Indicative prices are what sellers and brokers ask, not what buyers paid. Each club is priced in its own currency.") }}</span><a href="{{ u('/method/') }}">{{ t("How we measure") }}</a></div>
     </div>
   </div>
 </section>
@@ -49,9 +59,9 @@
         <p class="note-src">{{ src('sicc-gc-2025-07') }}</p>
       </article>
       <article class="note">
-        <h3>{{ t("Tanah Merah sits below last year's reported price") }}</h3>
-        <p>{{ t("The indicative price is {price}, against S$208,000 reported in July 2025. That same month the government said the Garden course lease ends in 2035.", price=sgd(tmcc_ask)) }}</p>
-        <p class="note-src">{{ src('caproasia-2025-07') }}, {{ src('mlaw-2025') }}</p>
+        <h3>{{ t("A Manila Golf share costs more than any Singapore membership") }}</h3>
+        <p>{{ t("Manila Golf has 600 shares and few come up for sale. The Philippine Star put the price at {lo} to {hi} in May 2026, against buyers' offers of about {old} in December 2018.", lo=cash(190000000, 'PHP'), hi=cash(215000000, 'PHP'), old=cash(62500000, 'PHP')) }}</p>
+        <p class="note-src">{{ src('philstar-2026-05') }}, {{ src('philstar-2018-12') }}</p>
       </article>
       <article class="note">
         <h3>{% if warren_per_year %}{{ t("A year of golf at Warren costs about {price}", price=sgd(warren_per_year)) }}{% else %}{{ t("A closing club's price is really a price per year") }}{% endif %}</h3>
@@ -65,11 +75,11 @@
 <section class="band band-rule" aria-labelledby="lease-h">
   <div class="wrap">
     <div class="section-head">
-      <h2 id="lease-h">{{ t("Five private courses leave their clubs by 2035") }}</h2>
+      <h2 id="lease-h">{{ t("In Singapore, five private courses leave their clubs by 2035") }}</h2>
       <p><a href="{{ u('/leases/') }}">{{ t("Every course and lease date") }}</a></p>
     </div>
     <p class="lede">{{ t("Warren, Orchid, Keppel's Sime course and SICC's Bukit course lose their land at the end of 2030. Tanah Merah's Garden course follows in 2035. A membership is only worth the golf it can still buy.") }}</p>
-    {{ runway(market.clubs, market.as_of) }}
+    {{ runway(sg, market.as_of) }}
   </div>
 </section>
 

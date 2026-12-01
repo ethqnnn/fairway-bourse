@@ -1,7 +1,7 @@
 {
   "carousell": {
     "enabled": true,
-    "note": "Public listings. Check Carousell's terms before relying on it long term."
+    "note": "Public listings on Carousell Singapore. Check Carousell's terms before relying on it long term."
   },
   "brokers": {
     "enabled": true,
@@ -14,5 +14,29 @@
   "fee_watch": {
     "enabled": true,
     "note": "Flags changes on club fee pages for review."
+  },
+  "carousell_my": {
+    "enabled": true,
+    "note": "Public listings on Carousell Malaysia (same company and terms as Carousell Singapore)."
+  },
+  "carousell_ph": {
+    "enabled": true,
+    "note": "Public listings on Carousell Philippines (same company and terms as Carousell Singapore)."
+  },
+  "news_watch": {
+    "enabled": true,
+    "note": "Monthly (first Monday): prices reported in known news sites across the six countries. Unknown sites are skipped; odd figures are held for review."
+  },
+  "ph_filings": {
+    "enabled": true,
+    "note": "Monthly (first Monday): Philippine clubs' SEC annual reports, quarterly high and low bid prices."
+  },
+  "partner_feeds": {
+    "enabled": true,
+    "note": "Weekly: CSV or Google Sheet feeds from brokers and marketplaces that agreed in writing. Listed in data/partner_feeds.json."
+  },
+  "not_collected": {
+    "enabled": false,
+    "note": "Never scraped because their terms or robots.txt forbid it: ClubMarket SG, Mudah.my. The route for these is a partner feed."
   }
 }

@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% from "macros.html" import board, runway, value_tool, track_form, sgd, src with context %}
+{% from "macros.html" import board, runway, value_tool, track_form, sgd, src, money with context %}
 {% block main %}
 <section class="page-head">
   <div class="wrap">
@@ -8,9 +8,29 @@
   </div>
 </section>
 
-{% if page.kind == 'clubs' %}
+{% if page.kind == 'markets' %}
 <section class="band"><div class="wrap">
-  <div class="cert">{{ board(market.clubs) }}</div>
+  <div class="markets">
+  {% for k in market.countries %}{% set cc = market.clubs | selectattr('country', 'equalto', k.code) | list %}{% set priced = cc | selectattr('sort_value') | list %}
+    <a class="market-card" href="{{ u('/markets/' ~ k.slug ~ '/') }}">
+      <span class="market-card-name">{{ country_name(k.code) }}</span>
+      <span class="market-card-cur">{{ k.currency }}</span>
+      <span class="market-card-line">{% if k.tier == 'thin' %}{{ t("{n} clubs watched; resale prices rarely published", n=cc | length) }}{% else %}{{ n_("{count} club with prices", "{count} clubs with prices", priced | length) }}{% endif %}</span>
+      <span class="market-card-tier tier-{{ k.tier }}">{{ t({"deep": "Weekly prices and long history", "active": "Weekly prices", "thin": "Watched"}[k.tier]) }}</span>
+    </a>
+  {% endfor %}
+  </div>
+</div></section>
+
+{% elif page.kind == 'clubs' %}
+<section class="band"><div class="wrap">
+  {% for k in market.countries if k.tier != 'thin' %}{% set cc = market.clubs | selectattr('country', 'equalto', k.code) | selectattr('has_page') | list %}
+  <div class="cert cert-country">
+    <div class="board-country"><h2 class="board-country-name">{{ country_name(k.code) }} <span>{{ k.currency }}</span></h2><a href="{{ u('/markets/' ~ k.slug ~ '/') }}">{{ t("How the {country} market works", country=country_name(k.code)) }}</a></div>
+    {{ board(cc, k.code) }}
+  </div>
+  {% endfor %}
+  <p class="fineprint">{{ t("Watched, with no price yet: clubs in Thailand, Indonesia and Vietnam, and Malaysian and Philippine clubs that have not had a listing or report. They appear here as soon as one comes in.") }} <a href="{{ u('/markets/') }}">{{ t("All countries") }}</a></p>
   <p class="fineprint">{{ t("Not listed yet: National Service Resort & Country Club and Sembawang Country Club, whose memberships are not openly traded, and social clubs without golf. Ask us to add a club through the contact page.") }}</p>
 </div></section>
 
@@ -29,14 +49,14 @@
 
 {% elif page.kind == 'leases' %}
 <section class="band"><div class="wrap">
-  {{ runway(market.clubs, market.as_of) }}
+  {{ runway(market.clubs | selectattr('country', 'equalto', 'SG') | list, market.as_of) }}
 </div></section>
 <section class="band band-rule"><div class="wrap">
   <h2>{{ t("Every course and its lease") }}</h2>
   <table class="tbl stack">
     <thead><tr><th scope="col">{{ t("Club") }}</th><th scope="col">{{ t("Course") }}</th><th scope="col">{{ t("Lease ends") }}</th><th scope="col">{{ t("What happens") }}</th></tr></thead>
     <tbody>
-    {% for c in market.clubs | sort(attribute='lease_first') %}{% for co in c.courses %}
+    {% for c in market.clubs | selectattr('has_lease') | sort(attribute='lease_first') %}{% for co in c.courses %}
       <tr{% if 'not renewed' in co.status %} class="warn-row"{% endif %}><td><a href="{{ u('/clubs/' ~ c.id ~ '/') }}">{{ c.name }}</a></td><td>{{ co.name }}</td><td>{{ fmt_date(co.lease_end) }}</td><td>{{ status(co) }}</td></tr>
     {% endfor %}{% endfor %}
       <tr><td>{{ t("Mandai Executive Golf Course (public)") }}</td><td>{{ t("Nine holes") }}</td><td>{{ fmt_date('2026-12-31') }}</td><td>{{ t("Not renewed; becomes a Ministry of Education outdoor learning centre") }}</td></tr>
@@ -54,12 +74,16 @@
 <section class="band"><div class="wrap narrow prose">
   <h2>{{ t("Where prices come from") }}</h2>
   <p>{{ t("Each week we collect asking prices from public listings on Carousell, the price boards that three membership brokers publish (Singolf Services, Tee Up Marketing and Active Golf Services), and the clubs' own published fees and transfer records. Tee Up's yearly prices back to 1990 give each club its long history. We store the club, the membership type, the price, the date and the source. We never store or publish anyone's name or number. Sites whose terms forbid automated collection are left out.") }}</p>
+  <p>{{ t("Outside Singapore the same rules apply. In Malaysia we read public listings on Carousell Malaysia and record adverts by hand from sites that do not allow automated collection, such as Mudah.my. In the Philippines, where clubs are owned through shares, we read the high and low bid prices each club reports to the SEC in its annual report, and prices that club share brokers and Leechiu Property Consultants give the press. Once a month we also check known news sites in all six countries for reported prices.") }}</p>
+  <p>{{ t("Brokers and marketplaces that we may not collect from can share a price feed with us instead: a spreadsheet they keep up to date, which we read every Monday with their written agreement.") }}</p>
   <h2>{{ t("The indicative price") }}</h2>
   <p>{{ t("For each membership type, the indicative price is the median of two kinds of price: asking prices from individual listings posted in the last {days} days, and the current price on each broker's board, if the board was updated in the last {qdays} days. Each broker counts once, the same as one listing, so no single broker outweighs the open market. The median ignores one unusually high or low price. Older listings stay on the club page for the record but are not counted.", days=market.window_days, qdays=market.quote_days) }}</p>
+  <h2>{{ t("When there is no live listing") }}</h2>
+  <p>{{ t("Many clubs, especially in the Philippines, rarely have a public listing. For those we show the last reported price from the last {months} months instead, labelled as a reported price with who reported it and when. It is never called an indicative price and never mixed into one.", months=18) }}</p>
   <h2>{{ t("Asking, reported and sold") }}</h2>
   <p>{{ t("An asking price is what a seller wants. A broker's current price is what the broker says a membership will change hands for now. A reported price comes from a press report or a broker's yearly figure. A sold price is what a buyer paid: brokers' \"last done\" prices and sales reported to us by buyers and sellers. Sold prices are shown beside the indicative price and in the history. As enough of them come in, they will lead the index.") }}</p>
   <h2>{{ t("Other currencies") }}</h2>
-  <p>{{ t("Memberships are bought and sold in Singapore dollars, and the record keeps every price in S$. If you choose another currency, prices are converted at the exchange rate we collect each week, so a converted figure can move even when the S$ price does not.") }}</p>
+  <p>{{ t("Each membership is bought and sold in its own country's currency, and the record keeps every price that way: S$ in Singapore, RM in Malaysia, pesos in the Philippines. If you choose one currency for the whole site, prices are converted at the exchange rates we collect each week, so a converted figure can move even when the local price does not. A listing advertised in another currency, such as a Johor club priced in S$, is converted into the club's currency when it is recorded and keeps its original price.") }}</p>
   <h2>{{ t("Checks before anything is published") }}</h2>
   <p>{{ t("If a new figure would move a membership's indicative price by more than 20% in a week, or is far from the current price (below 60% or above 150% of it), it is held for review instead of going live. Duplicate listings are counted once.") }}</p>
   <h2>{{ t("A record nobody can quietly edit") }}</h2>
@@ -73,10 +97,10 @@
 <section class="band"><div class="wrap two">
   <form class="form panel panel-pad" data-form="sale_reports" novalidate>
     <label for="rs-club">{{ t("Club") }}</label>
-    <select id="rs-club" name="club_id" required>{% for c in market.clubs %}<option value="{{ c.id }}">{{ c.name }}</option>{% endfor %}</select>
+    <select id="rs-club" name="club_id" required>{% for k in market.countries %}{% set cc = market.clubs | selectattr('country', 'equalto', k.code) | selectattr('has_page') | list %}{% if cc %}<optgroup label="{{ country_name(k.code) }}">{% for c in cc %}<option value="{{ c.id }}">{{ c.name }}</option>{% endfor %}</optgroup>{% endif %}{% endfor %}</select>
     <label for="rs-class">{{ t("Membership") }}</label>
     <select id="rs-class" name="class_uid" required></select>
-    <label for="rs-price">{{ t("Price paid (S$)") }}</label>
+    <label for="rs-price">{{ t("Price paid, in the club's own currency") }}</label>
     <input id="rs-price" name="price" type="number" inputmode="numeric" min="100" step="1" required>
     <fieldset class="seg"><legend>{{ t("Does that include the transfer fee?") }}</legend>
       <div class="seg-opts">
@@ -110,6 +134,8 @@
     <p>{{ t("We don't take commission on your deals or contact your clients. Revenue comes from optional featured listings.") }}</p>
     <h2>{{ t("Founding brokers") }}</h2>
     <p>{{ t("The first brokers to join keep the lowest listing fees for as long as they list with us.") }}</p>
+    <h2>{{ t("Share a price feed") }}</h2>
+    <p>{{ t("Keep a simple spreadsheet of your current prices (club, membership type, price, date) and send us the link. We read it every Monday and every price carries your name. It works for brokers and marketplaces in Singapore, Malaysia, the Philippines, Thailand, Indonesia and Vietnam, and it is the only way we collect from sites whose terms don't allow automated collection.") }}</p>
   </div>
   <form class="form panel panel-pad" data-form="broker_claims" novalidate>
     <label for="bk-name">{{ t("Your name") }}</label><input id="bk-name" name="name" required autocomplete="name">
@@ -117,7 +143,7 @@
     <label for="bk-email">{{ t("Email") }}</label><input id="bk-email" name="email" type="email" required autocomplete="email">
     <label for="bk-phone">{{ t("Phone") }}</label><input id="bk-phone" name="phone" type="tel" autocomplete="tel">
     <fieldset class="checks"><legend>{{ t("Clubs you cover") }}</legend>
-      {% for c in market.clubs %}<label><input type="checkbox" name="clubs" value="{{ c.id }}">{{ c.short }}</label>{% endfor %}
+      {% for c in market.clubs %}<label><input type="checkbox" name="clubs" value="{{ c.id }}">{{ c.short }}{% if c.country != 'SG' %} ({{ c.country }}){% endif %}</label>{% endfor %}
     </fieldset>
     <button class="btn" type="submit">{{ t("Claim my broker profile") }}</button>
     <p class="form-msg" role="status"></p>

@@ -1,17 +1,17 @@
 {% extends "base.html" %}
 {% from "macros.html" import sgd, money, src, track_form, lease_pill with context %}
 {% block main %}
-{% set h = club.headline or club.classes[0] %}
+{% set h = club.headline or club.reference or club.classes[0] %}{% set cur = club.currency %}{% set ref = h.reference if not h.indicative else none %}
 <section class="band band-tight">
   <div class="wrap">
-    <nav class="crumbs" aria-label="{{ t('Breadcrumb') }}"><a href="{{ u('/') }}">{{ t("Register") }}</a> / <a href="{{ u('/clubs/') }}">{{ t("Clubs") }}</a> / <span>{{ club.short }}</span></nav>
+    <nav class="crumbs" aria-label="{{ t('Breadcrumb') }}"><a href="{{ u('/') }}">{{ t("Register") }}</a> / <a href="{{ u('/markets/' ~ country.slug ~ '/') }}">{{ country_name(club.country) }}</a> / <span>{{ club.short }}</span></nav>
     <div class="market">
       <div class="cert title-cert">
         <p class="cert-kicker">{{ t("{name} register", name=site.name) }}</p>
         {% for k in club.classes %}{{ class_rosettes[k.uid] | replace('<svg ', '<svg data-rosette="' ~ k.uid ~ '"' ~ ('' if k.uid == h.uid else ' hidden') ~ ' ', 1) | safe }}{% endfor %}
         <p class="cert-class" data-out="class-name">{{ cls_name(h) }}</p>
         <p class="cert-uid" data-out="uid">{{ h.uid }}</p>
-        <p class="cert-lease">{% for co in club.courses %}{{ t("{course} course to {date}", course=co.name, date=fmt_date(co.lease_end)) }}{% if not loop.last %}{{ t("; ") }}{% endif %}{% endfor %}</p>
+        <p class="cert-lease">{% if club.has_lease %}{% for co in club.courses %}{{ t("{course} course to {date}", course=co.name, date=fmt_date(co.lease_end)) }}{% if not loop.last %}{{ t("; ") }}{% endif %}{% endfor %}{% else %}{{ club.city }}{{ t(", ") }}{{ country_name(club.country) }}{% endif %}</p>
       </div>
 
       <div class="market-main">
@@ -22,19 +22,24 @@
         </div>
         {% endif %}
         <div class="ask">
-          <span class="panel-label" data-out="ask-label">{% if h.indicative %}{{ t("Indicative price") }}{% else %}{{ t("No listing in the last six months") }}{% endif %}</span>
-          <span class="ask-fig{% if not h.indicative %} quiet{% endif %}" data-out="ask">{% if h.indicative %}{{ money(h.indicative) }}{% elif h.last_seen %}{{ money(h.last_seen.price) }}{% else %}–{% endif %}</span>
+          <span class="panel-label" data-out="ask-label">{% if h.indicative %}{{ t("Indicative price") }}{% elif ref %}{{ t("Last reported price") }}{% else %}{{ t("No listing in the last six months") }}{% endif %}</span>
+          <span class="ask-fig{% if not h.indicative and not ref %} quiet{% endif %}" data-out="ask">{% if h.indicative %}{{ money(h.indicative, cur) }}{% elif ref %}{{ money(ref.price, cur) }}{% elif h.last_seen %}{{ money(h.last_seen.price, cur) }}{% else %}–{% endif %}</span>
           <p class="ask-sub" data-out="ask-sub">
-            <span>{% if h.indicative %}{{ basis_line(h) }}{% elif h.last_seen %}{{ t("Last seen asking in {month}; too old to count", month=fmt_month(h.last_seen.posted)) }}{% endif %}</span>
+            <span>{% if h.indicative %}{{ basis_line(h) }}{% elif ref %}{{ reference_text(h) }}{% elif h.last_seen %}{{ t("Last seen asking in {month}; too old to count", month=fmt_month(h.last_seen.posted)) }}{% endif %}</span>
             {% if h.vs_prior %}<span class="pill {{ 'pill-up' if h.vs_prior.pct > 0 else 'pill-down' }}">{{ vs_prior_text(h.vs_prior) }}</span>{% endif %}
           </p>
           <p class="last-done" data-out="last-sale"{% if not h.last_sale %} hidden{% endif %}>{{ last_sale_text(h) or "" }}</p>
         </div>
         <dl class="stats">
-          <div><dt>{{ t("Transfer fee") }}</dt><dd data-out="fee">{% if h.transfer_fee %}{{ sgd(h.transfer_fee) }}{% else %}{{ t("Ask the club") }}{% endif %}</dd></div>
-          <div><dt>{{ t("Monthly fee") }}</dt><dd data-out="sub">{% if h.subscription %}S${{ "{:,.2f}".format(h.subscription) }}{% else %}{{ t("Ask the club") }}{% endif %}</dd></div>
+          <div><dt>{{ t("Transfer fee") }}</dt><dd data-out="fee">{% if h.transfer_fee %}{{ cash(h.transfer_fee, cur) }}{% else %}{{ t("Ask the club") }}{% endif %}</dd></div>
+          <div><dt>{{ t("Monthly fee") }}</dt><dd data-out="sub">{% if h.subscription %}{{ SYMBOL[cur] }}{{ "{:,.2f}".format(h.subscription) }}{% else %}{{ t("Ask the club") }}{% endif %}</dd></div>
+          {% if club.has_lease %}
           <div><dt>{{ t("Lease left") }}</dt><dd{% if club.closing_courses %} class="warn"{% endif %}>{{ t("{years} years", years=club.years_left) }}{% if club.closing_courses and club.years_left_first != club.years_left %} {{ t("({years} on {course})", years=club.years_left_first, course=club.closing_courses[0].name) }}{% endif %}</dd></div>
-          <div><dt>{{ t("Price per lease year") }}</dt><dd data-out="per-year">{% if h.per_year %}{{ sgd(h.per_year) }}{% else %}–{% endif %}</dd></div>
+          <div><dt>{{ t("Price per lease year") }}</dt><dd data-out="per-year">{% if h.per_year %}{{ cash(h.per_year, cur) }}{% else %}–{% endif %}</dd></div>
+          {% else %}
+          <div><dt>{{ t("Location") }}</dt><dd>{{ club.city }}</dd></div>
+          <div><dt>{{ t("Currency") }}</dt><dd>{{ cur }}</dd></div>
+          {% endif %}
         </dl>
         <div class="btn-row">
           <a class="btn" href="#track">{{ t("Track this membership") }}</a>
@@ -52,12 +57,13 @@
       {% if history_series %}
       <p class="fineprint" style="margin:0">{{ history_title }}</p>
       <div class="fig chart" data-chart='{{ history_series | tojson }}' role="img" aria-label="{{ history_title }}"></div>
-      <p class="fineprint">{{ t("Yearly figures from Tee Up Marketing's price history (local individual, transfer fee included), press reports and brokers' last completed sales. The last point is this week's indicative price.") }}</p>
+      <p class="fineprint">{% if club.country == "SG" %}{{ t("Yearly figures from Tee Up Marketing's price history (local individual, transfer fee included), press reports and brokers' last completed sales. The last point is this week's indicative price.") }}{% else %}{{ t("Prices reported by brokers, the press and the club's own filings, with sold prices where known. Where there is an indicative price this week, it is the last point.") }}{% endif %}</p>
       {% else %}
       <p class="lede" style="font-size:16px">{{ t("We found no published past prices for {club}. Every weekly reading from now on is kept in the record, so the chart builds week by week.", club=club.short) }}</p>
       {% endif %}
     </div>
     <div class="panel panel-pad" style="--club:{{ club.ink }}">
+      {% if club.has_lease %}
       <h2>{{ t("Land lease") }}</h2>
       {% for co in club.courses %}
       <p style="margin:14px 0 4px"><strong style="font-weight:500">{{ t("{course} course", course=co.name) }}</strong>{{ t(", to {date}", date=fmt_date(co.lease_end)) }}</p>
@@ -65,10 +71,16 @@
       {% endfor %}
       <p style="margin-top:18px">{{ lease_pill(club) }}</p>
       <p class="fineprint"><a href="{{ u('/leases/') }}">{{ t("All Singapore course leases") }}</a></p>
+      {% else %}
+      <h2>{{ t("What you are buying") }}</h2>
+      <p>{{ buying }}</p>
+      <p class="fineprint"><a href="{{ u('/markets/' ~ country.slug ~ '/') }}">{{ t("How the {country} market works", country=country_name(club.country)) }}</a></p>
+      {% endif %}
     </div>
   </div>
 </section>
 
+{% if all_listings or club.country == 'SG' %}
 <section class="band band-rule" aria-labelledby="list-h">
   <details class="wrap fold" open data-fold>
     <summary class="section-head">
@@ -82,8 +94,8 @@
       <tr{% if e.stale %} class="stale"{% endif %}>
         <td data-l="{{ t('Posted') }}">{{ fmt_date(e.posted) }}{% if e.stale %}{{ t(", not counted") }}{% endif %}</td>
         <td data-l="{{ t('Membership') }}">{{ e.class_name }}</td>
-        <td data-l="{{ t('Asking') }}" class="num"><span class="price">{{ money(e.price) }}</span></td>
-        <td data-l="{{ t('Note') }}">{{ t(e.detail) if e.detail else "" }}</td>
+        <td data-l="{{ t('Asking') }}" class="num"><span class="price">{{ money(e.price, cur) }}</span></td>
+        <td data-l="{{ t('Note') }}">{{ detail_text(e.detail) }}</td>
         <td data-l="{{ t('Source') }}">{{ src(e.source_id) }}</td>
       </tr>
       {% endfor %}
@@ -91,6 +103,33 @@
     </table>
   </details>
 </section>
+{% endif %}
+
+{% set reports = [] %}{% for k in club.classes %}{% for e in k.history %}{% if e.source_id != 'teeup-history' %}{% set _ = reports.append((k, e)) %}{% endif %}{% endfor %}{% endfor %}
+{% if reports %}
+<section class="band band-rule" aria-labelledby="reports-h">
+  <details class="wrap fold" open data-fold>
+    <summary class="section-head">
+      <h2 id="reports-h">{{ t("Reported and sold prices") }} <span class="fold-n">{{ reports | length }}</span></h2>
+      <p>{{ t("Prices published by brokers, the press and the club itself. They show where the market has been; only listings and broker boards count toward the indicative price.") }}</p>
+    </summary>
+    <table class="tbl stack listing-tbl">
+      <thead><tr><th scope="col">{{ t("Date") }}</th><th scope="col">{{ t("Membership") }}</th><th scope="col" class="num">{{ t("Price") }}</th><th scope="col">{{ t("What it is") }}</th><th scope="col">{{ t("Source") }}</th></tr></thead>
+      <tbody>
+      {% for k, e in reports | sort(attribute='1.posted', reverse=True) %}
+      <tr>
+        <td data-l="{{ t('Date') }}">{{ fmt_date(e.posted) }}</td>
+        <td data-l="{{ t('Membership') }}">{{ cls_name(k) }}</td>
+        <td data-l="{{ t('Price') }}" class="num"><span class="price">{{ money(e.price, cur) }}</span></td>
+        <td data-l="{{ t('What it is') }}">{% if e.type == 'sale' %}{{ t("Sold") }}{% if e.detail %}{{ t(", ") }}{% endif %}{% endif %}{{ detail_text(e.detail) }}</td>
+        <td data-l="{{ t('Source') }}">{% if e.source_url %}<a class="src" href="{{ e.source_url }}" rel="nofollow noopener">{{ market.sources[e.source_id].publisher }}</a>{% else %}{{ src(e.source_id) }}{% endif %}</td>
+      </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </details>
+</section>
+{% endif %}
 
 {% set boards = [] %}{% for k in club.classes %}{% for q in k.quotes %}{% set _ = boards.append((k, q)) %}{% endfor %}{% if k.last_sale %}{% set _ = boards.append((k, k.last_sale)) %}{% endif %}{% endfor %}
 {% if boards %}
@@ -107,7 +146,7 @@
       <tr{% if q.stale %} class="stale"{% endif %}>
         <td data-l="{{ t('Board date') }}">{{ fmt_date(q.posted) }}{% if q.stale %}{{ t(", not counted") }}{% endif %}</td>
         <td data-l="{{ t('Membership') }}">{{ cls_name(k) }}</td>
-        <td data-l="{{ t('Price') }}" class="num"><span class="price">{{ money(q.price) }}</span></td>
+        <td data-l="{{ t('Price') }}" class="num"><span class="price">{{ money(q.price, cur) }}</span></td>
         <td data-l="{{ t('What it is') }}">{% if q.type == 'sale' %}{{ t("Last completed sale (history, not counted)") }}{% elif 'Seller asking' in (q.detail or '') %}{{ t("A seller's asking price") }}{% else %}{{ t("Broker's current price") }}{% endif %}{% if q.includes_transfer_fee %}{{ t(", transfer fee included") }}{% endif %}</td>
         <td data-l="{{ t('Broker') }}">{{ src(q.source_id) }}</td>
       </tr>

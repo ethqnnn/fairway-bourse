@@ -21,7 +21,7 @@ ROOT = Path(__file__).resolve().parent
 DIR = ROOT / "translations"
 
 LANGS = {
-    "en": {"name": "English", "html": "en-SG", "hreflang": "en", "prefix": "", "og": "en_SG", "intl": "en-SG", "currency": "SGD"},
+    "en": {"name": "English", "html": "en-SG", "hreflang": "en", "prefix": "", "og": "en_SG", "intl": "en-SG", "currency": "LOCAL"},
     "zh": {"name": "中文", "html": "zh-Hans", "hreflang": "zh-Hans", "prefix": "/zh", "og": "zh_CN", "intl": "zh-CN", "currency": "CNY"},
     "ja": {"name": "日本語", "html": "ja", "hreflang": "ja", "prefix": "/ja", "og": "ja_JP", "intl": "ja-JP", "currency": "JPY"},
     "ko": {"name": "한국어", "html": "ko", "hreflang": "ko", "prefix": "/ko", "og": "ko_KR", "intl": "ko-KR", "currency": "KRW"},

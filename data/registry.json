@@ -1,488 +1,1745 @@
 {
-  "_about": "The register. Every club and membership class has a permanent ID (uid) that never changes. Prices and transfers are logged against these IDs in events.jsonl. When memberships are tokenized, each token points at a class uid plus a membership serial.",
-  "sources": {
-    "mlaw-2025": {
-      "title": "MinLaw: Updates on golf course sites with leases expiring in the next 10 years",
-      "url": "https://www.mlaw.gov.sg/updates-on-the-use-of-golf-course-sites-with-leases-expiring-in-the-next-10-years/",
-      "published": "2025-07-07",
-      "publisher": "Ministry of Law"
-    },
-    "mlaw-infographic-2025": {
-      "title": "MinLaw: Infographic on golf course leases (2025)",
-      "url": "https://www.mlaw.gov.sg/files/news/press-releases/Infographic_on_golf_course_leases__2025_.pdf",
-      "published": "2025-07-07",
-      "publisher": "Ministry of Law infographic"
-    },
-    "sicc-gc-2025-07": {
-      "title": "SICC General Committee: summary of key decisions, meeting of 7 July 2025",
-      "url": "https://www.sicc.org.sg/websites/Club/202509/Signed_Summary_of_Key_Decisions.pdf",
-      "published": "2025-07-07",
-      "publisher": "The Singapore Island Country Club"
-    },
-    "sentosa-membership": {
-      "title": "Sentosa Golf Club: Membership",
-      "url": "https://www.sentosagolf.com/membership/",
-      "published": null,
-      "accessed": "2026-11-26",
-      "publisher": "Sentosa Golf Club"
-    },
-    "orchid-membership": {
-      "title": "Orchid Country Club: Membership",
-      "url": "https://www.orchidclub.com/membership",
-      "published": null,
-      "accessed": "2026-11-26",
-      "publisher": "Orchid Country Club"
-    },
-    "singsaver-2025": {
-      "title": "SingSaver: Golf club memberships in Singapore",
-      "url": "https://www.singsaver.com.sg/personal-finance/blog/golf-club-membership-singapore",
-      "published": "2025-01-20",
-      "publisher": "SingSaver"
-    },
-    "cna-2025-01": {
-      "title": "CNA: SICC members upset over proposed 'second-class membership'",
-      "url": "https://www.channelnewsasia.com/singapore/singapore-island-country-club-members-upset-over-new-lower-tier-social-membership-dilute-prestige-pricing-4862121",
-      "published": "2025-01-16",
-      "publisher": "CNA"
-    },
-    "caproasia-2025-07": {
-      "title": "Caproasia: Singapore's most expensive golf club memberships",
-      "url": "https://www.caproasia.com/?p=55814",
-      "published": "2025-07-11",
-      "publisher": "Caproasia"
-    },
-    "carousell": {
-      "title": "Carousell Singapore: public membership listings",
-      "url": "https://www.carousell.sg/search/golf%20club%20membership",
-      "published": null,
-      "publisher": "Carousell",
-      "kind": "listing"
-    },
-    "yahoo-golf-housing": {
-      "title": "Yahoo Finance Singapore: Will more golf courses get redeveloped for housing?",
-      "url": "https://sg.finance.yahoo.com/news/more-golf-courses-redeveloped-housing-092638788.html",
-      "published": null,
-      "publisher": "Yahoo Finance Singapore"
-    },
-    "sicc-gc": {
-      "title": "SICC General Committee: summaries of key decisions",
-      "url": "https://www.sicc.org.sg",
-      "published": null,
-      "publisher": "The Singapore Island Country Club"
-    },
-    "singolf": {
-      "title": "Singolf Services: membership price board (last done and available sellers)",
-      "url": "https://singolf.com/prices",
-      "published": null,
-      "publisher": "Singolf Services",
-      "kind": "broker"
-    },
-    "teeup": {
-      "title": "Tee Up Marketing: current membership prices",
-      "url": "https://www.teeup-golf.com/how%20to%20eng.htm",
-      "published": null,
-      "publisher": "Tee Up Marketing Enterprises",
-      "kind": "broker"
-    },
-    "activegolf": {
-      "title": "Active Golf Services: club info with membership prices",
-      "url": "https://activegolf.com.sg/club-info-with-the-membership-price/",
-      "published": null,
-      "publisher": "Active Golf Services",
-      "kind": "broker"
-    },
-    "teeup-history": {
-      "title": "Tee Up Marketing: Singapore golf membership price history, 1990 onwards",
-      "url": "https://www.teeup-golf.com/cc/pricehistory/sin_golf.htm",
-      "published": null,
-      "accessed": "2026-12-01",
-      "publisher": "Tee Up Marketing Enterprises",
-      "kind": "history"
-    }
+ "_about": "The register. Every club and membership class has a permanent ID (uid) that never changes. Prices and transfers are logged against these IDs in events.jsonl. When memberships are tokenized, each token points at a class uid plus a membership serial.",
+ "sources": {
+  "mlaw-2025": {
+   "title": "MinLaw: Updates on golf course sites with leases expiring in the next 10 years",
+   "url": "https://www.mlaw.gov.sg/updates-on-the-use-of-golf-course-sites-with-leases-expiring-in-the-next-10-years/",
+   "published": "2025-07-07",
+   "publisher": "Ministry of Law"
   },
-  "clubs": [
+  "mlaw-infographic-2025": {
+   "title": "MinLaw: Infographic on golf course leases (2025)",
+   "url": "https://www.mlaw.gov.sg/files/news/press-releases/Infographic_on_golf_course_leases__2025_.pdf",
+   "published": "2025-07-07",
+   "publisher": "Ministry of Law infographic"
+  },
+  "sicc-gc-2025-07": {
+   "title": "SICC General Committee: summary of key decisions, meeting of 7 July 2025",
+   "url": "https://www.sicc.org.sg/websites/Club/202509/Signed_Summary_of_Key_Decisions.pdf",
+   "published": "2025-07-07",
+   "publisher": "The Singapore Island Country Club"
+  },
+  "sentosa-membership": {
+   "title": "Sentosa Golf Club: Membership",
+   "url": "https://www.sentosagolf.com/membership/",
+   "published": null,
+   "accessed": "2026-11-26",
+   "publisher": "Sentosa Golf Club"
+  },
+  "orchid-membership": {
+   "title": "Orchid Country Club: Membership",
+   "url": "https://www.orchidclub.com/membership",
+   "published": null,
+   "accessed": "2026-11-26",
+   "publisher": "Orchid Country Club"
+  },
+  "singsaver-2025": {
+   "title": "SingSaver: Golf club memberships in Singapore",
+   "url": "https://www.singsaver.com.sg/personal-finance/blog/golf-club-membership-singapore",
+   "published": "2025-01-20",
+   "publisher": "SingSaver"
+  },
+  "cna-2025-01": {
+   "title": "CNA: SICC members upset over proposed 'second-class membership'",
+   "url": "https://www.channelnewsasia.com/singapore/singapore-island-country-club-members-upset-over-new-lower-tier-social-membership-dilute-prestige-pricing-4862121",
+   "published": "2025-01-16",
+   "publisher": "CNA"
+  },
+  "caproasia-2025-07": {
+   "title": "Caproasia: Singapore's most expensive golf club memberships",
+   "url": "https://www.caproasia.com/?p=55814",
+   "published": "2025-07-11",
+   "publisher": "Caproasia"
+  },
+  "carousell": {
+   "title": "Carousell Singapore: public membership listings",
+   "url": "https://www.carousell.sg/search/golf%20club%20membership",
+   "published": null,
+   "publisher": "Carousell",
+   "kind": "listing"
+  },
+  "yahoo-golf-housing": {
+   "title": "Yahoo Finance Singapore: Will more golf courses get redeveloped for housing?",
+   "url": "https://sg.finance.yahoo.com/news/more-golf-courses-redeveloped-housing-092638788.html",
+   "published": null,
+   "publisher": "Yahoo Finance Singapore"
+  },
+  "sicc-gc": {
+   "title": "SICC General Committee: summaries of key decisions",
+   "url": "https://www.sicc.org.sg",
+   "published": null,
+   "publisher": "The Singapore Island Country Club"
+  },
+  "singolf": {
+   "title": "Singolf Services: membership price board (last done and available sellers)",
+   "url": "https://singolf.com/prices",
+   "published": null,
+   "publisher": "Singolf Services",
+   "kind": "broker"
+  },
+  "teeup": {
+   "title": "Tee Up Marketing: current membership prices",
+   "url": "https://www.teeup-golf.com/how%20to%20eng.htm",
+   "published": null,
+   "publisher": "Tee Up Marketing Enterprises",
+   "kind": "broker"
+  },
+  "activegolf": {
+   "title": "Active Golf Services: club info with membership prices",
+   "url": "https://activegolf.com.sg/club-info-with-the-membership-price/",
+   "published": null,
+   "publisher": "Active Golf Services",
+   "kind": "broker"
+  },
+  "teeup-history": {
+   "title": "Tee Up Marketing: Singapore golf membership price history, 1990 onwards",
+   "url": "https://www.teeup-golf.com/cc/pricehistory/sin_golf.htm",
+   "published": null,
+   "accessed": "2026-12-01",
+   "publisher": "Tee Up Marketing Enterprises",
+   "kind": "history"
+  },
+  "carousell-my": {
+   "title": "Carousell Malaysia: public membership listings",
+   "url": "https://www.carousell.com.my/search/golf%20membership",
+   "published": null,
+   "publisher": "Carousell Malaysia",
+   "kind": "listing"
+  },
+  "carousell-ph": {
+   "title": "Carousell Philippines: public club share listings",
+   "url": "https://www.carousell.ph/search/golf%20share",
+   "published": null,
+   "publisher": "Carousell Philippines",
+   "kind": "listing"
+  },
+  "mudah-hand": {
+   "title": "Mudah.my: public membership adverts, recorded by hand (Mudah does not allow automated collection)",
+   "url": "https://www.mudah.my/",
+   "published": null,
+   "publisher": "Mudah.my advert",
+   "kind": "listing"
+  },
+  "news-watch": {
+   "title": "Prices reported in the press, found by our monthly news check",
+   "url": "https://www.fairwaybourse.com/method/",
+   "published": null,
+   "publisher": "Press report",
+   "kind": "press"
+  },
+  "ph-filings": {
+   "title": "Philippine clubs' annual reports to the SEC: high and low bid prices each quarter",
+   "url": "https://www.sec.gov.ph/",
+   "published": null,
+   "publisher": "Club annual report (SEC)",
+   "kind": "filing"
+  },
+  "partner-feed": {
+   "title": "Price feeds sent to us by brokers and marketplaces that agreed to share them",
+   "url": "https://www.fairwaybourse.com/brokers/",
+   "published": null,
+   "publisher": "Partner feed",
+   "kind": "broker"
+  },
+  "leechiu-2025-q2": {
+   "title": "InsiderPH: Leechiu Property Consultants on golf club share prices, second quarter 2025",
+   "url": "https://insiderph.com/leechiu-manila-golf-club-memberships-climb-past-p190m-per-share",
+   "published": "2025-07-14",
+   "publisher": "InsiderPH (Leechiu Property Consultants)"
+  },
+  "leechiu-2021-12": {
+   "title": "Inquirer Business: Biz Buzz, hot clubs (Leechiu Property Consultants data)",
+   "url": "https://business.inquirer.net/?p=336890",
+   "published": "2021-12-01",
+   "publisher": "Inquirer (Leechiu Property Consultants)"
+  },
+  "philstar-2026-05": {
+   "title": "The Philippine Star: A more inclusive golf culture (GG&A Club Shares listings as of 11 May 2026)",
+   "url": "https://www.philstar.com/business/2026/05/16/2528178/more-inclusive-golf-culture",
+   "published": "2026-05-16",
+   "publisher": "The Philippine Star (GG&A Club Shares)"
+  },
+  "philstar-2018-12": {
+   "title": "The Philippine Star: Manila Golf share price jumps 50% this year (G&W and GG&A bid and ask)",
+   "url": "https://pressreader.com/philippines/the-philippine-star/20181221/281934544055066",
+   "published": "2018-12-21",
+   "publisher": "The Philippine Star (G&W, GG&A)"
+  },
+  "thigc-17a-2025": {
+   "title": "Tagaytay Highlands International Golf Club: annual report, market value of security 2023 to 2025",
+   "url": "https://www.tagaytayhighlands.com/wp-content/uploads/2026/07/Tagaytay-Highlands-International-Golf-Club-Inc.1.pdf",
+   "published": "2026-07-01",
+   "publisher": "Tagaytay Highlands International Golf Club (SEC filing)",
+   "kind": "filing"
+  },
+  "tmgc-17a-2025": {
+   "title": "Tagaytay Midlands Golf Club: annual report, market value of security 2023 to 2025",
+   "url": "https://www.tagaytayhighlands.com/wp-content/uploads/2026/07/Tagaytay-Midlands-Golf-Club-Inc_1.pdf",
+   "published": "2026-07-01",
+   "publisher": "Tagaytay Midlands Golf Club (SEC filing)",
+   "kind": "filing"
+  },
+  "listd-southwoods": {
+   "title": "Listd.ph: Manila Southwoods share for sale, total price including taxes and transfer",
+   "url": "https://listd.ph/property/vacant-lot-for-sale-in-carmona-cabilang-baybay-fcfc46ee-d651-4872-a990-bbdd36342ffa",
+   "published": null,
+   "publisher": "Listd.ph",
+   "kind": "listing"
+  },
+  "pueblodeoro-club": {
+   "title": "Pueblo de Oro Golf & Country Club: golf share prices sold by the club",
+   "url": "https://pueblodeoro.com/pueblo-de-oro-golf-country-club/?p=103",
+   "published": null,
+   "publisher": "Pueblo de Oro (club price)"
+  },
+  "malaysia4u-2026": {
+   "title": "Malaysia4U: Private members clubs in Malaysia (resale market guide)",
+   "url": "https://malaysia4u.com/private-members-clubs-guide",
+   "published": "2026-11-01",
+   "publisher": "Malaysia4U"
+  },
+  "vinpearl-fees": {
+   "title": "Vinpearl Golf: membership card prices and transfer policy",
+   "url": "https://vinpearl.com/vi/vinpearl-golf/costs",
+   "published": "2023-01-01",
+   "publisher": "Vinpearl Golf"
+  },
+  "sec-ph-issuers-2024": {
+   "title": "Philippine SEC: issuers of proprietary and non-proprietary shares, as of 30 June 2024",
+   "url": "https://sec.gov.ph/wp-content/uploads/2024/07/2024List-of-Prop-and-Non-Prop-Issuers_as-of-30JUNE2024.pdf",
+   "published": "2024-06-30",
+   "publisher": "Securities and Exchange Commission (Philippines)"
+  }
+ },
+ "clubs": [
+  {
+   "id": "sicc",
+   "name": "Singapore Island Country Club",
+   "short": "SICC",
+   "ink": "#12463D",
+   "website": "https://www.sicc.org.sg",
+   "address": "180 Island Club Road, Singapore 578774",
+   "courses": [
     {
-      "id": "sicc",
-      "name": "Singapore Island Country Club",
-      "short": "SICC",
-      "ink": "#12463D",
-      "website": "https://www.sicc.org.sg",
-      "address": "180 Island Club Road, Singapore 578774",
-      "courses": [
-        {
-          "name": "Island",
-          "lease_end": "2040-12-31",
-          "status": "runs to 2040",
-          "source": "mlaw-infographic-2025"
-        },
-        {
-          "name": "Bukit",
-          "lease_end": "2030-12-31",
-          "status": "not renewed; becomes a public course",
-          "source": "mlaw-2025"
-        }
-      ],
-      "notes": [
-        {
-          "text": "SICC's General Committee approved 26 local-to-local ordinary transfers, 1 foreign-to-foreign transfer, 6 transfers to children and 4 transmissions on death at its meeting of 7 July 2025.",
-          "source": "sicc-gc-2025-07"
-        },
-        {
-          "text": "CNA reported in January 2025 that SICC had close to 7,800 principal members and that ordinary memberships commonly list between S$300,000 and S$400,000.",
-          "source": "cna-2025-01"
-        }
-      ],
-      "classes": [
-        {
-          "uid": "FB-SG-SICC-ORD-L",
-          "name": "Ordinary, local",
-          "residency": "local",
-          "holder": "individual",
-          "transferable": true,
-          "transfer_fee": 50000,
-          "transfer_fee_source": "sicc-gc-2025-07",
-          "transfer_fee_note": "Local to local",
-          "subscription": 180,
-          "subscription_source": "singsaver-2025"
-        },
-        {
-          "uid": "FB-SG-SICC-ORD-F",
-          "name": "Ordinary, foreign",
-          "residency": "foreign",
-          "holder": "individual",
-          "transferable": true,
-          "transfer_fee": 80000,
-          "transfer_fee_source": "sicc-gc-2025-07",
-          "transfer_fee_note": "Foreign to foreign",
-          "subscription": 180,
-          "subscription_source": "singsaver-2025"
-        }
-      ]
+     "name": "Island",
+     "lease_end": "2040-12-31",
+     "status": "runs to 2040",
+     "source": "mlaw-infographic-2025"
     },
     {
-      "id": "sentosa",
-      "name": "Sentosa Golf Club",
-      "short": "Sentosa",
-      "ink": "#22406F",
-      "website": "https://www.sentosagolf.com",
-      "address": null,
-      "courses": [
-        {
-          "name": "Tanjong",
-          "lease_end": "2040-12-31",
-          "status": "runs to 2040",
-          "source": "mlaw-infographic-2025"
-        },
-        {
-          "name": "Serapong",
-          "lease_end": "2040-12-31",
-          "status": "renewal to 2040 offered in 2025",
-          "source": "mlaw-2025"
-        }
-      ],
-      "notes": [
-        {
-          "text": "The club has closed new ordinary and corporate applications; it says these memberships can still be bought on the open market.",
-          "source": "sentosa-membership"
-        }
-      ],
-      "classes": [
-        {
-          "uid": "FB-SG-SENTOSA-ORD-L",
-          "name": "Ordinary, local",
-          "residency": "local",
-          "holder": "individual",
-          "transferable": true,
-          "transfer_fee": 80000,
-          "transfer_fee_source": "sentosa-membership",
-          "subscription": 250,
-          "subscription_source": "sentosa-membership"
-        },
-        {
-          "uid": "FB-SG-SENTOSA-ORD-F",
-          "name": "Ordinary, foreign",
-          "residency": "foreign",
-          "holder": "individual",
-          "transferable": true,
-          "transfer_fee": 130000,
-          "transfer_fee_source": "sentosa-membership",
-          "subscription": 250,
-          "subscription_source": "sentosa-membership"
-        },
-        {
-          "uid": "FB-SG-SENTOSA-CORP-L",
-          "name": "Corporate, two nominees",
-          "residency": "local",
-          "holder": "corporate",
-          "transferable": true,
-          "transfer_fee": 150000,
-          "transfer_fee_source": "sentosa-membership",
-          "transfer_fee_note": "S$260,000 for foreign corporations; S$30,000 per nominee registration",
-          "subscription": 250,
-          "subscription_source": "sentosa-membership",
-          "subscription_note": "per nominee"
-        }
-      ]
-    },
-    {
-      "id": "tmcc",
-      "name": "Tanah Merah Country Club",
-      "short": "Tanah Merah",
-      "ink": "#6A3B22",
-      "website": "https://www.tmcc.org.sg",
-      "address": "1 Tanah Merah Coast Road, Singapore 498722",
-      "courses": [
-        {
-          "name": "Tampines",
-          "lease_end": "2040-12-31",
-          "status": "runs to 2040",
-          "source": "mlaw-infographic-2025"
-        },
-        {
-          "name": "Garden",
-          "lease_end": "2035-12-31",
-          "status": "not renewed; land studied for airport-related use",
-          "source": "mlaw-2025"
-        }
-      ],
-      "notes": [
-        {
-          "text": "Caproasia reported a local membership price of S$208,000 in July 2025. Current listings ask less.",
-          "source": "caproasia-2025-07"
-        }
-      ],
-      "classes": [
-        {
-          "uid": "FB-SG-TMCC-ORD-L",
-          "name": "Ordinary, local",
-          "residency": "local",
-          "holder": "individual",
-          "transferable": true,
-          "transfer_fee": 32400,
-          "transfer_fee_source": "singsaver-2025",
-          "subscription": 216,
-          "subscription_source": "singsaver-2025"
-        }
-      ]
-    },
-    {
-      "id": "laguna",
-      "name": "Laguna National Golf Resort Club",
-      "short": "Laguna National",
-      "ink": "#2D5A66",
-      "website": null,
-      "address": "11 Laguna Golf Green, Singapore 488047",
-      "courses": [
-        {
-          "name": "Classic and Masters",
-          "lease_end": "2040-12-15",
-          "status": "runs to 15 Dec 2040",
-          "source": "mlaw-infographic-2025"
-        }
-      ],
-      "notes": [
-        {
-          "text": "Laguna memberships are sold in day bands. Weekday memberships trade well below all-days memberships.",
-          "source": "carousell"
-        }
-      ],
-      "classes": [
-        {
-          "uid": "FB-SG-LAGUNA-FULL",
-          "name": "Full, all days",
-          "residency": "local",
-          "holder": "individual",
-          "transferable": true,
-          "transfer_fee": null,
-          "subscription": null
-        },
-        {
-          "uid": "FB-SG-LAGUNA-WKDY",
-          "name": "Weekday",
-          "residency": "local",
-          "holder": "individual",
-          "transferable": true,
-          "transfer_fee": null,
-          "subscription": null
-        }
-      ]
-    },
-    {
-      "id": "seletar",
-      "name": "Seletar Country Club",
-      "short": "Seletar",
-      "ink": "#4E3563",
-      "website": "https://www.seletarclub.org.sg",
-      "address": "101 Seletar Club Road, Singapore 798273",
-      "courses": [
-        {
-          "name": "Seletar",
-          "lease_end": "2040-12-31",
-          "status": "runs to 2040",
-          "source": "mlaw-infographic-2025"
-        }
-      ],
-      "notes": [],
-      "classes": [
-        {
-          "uid": "FB-SG-SELETAR-ORD-L",
-          "name": "Ordinary, local",
-          "residency": "local",
-          "holder": "individual",
-          "transferable": true,
-          "transfer_fee": 21600,
-          "transfer_fee_source": "singsaver-2025",
-          "subscription": 172.8,
-          "subscription_source": "singsaver-2025"
-        },
-        {
-          "uid": "FB-SG-SELETAR-ORD-F",
-          "name": "Ordinary, foreign",
-          "residency": "foreign",
-          "holder": "individual",
-          "transferable": true,
-          "transfer_fee": 32400,
-          "transfer_fee_source": "singsaver-2025",
-          "transfer_fee_note": "Plus an S$81,000 entrance fee for foreign members",
-          "subscription": 172.8,
-          "subscription_source": "singsaver-2025"
-        }
-      ]
-    },
-    {
-      "id": "orchid",
-      "name": "Orchid Country Club",
-      "short": "Orchid",
-      "ink": "#7A2E4D",
-      "website": "https://www.orchidclub.com",
-      "address": null,
-      "courses": [
-        {
-          "name": "Orchid",
-          "lease_end": "2030-12-31",
-          "status": "not renewed; land zoned for housing",
-          "source": "mlaw-2025"
-        }
-      ],
-      "notes": [
-        {
-          "text": "The club's rules ask buyer and seller to agree whether the price includes the transfer fee. The General Committee approves every transfer.",
-          "source": "orchid-membership"
-        }
-      ],
-      "classes": [
-        {
-          "uid": "FB-SG-ORCHID-GOLD-L",
-          "name": "Individual golfing (gold)",
-          "residency": "local",
-          "holder": "individual",
-          "transferable": true,
-          "transfer_fee": 10900,
-          "transfer_fee_source": "orchid-membership",
-          "subscription": 186.58,
-          "subscription_source": "orchid-membership"
-        }
-      ]
-    },
-    {
-      "id": "warren",
-      "name": "Warren Golf & Country Club",
-      "short": "Warren",
-      "ink": "#5C4938",
-      "website": null,
-      "address": null,
-      "courses": [
-        {
-          "name": "Warren",
-          "lease_end": "2030-10-31",
-          "status": "not renewed; land zoned for housing",
-          "source": "mlaw-2025"
-        }
-      ],
-      "notes": [],
-      "classes": [
-        {
-          "uid": "FB-SG-WARREN-GOLF",
-          "name": "Golfing",
-          "residency": "local",
-          "holder": "individual",
-          "transferable": true,
-          "transfer_fee": 10800,
-          "transfer_fee_source": "singsaver-2025",
-          "subscription": null
-        },
-        {
-          "uid": "FB-SG-WARREN-SOC",
-          "name": "Social",
-          "residency": "local",
-          "holder": "individual",
-          "transferable": true,
-          "transfer_fee": null,
-          "subscription": null
-        }
-      ]
-    },
-    {
-      "id": "changi",
-      "name": "Changi Golf Club",
-      "short": "Changi",
-      "ink": "#7A5B13",
-      "website": "https://www.changigolfclub.org.sg",
-      "address": "20 Netheravon Road, Singapore 508505",
-      "courses": [
-        {
-          "name": "Changi",
-          "lease_end": "2040-12-31",
-          "status": "runs to 2040",
-          "source": "mlaw-infographic-2025"
-        }
-      ],
-      "notes": [],
-      "classes": [
-        {
-          "uid": "FB-SG-CHANGI-FULL",
-          "name": "Full golfing",
-          "residency": "local",
-          "holder": "individual",
-          "transferable": true,
-          "transfer_fee": 4320,
-          "transfer_fee_source": "singsaver-2025",
-          "subscription": null
-        }
-      ]
-    },
-    {
-      "id": "keppel",
-      "name": "Keppel Club",
-      "short": "Keppel",
-      "ink": "#3D4D2B",
-      "website": "https://www.keppelclub.com.sg",
-      "address": null,
-      "courses": [
-        {
-          "name": "Sime",
-          "lease_end": "2030-12-31",
-          "status": "not renewed; becomes a public course",
-          "source": "mlaw-2025"
-        }
-      ],
-      "notes": [
-        {
-          "text": "Keppel Club's original Bukit Chermin lease ran out in 2022, after a six-month extension to let it move to SICC's former Sime course.",
-          "source": "yahoo-golf-housing"
-        }
-      ],
-      "classes": [
-        {
-          "uid": "FB-SG-KEPPEL-GOLF",
-          "name": "Full golfing",
-          "residency": "local",
-          "holder": "individual",
-          "transferable": true,
-          "transfer_fee": null,
-          "subscription": null
-        }
-      ]
+     "name": "Bukit",
+     "lease_end": "2030-12-31",
+     "status": "not renewed; becomes a public course",
+     "source": "mlaw-2025"
     }
-  ]
+   ],
+   "notes": [
+    {
+     "text": "SICC's General Committee approved 26 local-to-local ordinary transfers, 1 foreign-to-foreign transfer, 6 transfers to children and 4 transmissions on death at its meeting of 7 July 2025.",
+     "source": "sicc-gc-2025-07"
+    },
+    {
+     "text": "CNA reported in January 2025 that SICC had close to 7,800 principal members and that ordinary memberships commonly list between S$300,000 and S$400,000.",
+     "source": "cna-2025-01"
+    }
+   ],
+   "classes": [
+    {
+     "uid": "FB-SG-SICC-ORD-L",
+     "name": "Ordinary, local",
+     "residency": "local",
+     "holder": "individual",
+     "transferable": true,
+     "transfer_fee": 50000,
+     "transfer_fee_source": "sicc-gc-2025-07",
+     "transfer_fee_note": "Local to local",
+     "subscription": 180,
+     "subscription_source": "singsaver-2025"
+    },
+    {
+     "uid": "FB-SG-SICC-ORD-F",
+     "name": "Ordinary, foreign",
+     "residency": "foreign",
+     "holder": "individual",
+     "transferable": true,
+     "transfer_fee": 80000,
+     "transfer_fee_source": "sicc-gc-2025-07",
+     "transfer_fee_note": "Foreign to foreign",
+     "subscription": 180,
+     "subscription_source": "singsaver-2025"
+    }
+   ],
+   "country": "SG",
+   "city": "Singapore",
+   "patterns": "\\bsicc\\b|singapore island country"
+  },
+  {
+   "id": "sentosa",
+   "name": "Sentosa Golf Club",
+   "short": "Sentosa",
+   "ink": "#22406F",
+   "website": "https://www.sentosagolf.com",
+   "address": null,
+   "courses": [
+    {
+     "name": "Tanjong",
+     "lease_end": "2040-12-31",
+     "status": "runs to 2040",
+     "source": "mlaw-infographic-2025"
+    },
+    {
+     "name": "Serapong",
+     "lease_end": "2040-12-31",
+     "status": "renewal to 2040 offered in 2025",
+     "source": "mlaw-2025"
+    }
+   ],
+   "notes": [
+    {
+     "text": "The club has closed new ordinary and corporate applications; it says these memberships can still be bought on the open market.",
+     "source": "sentosa-membership"
+    }
+   ],
+   "classes": [
+    {
+     "uid": "FB-SG-SENTOSA-ORD-L",
+     "name": "Ordinary, local",
+     "residency": "local",
+     "holder": "individual",
+     "transferable": true,
+     "transfer_fee": 80000,
+     "transfer_fee_source": "sentosa-membership",
+     "subscription": 250,
+     "subscription_source": "sentosa-membership"
+    },
+    {
+     "uid": "FB-SG-SENTOSA-ORD-F",
+     "name": "Ordinary, foreign",
+     "residency": "foreign",
+     "holder": "individual",
+     "transferable": true,
+     "transfer_fee": 130000,
+     "transfer_fee_source": "sentosa-membership",
+     "subscription": 250,
+     "subscription_source": "sentosa-membership"
+    },
+    {
+     "uid": "FB-SG-SENTOSA-CORP-L",
+     "name": "Corporate, two nominees",
+     "residency": "local",
+     "holder": "corporate",
+     "transferable": true,
+     "transfer_fee": 150000,
+     "transfer_fee_source": "sentosa-membership",
+     "transfer_fee_note": "S$260,000 for foreign corporations; S$30,000 per nominee registration",
+     "subscription": 250,
+     "subscription_source": "sentosa-membership",
+     "subscription_note": "per nominee"
+    }
+   ],
+   "country": "SG",
+   "city": "Singapore",
+   "patterns": "sentosa"
+  },
+  {
+   "id": "tmcc",
+   "name": "Tanah Merah Country Club",
+   "short": "Tanah Merah",
+   "ink": "#6A3B22",
+   "website": "https://www.tmcc.org.sg",
+   "address": "1 Tanah Merah Coast Road, Singapore 498722",
+   "courses": [
+    {
+     "name": "Tampines",
+     "lease_end": "2040-12-31",
+     "status": "runs to 2040",
+     "source": "mlaw-infographic-2025"
+    },
+    {
+     "name": "Garden",
+     "lease_end": "2035-12-31",
+     "status": "not renewed; land studied for airport-related use",
+     "source": "mlaw-2025"
+    }
+   ],
+   "notes": [
+    {
+     "text": "Caproasia reported a local membership price of S$208,000 in July 2025. Current listings ask less.",
+     "source": "caproasia-2025-07"
+    }
+   ],
+   "classes": [
+    {
+     "uid": "FB-SG-TMCC-ORD-L",
+     "name": "Ordinary, local",
+     "residency": "local",
+     "holder": "individual",
+     "transferable": true,
+     "transfer_fee": 32400,
+     "transfer_fee_source": "singsaver-2025",
+     "subscription": 216,
+     "subscription_source": "singsaver-2025"
+    }
+   ],
+   "country": "SG",
+   "city": "Singapore",
+   "patterns": "tanah\\s*merah|\\btmcc\\b"
+  },
+  {
+   "id": "laguna",
+   "name": "Laguna National Golf Resort Club",
+   "short": "Laguna National",
+   "ink": "#2D5A66",
+   "website": null,
+   "address": "11 Laguna Golf Green, Singapore 488047",
+   "courses": [
+    {
+     "name": "Classic and Masters",
+     "lease_end": "2040-12-15",
+     "status": "runs to 15 Dec 2040",
+     "source": "mlaw-infographic-2025"
+    }
+   ],
+   "notes": [
+    {
+     "text": "Laguna memberships are sold in day bands. Weekday memberships trade well below all-days memberships.",
+     "source": "carousell"
+    }
+   ],
+   "classes": [
+    {
+     "uid": "FB-SG-LAGUNA-FULL",
+     "name": "Full, all days",
+     "residency": "local",
+     "holder": "individual",
+     "transferable": true,
+     "transfer_fee": null,
+     "subscription": null
+    },
+    {
+     "uid": "FB-SG-LAGUNA-WKDY",
+     "name": "Weekday",
+     "residency": "local",
+     "holder": "individual",
+     "transferable": true,
+     "transfer_fee": null,
+     "subscription": null
+    }
+   ],
+   "country": "SG",
+   "city": "Singapore",
+   "patterns": "laguna national|laguna golf"
+  },
+  {
+   "id": "seletar",
+   "name": "Seletar Country Club",
+   "short": "Seletar",
+   "ink": "#4E3563",
+   "website": "https://www.seletarclub.org.sg",
+   "address": "101 Seletar Club Road, Singapore 798273",
+   "courses": [
+    {
+     "name": "Seletar",
+     "lease_end": "2040-12-31",
+     "status": "runs to 2040",
+     "source": "mlaw-infographic-2025"
+    }
+   ],
+   "notes": [],
+   "classes": [
+    {
+     "uid": "FB-SG-SELETAR-ORD-L",
+     "name": "Ordinary, local",
+     "residency": "local",
+     "holder": "individual",
+     "transferable": true,
+     "transfer_fee": 21600,
+     "transfer_fee_source": "singsaver-2025",
+     "subscription": 172.8,
+     "subscription_source": "singsaver-2025"
+    },
+    {
+     "uid": "FB-SG-SELETAR-ORD-F",
+     "name": "Ordinary, foreign",
+     "residency": "foreign",
+     "holder": "individual",
+     "transferable": true,
+     "transfer_fee": 32400,
+     "transfer_fee_source": "singsaver-2025",
+     "transfer_fee_note": "Plus an S$81,000 entrance fee for foreign members",
+     "subscription": 172.8,
+     "subscription_source": "singsaver-2025"
+    }
+   ],
+   "country": "SG",
+   "city": "Singapore",
+   "patterns": "seletar"
+  },
+  {
+   "id": "orchid",
+   "name": "Orchid Country Club",
+   "short": "Orchid",
+   "ink": "#7A2E4D",
+   "website": "https://www.orchidclub.com",
+   "address": null,
+   "courses": [
+    {
+     "name": "Orchid",
+     "lease_end": "2030-12-31",
+     "status": "not renewed; land zoned for housing",
+     "source": "mlaw-2025"
+    }
+   ],
+   "notes": [
+    {
+     "text": "The club's rules ask buyer and seller to agree whether the price includes the transfer fee. The General Committee approves every transfer.",
+     "source": "orchid-membership"
+    }
+   ],
+   "classes": [
+    {
+     "uid": "FB-SG-ORCHID-GOLD-L",
+     "name": "Individual golfing (gold)",
+     "residency": "local",
+     "holder": "individual",
+     "transferable": true,
+     "transfer_fee": 10900,
+     "transfer_fee_source": "orchid-membership",
+     "subscription": 186.58,
+     "subscription_source": "orchid-membership"
+    }
+   ],
+   "country": "SG",
+   "city": "Singapore",
+   "patterns": "orchid country|orchid club|orchid cc|\\bocc\\b"
+  },
+  {
+   "id": "warren",
+   "name": "Warren Golf & Country Club",
+   "short": "Warren",
+   "ink": "#5C4938",
+   "website": null,
+   "address": null,
+   "courses": [
+    {
+     "name": "Warren",
+     "lease_end": "2030-10-31",
+     "status": "not renewed; land zoned for housing",
+     "source": "mlaw-2025"
+    }
+   ],
+   "notes": [],
+   "classes": [
+    {
+     "uid": "FB-SG-WARREN-GOLF",
+     "name": "Golfing",
+     "residency": "local",
+     "holder": "individual",
+     "transferable": true,
+     "transfer_fee": 10800,
+     "transfer_fee_source": "singsaver-2025",
+     "subscription": null
+    },
+    {
+     "uid": "FB-SG-WARREN-SOC",
+     "name": "Social",
+     "residency": "local",
+     "holder": "individual",
+     "transferable": true,
+     "transfer_fee": null,
+     "subscription": null
+    }
+   ],
+   "country": "SG",
+   "city": "Singapore",
+   "patterns": "\\bwarren\\b"
+  },
+  {
+   "id": "changi",
+   "name": "Changi Golf Club",
+   "short": "Changi",
+   "ink": "#7A5B13",
+   "website": "https://www.changigolfclub.org.sg",
+   "address": "20 Netheravon Road, Singapore 508505",
+   "courses": [
+    {
+     "name": "Changi",
+     "lease_end": "2040-12-31",
+     "status": "runs to 2040",
+     "source": "mlaw-infographic-2025"
+    }
+   ],
+   "notes": [],
+   "classes": [
+    {
+     "uid": "FB-SG-CHANGI-FULL",
+     "name": "Full golfing",
+     "residency": "local",
+     "holder": "individual",
+     "transferable": true,
+     "transfer_fee": 4320,
+     "transfer_fee_source": "singsaver-2025",
+     "subscription": null
+    }
+   ],
+   "country": "SG",
+   "city": "Singapore",
+   "patterns": "changi golf|changi cc|changi country"
+  },
+  {
+   "id": "keppel",
+   "name": "Keppel Club",
+   "short": "Keppel",
+   "ink": "#3D4D2B",
+   "website": "https://www.keppelclub.com.sg",
+   "address": null,
+   "courses": [
+    {
+     "name": "Sime",
+     "lease_end": "2030-12-31",
+     "status": "not renewed; becomes a public course",
+     "source": "mlaw-2025"
+    }
+   ],
+   "notes": [
+    {
+     "text": "Keppel Club's original Bukit Chermin lease ran out in 2022, after a six-month extension to let it move to SICC's former Sime course.",
+     "source": "yahoo-golf-housing"
+    }
+   ],
+   "classes": [
+    {
+     "uid": "FB-SG-KEPPEL-GOLF",
+     "name": "Full golfing",
+     "residency": "local",
+     "holder": "individual",
+     "transferable": true,
+     "transfer_fee": null,
+     "subscription": null
+    }
+   ],
+   "country": "SG",
+   "city": "Singapore",
+   "patterns": "\\bkeppel\\b"
+  },
+  {
+   "id": "klgcc",
+   "name": "Kuala Lumpur Golf & Country Club (TPC Kuala Lumpur)",
+   "short": "KLGCC",
+   "country": "MY",
+   "city": "Kuala Lumpur",
+   "ink": "#1F4E5F",
+   "website": "https://klgcc.com",
+   "courses": [],
+   "notes": [
+    {
+     "text": "Malaysia4U's 2026 guide puts KLGCC individual resale prices at RM200,000 or more, with the lowest club transfer fee at RM38,880 for a Bumiputera individual.",
+     "source": "malaysia4u-2026"
+    }
+   ],
+   "classes": [
+    {
+     "uid": "FB-MY-KLGCC-IND",
+     "name": "Individual",
+     "residency": "any",
+     "holder": "individual",
+     "transferable": true,
+     "transfer_fee": null,
+     "subscription": null,
+     "default": true
+    },
+    {
+     "uid": "FB-MY-KLGCC-CORP",
+     "name": "Corporate",
+     "residency": "any",
+     "holder": "corporate",
+     "transferable": true,
+     "transfer_fee": null,
+     "subscription": null,
+     "match": "corporate|nominee"
+    }
+   ],
+   "patterns": "\\bklgcc\\b|kuala lumpur golf|tpc\\s*(kl|kuala)"
+  },
+  {
+   "id": "saujana",
+   "name": "Saujana Golf & Country Club",
+   "short": "Saujana",
+   "country": "MY",
+   "city": "Shah Alam",
+   "ink": "#5B4A2E",
+   "website": null,
+   "courses": [],
+   "notes": [],
+   "classes": [
+    {
+     "uid": "FB-MY-SAUJANA-SGL",
+     "name": "Single golf",
+     "residency": "any",
+     "holder": "individual",
+     "transferable": true,
+     "transfer_fee": null,
+     "subscription": null,
+     "default": true
+    },
+    {
+     "uid": "FB-MY-SAUJANA-FAM",
+     "name": "Family golf",
+     "residency": "any",
+     "holder": "individual",
+     "transferable": true,
+     "transfer_fee": null,
+     "subscription": null,
+     "match": "family"
+    }
+   ],
+   "patterns": "saujana"
+  },
+  {
+   "id": "glenmarie",
+   "name": "Glenmarie Golf & Country Club",
+   "short": "Glenmarie",
+   "country": "MY",
+   "city": "Shah Alam",
+   "ink": "#2E5A3C",
+   "website": null,
+   "courses": [],
+   "notes": [],
+   "classes": [
+    {
+     "uid": "FB-MY-GLENMARIE-GOLF",
+     "name": "Golf",
+     "residency": "any",
+     "holder": "individual",
+     "transferable": true,
+     "transfer_fee": null,
+     "subscription": null,
+     "default": true
+    }
+   ],
+   "patterns": "glenmarie"
+  },
+  {
+   "id": "tropicana",
+   "name": "Tropicana Golf & Country Resort",
+   "short": "Tropicana",
+   "country": "MY",
+   "city": "Petaling Jaya",
+   "ink": "#3D4F7A",
+   "website": null,
+   "courses": [],
+   "notes": [],
+   "classes": [
+    {
+     "uid": "FB-MY-TROPICANA-SGL",
+     "name": "Single golf",
+     "residency": "any",
+     "holder": "individual",
+     "transferable": true,
+     "transfer_fee": null,
+     "subscription": null,
+     "default": true
+    },
+    {
+     "uid": "FB-MY-TROPICANA-FAM",
+     "name": "Family golf",
+     "residency": "any",
+     "holder": "individual",
+     "transferable": true,
+     "transfer_fee": null,
+     "subscription": null,
+     "match": "family"
+    }
+   ],
+   "patterns": "tropicana\\s*(golf|g\\s*&|g&cc|country)"
+  },
+  {
+   "id": "kotapermai",
+   "name": "Kota Permai Golf & Country Club",
+   "short": "Kota Permai",
+   "country": "MY",
+   "city": "Shah Alam",
+   "ink": "#6B3E3E",
+   "website": null,
+   "courses": [],
+   "notes": [],
+   "classes": [
+    {
+     "uid": "FB-MY-KOTAPERMAI-GOLF",
+     "name": "Golf",
+     "residency": "any",
+     "holder": "individual",
+     "transferable": true,
+     "transfer_fee": null,
+     "subscription": null,
+     "default": true
+    }
+   ],
+   "patterns": "kota\\s*permai|\\bkpgcc\\b"
+  },
+  {
+   "id": "kgsaas",
+   "name": "Kelab Golf Sultan Abdul Aziz Shah",
+   "short": "KGSAAS",
+   "country": "MY",
+   "city": "Shah Alam",
+   "ink": "#7A5C1F",
+   "website": null,
+   "courses": [],
+   "notes": [],
+   "classes": [
+    {
+     "uid": "FB-MY-KGSAAS-IND",
+     "name": "Individual",
+     "residency": "any",
+     "holder": "individual",
+     "transferable": true,
+     "transfer_fee": null,
+     "subscription": null,
+     "default": true
+    },
+    {
+     "uid": "FB-MY-KGSAAS-CORP",
+     "name": "Corporate",
+     "residency": "any",
+     "holder": "corporate",
+     "transferable": true,
+     "transfer_fee": null,
+     "subscription": null,
+     "match": "corp"
+    }
+   ],
+   "patterns": "\\bkgsaas\\b|sultan abd(ul)?\\.?\\s*aziz shah"
+  },
+  {
+   "id": "krp",
+   "name": "Kelab Rahman Putra Malaysia",
+   "short": "KRPM",
+   "country": "MY",
+   "city": "Sungai Buloh",
+   "ink": "#4A3B6B",
+   "website": null,
+   "courses": [],
+   "notes": [],
+   "classes": [
+    {
+     "uid": "FB-MY-KRP-GOLF",
+     "name": "Golf, Malaysian",
+     "residency": "any",
+     "holder": "individual",
+     "transferable": true,
+     "transfer_fee": null,
+     "subscription": null,
+     "default": true
+    }
+   ],
+   "patterns": "rahman putra|\\bkrpm\\b"
+  },
+  {
+   "id": "mines",
+   "name": "The Mines Resort & Golf Club",
+   "short": "The Mines",
+   "country": "MY",
+   "city": "Seri Kembangan",
+   "ink": "#2F5D62",
+   "website": null,
+   "courses": [],
+   "notes": [],
+   "classes": [
+    {
+     "uid": "FB-MY-MINES-GOLF",
+     "name": "Golf",
+     "residency": "any",
+     "holder": "individual",
+     "transferable": true,
+     "transfer_fee": null,
+     "subscription": null,
+     "default": true
+    }
+   ],
+   "patterns": "\\bmines (resort|golf)|the mines\\b"
+  },
+  {
+   "id": "bukitjalil",
+   "name": "Bukit Jalil Golf & Country Resort",
+   "short": "Bukit Jalil",
+   "country": "MY",
+   "city": "Kuala Lumpur",
+   "ink": "#3E6B48",
+   "website": null,
+   "courses": [],
+   "notes": [],
+   "classes": [
+    {
+     "uid": "FB-MY-BUKITJALIL-GOLF",
+     "name": "Golf",
+     "residency": "any",
+     "holder": "individual",
+     "transferable": true,
+     "transfer_fee": null,
+     "subscription": null,
+     "default": true
+    }
+   ],
+   "patterns": "bukit jalil (golf|g\\s*&)"
+  },
+  {
+   "id": "horizonhills",
+   "name": "Horizon Hills Golf & Country Club",
+   "short": "Horizon Hills",
+   "country": "MY",
+   "city": "Iskandar Puteri, Johor",
+   "ink": "#2D5E7A",
+   "website": null,
+   "courses": [],
+   "notes": [],
+   "classes": [
+    {
+     "uid": "FB-MY-HORIZON-GOLF",
+     "name": "Golf",
+     "residency": "any",
+     "holder": "individual",
+     "transferable": true,
+     "transfer_fee": null,
+     "subscription": null,
+     "default": true
+    }
+   ],
+   "patterns": "horizon hills"
+  },
+  {
+   "id": "palmresort",
+   "name": "Palm Resort Golf & Country Club",
+   "short": "Palm Resort",
+   "country": "MY",
+   "city": "Senai, Johor",
+   "ink": "#4F6B2E",
+   "website": null,
+   "courses": [],
+   "notes": [],
+   "classes": [
+    {
+     "uid": "FB-MY-PALM-GOLF",
+     "name": "Golf",
+     "residency": "any",
+     "holder": "individual",
+     "transferable": true,
+     "transfer_fee": null,
+     "subscription": null,
+     "default": true
+    }
+   ],
+   "patterns": "palm resort"
+  },
+  {
+   "id": "ponderosa",
+   "name": "Ponderosa Golf & Country Resort",
+   "short": "Ponderosa",
+   "country": "MY",
+   "city": "Johor Bahru",
+   "ink": "#5E4B3C",
+   "website": null,
+   "courses": [],
+   "notes": [],
+   "classes": [
+    {
+     "uid": "FB-MY-PONDEROSA-GOLF",
+     "name": "Golf",
+     "residency": "any",
+     "holder": "individual",
+     "transferable": true,
+     "transfer_fee": null,
+     "subscription": null,
+     "default": true
+    }
+   ],
+   "patterns": "ponderosa"
+  },
+  {
+   "id": "tiara",
+   "name": "Tiara Melaka Golf & Country Club",
+   "short": "Tiara Melaka",
+   "country": "MY",
+   "city": "Ayer Keroh, Melaka",
+   "ink": "#6B4A5E",
+   "website": null,
+   "courses": [],
+   "notes": [],
+   "classes": [
+    {
+     "uid": "FB-MY-TIARA-GOLF",
+     "name": "Golf",
+     "residency": "any",
+     "holder": "individual",
+     "transferable": true,
+     "transfer_fee": null,
+     "subscription": null,
+     "default": true
+    }
+   ],
+   "patterns": "tiara (melaka|golf)"
+  },
+  {
+   "id": "manilagolf",
+   "name": "Manila Golf & Country Club",
+   "short": "Manila Golf",
+   "country": "PH",
+   "city": "Makati",
+   "ink": "#1E4A3A",
+   "website": null,
+   "courses": [],
+   "notes": [
+    {
+     "text": "Manila Golf has 600 authorised proprietary shares, which is why so few come up for sale.",
+     "source": "philstar-2026-05"
+    }
+   ],
+   "classes": [
+    {
+     "uid": "FB-PH-MGCC-SHARE",
+     "name": "Proprietary share",
+     "residency": "any",
+     "holder": "individual",
+     "transferable": true,
+     "transfer_fee": null,
+     "subscription": null,
+     "default": true
+    }
+   ],
+   "patterns": "manila golf(?! (and|&) country estates)|\\bmgcc\\b"
+  },
+  {
+   "id": "wackwack",
+   "name": "Wack Wack Golf & Country Club",
+   "short": "Wack Wack",
+   "country": "PH",
+   "city": "Mandaluyong",
+   "ink": "#3B3F6E",
+   "website": null,
+   "courses": [],
+   "notes": [
+    {
+     "text": "The Philippine Star put Wack Wack's monthly dues at about P12,000 in May 2026.",
+     "source": "philstar-2026-05"
+    }
+   ],
+   "classes": [
+    {
+     "uid": "FB-PH-WACK-SHARE",
+     "name": "Proprietary share",
+     "residency": "any",
+     "holder": "individual",
+     "transferable": true,
+     "transfer_fee": null,
+     "subscription": null,
+     "default": true
+    }
+   ],
+   "patterns": "wack\\s*-?\\s*wack"
+  },
+  {
+   "id": "valleygolf",
+   "name": "Valley Golf & Country Club",
+   "short": "Valley Golf",
+   "country": "PH",
+   "city": "Antipolo",
+   "ink": "#4D6A3A",
+   "website": "https://valleygolf.com.ph",
+   "courses": [],
+   "notes": [],
+   "classes": [
+    {
+     "uid": "FB-PH-VALLEY-SHARE",
+     "name": "Proprietary share",
+     "residency": "any",
+     "holder": "individual",
+     "transferable": true,
+     "transfer_fee": null,
+     "subscription": null,
+     "default": true
+    }
+   ],
+   "patterns": "valley golf"
+  },
+  {
+   "id": "alabang",
+   "name": "Alabang Country Club",
+   "short": "Alabang CC",
+   "country": "PH",
+   "city": "Muntinlupa",
+   "ink": "#5A3E2B",
+   "website": null,
+   "courses": [],
+   "notes": [],
+   "classes": [
+    {
+     "uid": "FB-PH-ACC-SHARE",
+     "name": "Proprietary share",
+     "residency": "any",
+     "holder": "individual",
+     "transferable": true,
+     "transfer_fee": null,
+     "subscription": null,
+     "default": true
+    }
+   ],
+   "patterns": "alabang country club|\\bacc share"
+  },
+  {
+   "id": "staelena",
+   "name": "Sta. Elena Golf & Country Club",
+   "short": "Sta. Elena",
+   "country": "PH",
+   "city": "Santa Rosa, Laguna",
+   "ink": "#2B5C55",
+   "website": null,
+   "courses": [],
+   "notes": [],
+   "classes": [
+    {
+     "uid": "FB-PH-STAELENA-A",
+     "name": "Class A share",
+     "residency": "any",
+     "holder": "individual",
+     "transferable": true,
+     "transfer_fee": null,
+     "subscription": null,
+     "default": true
+    }
+   ],
+   "patterns": "st(a\\.?|anta) elena golf|sta\\.? elena (g|share|club)"
+  },
+  {
+   "id": "canlubang",
+   "name": "Canlubang Golf & Country Club",
+   "short": "Canlubang",
+   "country": "PH",
+   "city": "Calamba, Laguna",
+   "ink": "#6A5A2E",
+   "website": null,
+   "courses": [],
+   "notes": [],
+   "classes": [
+    {
+     "uid": "FB-PH-CANLUBANG-SHARE",
+     "name": "Share",
+     "residency": "any",
+     "holder": "individual",
+     "transferable": true,
+     "transfer_fee": null,
+     "subscription": null,
+     "default": true
+    }
+   ],
+   "patterns": "canlubang"
+  },
+  {
+   "id": "southwoods",
+   "name": "Manila Southwoods Golf & Country Club",
+   "short": "Southwoods",
+   "country": "PH",
+   "city": "Carmona, Cavite",
+   "ink": "#335E4A",
+   "website": null,
+   "courses": [],
+   "notes": [],
+   "classes": [
+    {
+     "uid": "FB-PH-SOUTHWOODS-SHARE",
+     "name": "Share",
+     "residency": "any",
+     "holder": "individual",
+     "transferable": true,
+     "transfer_fee": null,
+     "subscription": null,
+     "default": true
+    }
+   ],
+   "patterns": "southwoods"
+  },
+  {
+   "id": "orchardph",
+   "name": "The Orchard Golf & Country Club",
+   "short": "The Orchard",
+   "country": "PH",
+   "city": "Dasmariñas, Cavite",
+   "ink": "#5C6B2E",
+   "website": null,
+   "courses": [],
+   "notes": [],
+   "classes": [
+    {
+     "uid": "FB-PH-ORCHARD-SHARE",
+     "name": "Share",
+     "residency": "any",
+     "holder": "individual",
+     "transferable": true,
+     "transfer_fee": null,
+     "subscription": null,
+     "default": true
+    }
+   ],
+   "patterns": "orchard golf"
+  },
+  {
+   "id": "riviera",
+   "name": "Riviera Golf Club",
+   "short": "Riviera",
+   "country": "PH",
+   "city": "Silang, Cavite",
+   "ink": "#2E4F6B",
+   "website": null,
+   "courses": [],
+   "notes": [],
+   "classes": [
+    {
+     "uid": "FB-PH-RIVIERA-SHARE",
+     "name": "Share",
+     "residency": "any",
+     "holder": "individual",
+     "transferable": true,
+     "transfer_fee": null,
+     "subscription": null,
+     "default": true
+    }
+   ],
+   "patterns": "riviera golf"
+  },
+  {
+   "id": "baguiocc",
+   "name": "Baguio Country Club",
+   "short": "Baguio CC",
+   "country": "PH",
+   "city": "Baguio",
+   "ink": "#3F5B3F",
+   "website": null,
+   "courses": [],
+   "notes": [],
+   "classes": [
+    {
+     "uid": "FB-PH-BAGUIO-SHARE",
+     "name": "Share",
+     "residency": "any",
+     "holder": "individual",
+     "transferable": true,
+     "transfer_fee": null,
+     "subscription": null,
+     "default": true
+    }
+   ],
+   "patterns": "baguio country club"
+  },
+  {
+   "id": "tagaytayhighlands",
+   "name": "Tagaytay Highlands International Golf Club",
+   "short": "Tagaytay Highlands",
+   "country": "PH",
+   "city": "Tagaytay",
+   "ink": "#2D4B5E",
+   "website": "https://www.tagaytayhighlands.com",
+   "courses": [],
+   "notes": [],
+   "classes": [
+    {
+     "uid": "FB-PH-THIGC-SHARE",
+     "name": "Share",
+     "residency": "any",
+     "holder": "individual",
+     "transferable": true,
+     "transfer_fee": null,
+     "subscription": null,
+     "default": true
+    }
+   ],
+   "patterns": "tagaytay highlands"
+  },
+  {
+   "id": "midlands",
+   "name": "Tagaytay Midlands Golf Club",
+   "short": "Midlands",
+   "country": "PH",
+   "city": "Talisay, Batangas",
+   "ink": "#4E5E2D",
+   "website": "https://www.tagaytayhighlands.com",
+   "courses": [],
+   "notes": [],
+   "classes": [
+    {
+     "uid": "FB-PH-TMGC-SHARE",
+     "name": "Share",
+     "residency": "any",
+     "holder": "individual",
+     "transferable": true,
+     "transfer_fee": null,
+     "subscription": null,
+     "default": true
+    }
+   ],
+   "patterns": "tagaytay midlands|midlands golf"
+  },
+  {
+   "id": "malarayat",
+   "name": "Mt. Malarayat Golf & Country Club",
+   "short": "Malarayat",
+   "country": "PH",
+   "city": "Lipa, Batangas",
+   "ink": "#5E3F2E",
+   "website": null,
+   "courses": [],
+   "notes": [],
+   "classes": [
+    {
+     "uid": "FB-PH-MALARAYAT-SHARE",
+     "name": "Share",
+     "residency": "any",
+     "holder": "individual",
+     "transferable": true,
+     "transfer_fee": null,
+     "subscription": null,
+     "default": true
+    }
+   ],
+   "patterns": "malarayat"
+  },
+  {
+   "id": "anvaya",
+   "name": "Anvaya Cove Golf & Sports Club",
+   "short": "Anvaya Cove",
+   "country": "PH",
+   "city": "Morong, Bataan",
+   "ink": "#2E5E6B",
+   "website": null,
+   "courses": [],
+   "notes": [],
+   "classes": [
+    {
+     "uid": "FB-PH-ANVAYA-SHARE",
+     "name": "Share",
+     "residency": "any",
+     "holder": "individual",
+     "transferable": true,
+     "transfer_fee": null,
+     "subscription": null,
+     "default": true
+    }
+   ],
+   "patterns": "anvaya"
+  },
+  {
+   "id": "sherwood",
+   "name": "Sherwood Hills Golf Club",
+   "short": "Sherwood Hills",
+   "country": "PH",
+   "city": "Trece Martires, Cavite",
+   "ink": "#4B5E3A",
+   "website": null,
+   "courses": [],
+   "notes": [],
+   "classes": [
+    {
+     "uid": "FB-PH-SHERWOOD-SHARE",
+     "name": "Share",
+     "residency": "any",
+     "holder": "individual",
+     "transferable": true,
+     "transfer_fee": null,
+     "subscription": null,
+     "default": true
+    }
+   ],
+   "patterns": "sherwood hills"
+  },
+  {
+   "id": "pueblodeoro",
+   "name": "Pueblo de Oro Golf & Country Club",
+   "short": "Pueblo de Oro",
+   "country": "PH",
+   "city": "Cagayan de Oro",
+   "ink": "#6B5A2E",
+   "website": "https://pueblodeoro.com",
+   "courses": [],
+   "notes": [],
+   "classes": [
+    {
+     "uid": "FB-PH-PDO-A",
+     "name": "Class A share (Filipino)",
+     "residency": "any",
+     "holder": "individual",
+     "transferable": true,
+     "transfer_fee": null,
+     "subscription": null,
+     "default": true
+    }
+   ],
+   "patterns": "pueblo de oro"
+  },
+  {
+   "id": "thaicc",
+   "name": "Thai Country Club",
+   "short": "Thai CC",
+   "country": "TH",
+   "city": "Chachoengsao",
+   "ink": "#3A4F6B",
+   "website": null,
+   "courses": [],
+   "notes": [],
+   "classes": [
+    {
+     "uid": "FB-TH-TCC-MEM",
+     "name": "Membership",
+     "residency": "any",
+     "holder": "individual",
+     "transferable": true,
+     "transfer_fee": null,
+     "subscription": null,
+     "default": true
+    }
+   ],
+   "patterns": "thai country club",
+   "watch": true
+  },
+  {
+   "id": "alpine",
+   "name": "Alpine Golf & Sports Club",
+   "short": "Alpine",
+   "country": "TH",
+   "city": "Pathum Thani",
+   "ink": "#2E5E4A",
+   "website": null,
+   "courses": [],
+   "notes": [],
+   "classes": [
+    {
+     "uid": "FB-TH-ALPINE-MEM",
+     "name": "Membership",
+     "residency": "any",
+     "holder": "individual",
+     "transferable": true,
+     "transfer_fee": null,
+     "subscription": null,
+     "default": true
+    }
+   ],
+   "patterns": "alpine golf",
+   "watch": true
+  },
+  {
+   "id": "nikanti",
+   "name": "Nikanti Golf Club",
+   "short": "Nikanti",
+   "country": "TH",
+   "city": "Nakhon Pathom",
+   "ink": "#5E4A2E",
+   "website": null,
+   "courses": [],
+   "notes": [],
+   "classes": [
+    {
+     "uid": "FB-TH-NIKANTI-MEM",
+     "name": "Membership",
+     "residency": "any",
+     "holder": "individual",
+     "transferable": true,
+     "transfer_fee": null,
+     "subscription": null,
+     "default": true
+    }
+   ],
+   "patterns": "nikanti",
+   "watch": true
+  },
+  {
+   "id": "blackmountain",
+   "name": "Black Mountain Golf Club",
+   "short": "Black Mountain",
+   "country": "TH",
+   "city": "Hua Hin",
+   "ink": "#2B2F3A",
+   "website": null,
+   "courses": [],
+   "notes": [],
+   "classes": [
+    {
+     "uid": "FB-TH-BMGC-MEM",
+     "name": "Lifetime membership",
+     "residency": "any",
+     "holder": "individual",
+     "transferable": true,
+     "transfer_fee": null,
+     "subscription": null,
+     "default": true
+    }
+   ],
+   "patterns": "black mountain",
+   "watch": true
+  },
+  {
+   "id": "siamcc",
+   "name": "Siam Country Club",
+   "short": "Siam CC",
+   "country": "TH",
+   "city": "Pattaya",
+   "ink": "#6B2E3A",
+   "website": "https://siamcountryclub.com",
+   "courses": [],
+   "notes": [],
+   "classes": [
+    {
+     "uid": "FB-TH-SIAMCC-MEM",
+     "name": "Membership",
+     "residency": "any",
+     "holder": "individual",
+     "transferable": true,
+     "transfer_fee": null,
+     "subscription": null,
+     "default": true
+    }
+   ],
+   "patterns": "siam country club",
+   "watch": true
+  },
+  {
+   "id": "pondokindah",
+   "name": "Pondok Indah Golf & Country Club",
+   "short": "Pondok Indah",
+   "country": "ID",
+   "city": "Jakarta",
+   "ink": "#2E4A3E",
+   "website": null,
+   "courses": [],
+   "notes": [],
+   "classes": [
+    {
+     "uid": "FB-ID-PIGC-MEM",
+     "name": "Membership",
+     "residency": "any",
+     "holder": "individual",
+     "transferable": true,
+     "transfer_fee": null,
+     "subscription": null,
+     "default": true
+    }
+   ],
+   "patterns": "pondok indah",
+   "watch": true
+  },
+  {
+   "id": "damaiindah",
+   "name": "Damai Indah Golf",
+   "short": "Damai Indah",
+   "country": "ID",
+   "city": "Jakarta and Tangerang",
+   "ink": "#3E5E2E",
+   "website": null,
+   "courses": [],
+   "notes": [],
+   "classes": [
+    {
+     "uid": "FB-ID-DAMAI-MEM",
+     "name": "Membership",
+     "residency": "any",
+     "holder": "individual",
+     "transferable": true,
+     "transfer_fee": null,
+     "subscription": null,
+     "default": true
+    }
+   ],
+   "patterns": "damai indah",
+   "watch": true
+  },
+  {
+   "id": "royalejakarta",
+   "name": "Royale Jakarta Golf Club",
+   "short": "Royale Jakarta",
+   "country": "ID",
+   "city": "Jakarta",
+   "ink": "#4A2E5E",
+   "website": null,
+   "courses": [],
+   "notes": [],
+   "classes": [
+    {
+     "uid": "FB-ID-RJGC-MEM",
+     "name": "Membership",
+     "residency": "any",
+     "holder": "individual",
+     "transferable": true,
+     "transfer_fee": null,
+     "subscription": null,
+     "default": true
+    }
+   ],
+   "patterns": "royale jakarta",
+   "watch": true
+  },
+  {
+   "id": "rancamaya",
+   "name": "Rancamaya Golf & Country Club",
+   "short": "Rancamaya",
+   "country": "ID",
+   "city": "Bogor",
+   "ink": "#2E5E5A",
+   "website": null,
+   "courses": [],
+   "notes": [],
+   "classes": [
+    {
+     "uid": "FB-ID-RANCAMAYA-MEM",
+     "name": "Membership",
+     "residency": "any",
+     "holder": "individual",
+     "transferable": true,
+     "transfer_fee": null,
+     "subscription": null,
+     "default": true
+    }
+   ],
+   "patterns": "rancamaya",
+   "watch": true
+  },
+  {
+   "id": "longthanh",
+   "name": "Long Thanh Golf Club",
+   "short": "Long Thanh",
+   "country": "VN",
+   "city": "Dong Nai",
+   "ink": "#2E4F3A",
+   "website": null,
+   "courses": [],
+   "notes": [],
+   "classes": [
+    {
+     "uid": "FB-VN-LTGC-MEM",
+     "name": "Membership card",
+     "residency": "any",
+     "holder": "individual",
+     "transferable": true,
+     "transfer_fee": null,
+     "subscription": null,
+     "default": true
+    }
+   ],
+   "patterns": "long th[aà]nh",
+   "watch": true
+  },
+  {
+   "id": "vgcc",
+   "name": "Vietnam Golf & Country Club",
+   "short": "VGCC",
+   "country": "VN",
+   "city": "Ho Chi Minh City",
+   "ink": "#5E2E2E",
+   "website": null,
+   "courses": [],
+   "notes": [],
+   "classes": [
+    {
+     "uid": "FB-VN-VGCC-MEM",
+     "name": "Membership card",
+     "residency": "any",
+     "holder": "individual",
+     "transferable": true,
+     "transfer_fee": null,
+     "subscription": null,
+     "default": true
+    }
+   ],
+   "patterns": "vietnam golf (&|and) country|\\bvgcc\\b",
+   "watch": true
+  },
+  {
+   "id": "vinpearlgolf",
+   "name": "Vinpearl Golf",
+   "short": "Vinpearl Golf",
+   "country": "VN",
+   "city": "Hai Phong, Nha Trang, Phu Quoc, Nam Hoi An",
+   "ink": "#2E3F6B",
+   "website": "https://vinpearl.com/vi/vinpearl-golf",
+   "courses": [],
+   "notes": [
+    {
+     "text": "Vinpearl Golf stopped issuing new member cards at its Hai Phong and Nha Trang courses from 2023. Cards of 10 years or more can be transferred for a fee of 10% of the club's current card price.",
+     "source": "vinpearl-fees"
+    }
+   ],
+   "classes": [
+    {
+     "uid": "FB-VN-VINPEARL-LT",
+     "name": "Long-term card",
+     "residency": "any",
+     "holder": "individual",
+     "transferable": true,
+     "transfer_fee": null,
+     "subscription": null,
+     "default": true
+    }
+   ],
+   "patterns": "vinpearl golf",
+   "watch": true
+  },
+  {
+   "id": "kingsisland",
+   "name": "BRG Kings Island Golf Resort",
+   "short": "Kings Island",
+   "country": "VN",
+   "city": "Hanoi",
+   "ink": "#4B5E2E",
+   "website": null,
+   "courses": [],
+   "notes": [],
+   "classes": [
+    {
+     "uid": "FB-VN-KINGS-MEM",
+     "name": "Membership card",
+     "residency": "any",
+     "holder": "individual",
+     "transferable": true,
+     "transfer_fee": null,
+     "subscription": null,
+     "default": true
+    }
+   ],
+   "patterns": "kings island",
+   "watch": true
+  }
+ ],
+ "countries": {
+  "SG": {
+   "name": "Singapore",
+   "slug": "singapore",
+   "currency": "SGD",
+   "tier": "deep"
+  },
+  "MY": {
+   "name": "Malaysia",
+   "slug": "malaysia",
+   "currency": "MYR",
+   "tier": "active"
+  },
+  "PH": {
+   "name": "Philippines",
+   "slug": "philippines",
+   "currency": "PHP",
+   "tier": "active"
+  },
+  "TH": {
+   "name": "Thailand",
+   "slug": "thailand",
+   "currency": "THB",
+   "tier": "thin"
+  },
+  "ID": {
+   "name": "Indonesia",
+   "slug": "indonesia",
+   "currency": "IDR",
+   "tier": "thin"
+  },
+  "VN": {
+   "name": "Vietnam",
+   "slug": "vietnam",
+   "currency": "VND",
+   "tier": "thin"
+  }
+ }
 }

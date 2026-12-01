@@ -29,7 +29,8 @@ from markupsafe import Markup  # noqa: E402
 from guilloche import rosette_svg, wave_band_data_uri  # noqa: E402
 from i18n import I, LANGS  # noqa: E402
 from ledger import load as load_events  # noqa: E402
-from market import build_market  # noqa: E402
+from market import SYMBOL, build_market  # noqa: E402
+from market import money as cash  # noqa: E402
 
 PREVIEW = "--preview" in sys.argv
 OUT = ROOT / ("preview" if PREVIEW else "dist")
@@ -37,6 +38,7 @@ SITE = json.loads((ROOT / "site.json").read_text())
 AS_OF = date.fromisoformat(os.environ.get("BUILD_DATE", date.today().isoformat()))
 MARKET = build_market(AS_OF)
 CLUBS = {c["id"]: c for c in MARKET["clubs"]}
+COUNTRIES = {k["code"]: k for k in MARKET["countries"]}
 FX_FILE = ROOT / "data" / "fx.json"
 FX = json.loads(FX_FILE.read_text()) if FX_FILE.exists() else {"date": None, "rates": {"SGD": 1}}
 CURRENCIES = ["SGD", "USD", "CNY", "JPY", "KRW", "MYR", "IDR", "THB", "PHP", "VND", "HKD", "AUD", "GBP", "EUR"]
@@ -133,16 +135,47 @@ def basis_line(k):
         return t("From one listing") if a else t("From one broker's price board")
     if a and q:
         return t("Median of {a} and {q}, {lo} to {hi}", a=n_("{count} listing", "{count} listings", a),
-                 q=n_("{count} broker price", "{count} broker prices", q), lo=sgd(k["low"]), hi=sgd(k["high"]))
+                 q=n_("{count} broker price", "{count} broker prices", q), lo=cash(k["low"], k["currency"]), hi=cash(k["high"], k["currency"]))
     what = n_("{count} listing", "{count} listings", a) if a else n_("{count} broker price", "{count} broker prices", q)
-    return t("Median of {what}, {lo} to {hi}", what=what, lo=sgd(k["low"]), hi=sgd(k["high"]))
+    return t("Median of {what}, {lo} to {hi}", what=what, lo=cash(k["low"], k["currency"]), hi=cash(k["high"], k["currency"]))
 
 
 def last_sale_text(k):
     ls = k.get("last_sale")
     if not ls:
         return None
-    return t("Last done {price}: {broker}, {date}", price=sgd(ls["price"]), broker=MARKET["sources"][ls["source_id"]]["publisher"], date=fmt_date(ls["posted"]))
+    return t("Last done {price}: {broker}, {date}", price=cash(ls["price"], k["currency"]), broker=MARKET["sources"][ls["source_id"]]["publisher"], date=fmt_date(ls["posted"]))
+
+
+def reference_text(k):
+    """For a class with no live price: what the last reported price is and who reported it."""
+    r = k.get("reference") if k else None
+    if not r:
+        return None
+    return t("Reported by {source}, {month}", source=MARKET["sources"][r["source_id"]]["publisher"], month=fmt_month(r["posted"]))
+
+
+FILING_NOTE = __import__("re").compile(r"^High and low bid (.+), quarter ended (\d{4}-\d{2}), from the club's annual report$")
+
+
+def detail_text(d):
+    """A record's note in the page language. Notes that follow a pattern are translated as a pattern."""
+    if not d:
+        return ""
+    m = FILING_NOTE.match(d)
+    if m:
+        parts = m.group(1).split(" to ")
+        rng = t("{lo} to {hi}", lo=parts[0], hi=parts[1]) if len(parts) == 2 else parts[0]
+        return t("High and low bid {range}, quarter ended {month}, from the club's annual report", range=rng, month=fmt_month(m.group(2) + "-01"))
+    return t(d)
+
+
+def country_of(c):
+    return COUNTRIES[c["country"]]
+
+
+def country_name(code):
+    return t(COUNTRIES[code]["name"])
 
 
 def vs_prior_text(v):
@@ -165,7 +198,8 @@ env = Environment(loader=FileSystemLoader(ROOT / "templates"), autoescape=select
 env.globals.update(sgd_short=sgd_short, fmt_date=fmt_date, fmt_month=fmt_month, fmt_year=fmt_year, year_frac=year_frac,
                    site=SITE, market=MARKET, t=t, tm=tm, n_=n_, I=I, LANGS=LANGS, cls_name=cls_name, status=status,
                    basis_short=basis_short, basis_line=basis_line, last_sale_text=last_sale_text, vs_prior_text=vs_prior_text,
-                   lease_pill_text=lease_pill_text)
+                   lease_pill_text=lease_pill_text, cash=cash, SYMBOL=SYMBOL, reference_text=reference_text, detail_text=detail_text, country_name=country_name,
+                   COUNTRIES=COUNTRIES)
 
 # ---------- shared visuals ----------
 ROSETTES_SMALL = {c["id"]: rosette_svg((c["headline"] or c["classes"][0])["uid"], "currentColor", 40, "rosette rosette-sm", "lite")
@@ -185,20 +219,81 @@ JS_KEYS = [
     "Checking the record", "The assistant isn't switched on yet. Every price and source is on the club pages in the meantime.",
     "You've asked a lot of questions in a short time. Give it a few minutes and try again.",
     "That didn't go through. Check your connection and try again.",
-    "Showing prices in {cur}, converted from Singapore dollars at this week's rate ({date}). Memberships are bought and sold in S$.",
-    "Show S$",
+    "Showing prices in {cur}, converted at this week's rates ({date}). Each membership is bought and sold in its own country's currency.",
+    "Show local prices", "Local", "Last reported price", "No lease date", "Freehold or not published",
 ]
+
+
+# What each market is like, in plain words. Every string goes through t() where it is used.
+COUNTRY_TEXT = {
+    "SG": {
+        "h1": "Singapore golf membership prices",
+        "lede": "Transferable memberships at Singapore's private clubs, priced every week from public listings and three brokers' price boards. Most courses sit on state land leases, so the years left on the lease matter as much as the price.",
+        "resale": "Yes. Most private clubs in Singapore have transferable memberships that owners sell through adverts and membership brokers. The club must approve the buyer and charges a transfer fee; buyer and seller agree who pays it.",
+        "sources": "Public listings on Carousell, the price boards of Singolf Services, Tee Up Marketing and Active Golf Services, Tee Up's yearly prices back to 1990, the clubs' own fees and transfer records, and the Ministry of Law's lease announcements.",
+        "buying": "A transferable membership: the right to use the club, which the club must approve you for. It lasts as long as the club holds its land lease.",
+        "how": ["Public listings on Carousell Singapore, every Monday", "Price boards of three membership brokers, every Monday",
+                "Yearly prices back to 1990 from Tee Up Marketing", "Club fee pages and SICC's monthly transfer approvals", "Sale prices reported to us by owners"],
+    },
+    "MY": {
+        "h1": "Malaysia golf membership prices",
+        "lede": "Malaysian clubs sell transferable memberships, and owners resell them through adverts and membership brokers. Prices here are asking prices in ringgit. The club approves every buyer and charges a transfer fee on every sale.",
+        "resale": "Yes. Most proprietary golf clubs in Malaysia allow members to sell their membership. You agree a price with the seller, the club approves you, and the club's transfer fee is paid on top unless the advert says it is included.",
+        "sources": "Public listings on Carousell Malaysia, adverts we record by hand where a site does not allow automated collection, price feeds from brokers who agree to share them, and prices reported in the press.",
+        "buying": "A transferable membership: the right to use the club, which the club must approve you for. Most Malaysian golf clubs also charge a transfer fee and a monthly subscription. Family and single memberships are priced separately.",
+        "how": ["Public listings on Carousell Malaysia, every Monday", "Adverts recorded by hand from Mudah.my, which does not allow automated collection",
+                "Price feeds from brokers who agree to share them", "Prices reported in the Malaysian press, checked monthly", "Sale prices reported to us by owners"],
+    },
+    "PH": {
+        "h1": "Philippine golf club share prices",
+        "lede": "Philippine golf clubs are owned by their members through proprietary shares. The shares are registered with the SEC and change hands through licensed club share brokers. Owning a share does not make you a member: the club still has to accept you. Prices here are in pesos.",
+        "resale": "Yes, by buying a share from an existing shareholder, usually through a licensed club share broker. The club must then approve you as a member, and transfer fees and taxes apply on top of the share price.",
+        "sources": "Prices reported by club share brokers and Leechiu Property Consultants in the press, the high and low bid prices that each club lists in its annual report to the SEC, and public listings on Carousell Philippines.",
+        "buying": "A proprietary share in the club, registered with the SEC. The share gives you the right to apply for membership; the club must still accept you. Some clubs also lease shares out to non-owners for a yearly fee.",
+        "how": ["Prices reported by club share brokers and Leechiu Property Consultants in the press, checked monthly",
+                "Quarterly high and low bid prices from the clubs' annual reports to the SEC, checked monthly",
+                "Public listings on Carousell Philippines, every Monday", "Sale prices reported to us by owners"],
+    },
+    "TH": {
+        "h1": "Thailand golf membership prices",
+        "lede": "Most Thai clubs sell memberships themselves, often as lifetime or long-term memberships, and many cannot be transferred. Resale prices are rarely published. We watch the main clubs and add a price as soon as one is reported.",
+        "resale": "Sometimes. Some Thai clubs allow a membership to be transferred for a fee, and some memberships come bundled with property on the course. Many cannot be resold at all, so ask the club before you agree anything.",
+        "sources": "Prices reported in the Thai and regional press, checked monthly, and sale prices reported to us by owners.",
+        "buying": "Usually a lifetime or long-term membership sold by the club. Whether it can be transferred depends on the club's rules.",
+        "how": ["Prices reported in the press, checked monthly", "Sale prices reported to us by owners"],
+    },
+    "ID": {
+        "h1": "Indonesia golf membership prices",
+        "lede": "Indonesian clubs mostly sell memberships themselves, and resale happens privately. We watch the main Jakarta clubs and add a price as soon as one is reported.",
+        "resale": "At some clubs, yes, through private sales that the club approves. Resale prices are rarely published, so ask the club about its transfer rules first.",
+        "sources": "Prices reported in the Indonesian press, checked monthly, and sale prices reported to us by owners.",
+        "buying": "A membership sold by the club or, at some clubs, transferred from an existing member with the club's approval.",
+        "how": ["Prices reported in the press, checked monthly", "Sale prices reported to us by owners"],
+    },
+    "VN": {
+        "h1": "Vietnam golf membership prices",
+        "lede": "Vietnamese clubs sell long-term member cards. Some can be transferred for a fee: Vinpearl Golf, for example, charges 10% of its current card price on cards of 10 years or more. Resale prices are rarely published, so we watch the main clubs and add a price as soon as one is reported.",
+        "resale": "At some clubs, yes. Long-term member cards can often be transferred for a fee set by the club. Short-term cards usually cannot.",
+        "sources": "Prices reported in the Vietnamese press, checked monthly, the clubs' own published card prices, and sale prices reported to us by owners.",
+        "buying": "A member card for a fixed term, sold by the club. Long-term cards can often be transferred for a fee.",
+        "how": ["Prices reported in the press, checked monthly", "Clubs' own published card prices", "Sale prices reported to us by owners"],
+    },
+}
 
 
 def tool_data():
     data = {"as_of": MARKET["as_of"], "clubs": []}
     for c in MARKET["clubs"]:
+        if not c["has_page"]:
+            continue
         data["clubs"].append({
-            "id": c["id"], "name": c["name"], "short": c["short"], "years_left": c["years_left"],
-            "url_path": lp(f"/clubs/{c['id']}/"),
+            "id": c["id"], "name": c["name"], "short": c["short"], "years_left": c["years_left"], "has_lease": c["has_lease"],
+            "currency": c["currency"], "country": c["country"], "url_path": lp(f"/clubs/{c['id']}/"),
             "classes": [{"uid": k["uid"], "name": cls_name(k), "indicative": k["indicative"], "low": k.get("low"),
                          "high": k.get("high"), "counted": k["counted"], "transfer_fee": k["transfer_fee"], "basis_line": basis_line(k),
-                         "per_year": k["per_year"], "last_seen": k.get("last_seen")} for k in c["classes"]],
+                         "per_year": k["per_year"], "last_seen": k.get("last_seen"),
+                         "reference": k["reference"] and {"price": k["reference"]["price"], "posted": k["reference"]["posted"], "text": reference_text(k)}}
+                        for k in c["classes"]],
         })
     return data
 
@@ -209,9 +304,32 @@ def headline(cid):
 
 
 # ---------- FAQs ----------
+def sg_clubs():
+    return [c for c in MARKET["clubs"] if c["country"] == "SG"]
+
+
+def price_of(c):
+    """(price, is_indicative) for a club: the indicative price, else the last reported price."""
+    if c["headline"]:
+        return c["headline"]["indicative"], True
+    if c["reference"]:
+        return c["reference"]["reference"]["price"], False
+    return None, False
+
+
+def country_range(code):
+    priced = [(c, price_of(c)[0]) for c in MARKET["clubs"] if c["country"] == code and price_of(c)[0]]
+    if not priced:
+        return None
+    lo = min(priced, key=lambda x: x[1])
+    hi = max(priced, key=lambda x: x[1])
+    return lo, hi
+
+
 def home_faqs():
-    priced = [c for c in MARKET["clubs"] if c["headline"]]
-    fees = [k["transfer_fee"] for c in MARKET["clubs"] for k in c["classes"] if k["transfer_fee"]]
+    sg = sg_clubs()
+    priced = [c for c in sg if c["headline"]]
+    fees = [k["transfer_fee"] for c in sg for k in c["classes"] if k["transfer_fee"]]
     if priced:
         lo = min(priced, key=lambda c: c["headline"]["indicative"])
         hi = max(priced, key=lambda c: c["headline"]["indicative"])
@@ -219,7 +337,12 @@ def home_faqs():
                  lo=sgd(lo["headline"]["indicative"]), lo_club=lo["name"], hi=sgd(hi["headline"]["indicative"]), hi_club=hi["name"])
     else:
         cost = t("This week's listings are still being collected.")
+    covered = t(", ").join(country_name(k["code"]) for k in MARKET["countries"])
     return [
+        {"q": t("Which countries does Fairway Bourse cover?"),
+         "a": t("{countries}. Singapore, Malaysia and the Philippines have open resale markets, so their clubs carry prices every week. "
+                "In Thailand, Indonesia and Vietnam most memberships are sold by the clubs themselves and resale prices are rarely published, "
+                "so we watch the main clubs and add a price as soon as one is reported.", countries=covered)},
         {"q": t("How much does a golf club membership cost in Singapore?"),
          "a": cost + " " + t("Clubs also charge a transfer fee, from {lo} to {hi} for the memberships we track, plus a monthly subscription.",
                              lo=sgd(min(fees)), hi=sgd(max(fees)))},
@@ -237,38 +360,70 @@ def home_faqs():
         {"q": t("How often are prices updated?"),
          "a": t("Every Monday. Each club page shows the date of every listing and broker price counted.")},
         {"q": t("Where does the data come from?"),
-         "a": t("Public listings on Carousell, the price boards of three membership brokers (Singolf Services, Tee Up Marketing and Active Golf Services), "
+         "a": t("In Singapore: public listings on Carousell, the price boards of three membership brokers (Singolf Services, Tee Up Marketing and Active Golf Services), "
                 "Tee Up's yearly price history back to 1990, the clubs' own published fees and transfer records, and government lease announcements. "
+                "In Malaysia and the Philippines: public listings, prices reported by brokers and the press, and Philippine clubs' annual reports to the SEC. "
                 "Every figure links to its source.")},
     ]
 
 
+def country_faqs(code):
+    k = COUNTRIES[code]
+    name = country_name(code)
+    rng = country_range(code)
+    out = []
+    if rng:
+        (lo_c, lo), (hi_c, hi) = rng
+        cur = k["currency"]
+        out.append({"q": t("How much does a golf membership cost in {country}?", country=name),
+                    "a": t("Among the clubs we track, prices run from {lo} at {lo_club} to {hi} at {hi_club} as of {date}.",
+                           lo=cash(lo, cur), lo_club=lo_c["name"], hi=cash(hi, cur), hi_club=hi_c["name"], date=fmt_date(MARKET["as_of"]))
+                         + " " + t("Where a club has no live listing, the figure is its last reported price, and the club page says who reported it and when.")})
+    else:
+        out.append({"q": t("How much does a golf membership cost in {country}?", country=name),
+                    "a": t("We have not recorded a resale price in {country} yet. Clubs here mostly sell memberships themselves, so ask the club for its current price. "
+                           "If you have bought or sold one, reporting the price helps everyone.", country=name)})
+    out.append({"q": t("Can I buy a membership from another member in {country}?", country=name), "a": t(COUNTRY_TEXT[code]["resale"])})
+    out.append({"q": t("Where do the {country} prices come from?", country=name), "a": t(COUNTRY_TEXT[code]["sources"])})
+    return out
+
+
 def club_faqs(c):
     h = c["headline"]
+    cur = c["currency"]
     out = []
     yr = AS_OF.year
     if h:
         a = t("The indicative price for a {club} {cls} membership is {price} as of {date}.", club=c["short"], cls=cls_name(h).lower() if I.code == "en" else cls_name(h),
-              price=sgd(h["indicative"]), date=fmt_date(MARKET["as_of"])) + " " + basis_line(h) + t(".")
+              price=cash(h["indicative"], cur), date=fmt_date(MARKET["as_of"])) + " " + basis_line(h) + t(".")
         if last_sale_text(h):
             a += " " + last_sale_text(h) + t(".")
+        out.append({"q": t("How much is a {club} membership in {year}?", club=c["short"], year=yr), "a": a})
+    elif c["reference"]:
+        r = c["reference"]
+        a = t("The last reported price for {club} ({cls}) is {price}, reported by {source} in {month}.", club=c["short"], cls=cls_name(r),
+              price=cash(r["reference"]["price"], cur), source=MARKET["sources"][r["reference"]["source_id"]]["publisher"], month=fmt_month(r["reference"]["posted"]))
+        a += " " + t("No live listing has been recorded in the last six months, so there is no indicative price yet.")
         out.append({"q": t("How much is a {club} membership in {year}?", club=c["short"], year=yr), "a": a})
     else:
         ls = c["classes"][0].get("last_seen")
         a = t("No {club} membership has been listed in the last six months.", club=c["short"])
         if ls:
-            a += " " + t("The last listing we saw asked {price} in {month}.", price=sgd(ls["price"]), month=fmt_month(ls["posted"]))
+            a += " " + t("The last listing we saw asked {price} in {month}.", price=cash(ls["price"], cur), month=fmt_month(ls["posted"]))
         out.append({"q": t("How much is a {club} membership in {year}?", club=c["short"], year=yr), "a": a})
-    fee_bits = [f"{cls_name(k)}: {sgd(k['transfer_fee'])}" for k in c["classes"] if k["transfer_fee"]]
+    fee_bits = [f"{cls_name(k)}: {cash(k['transfer_fee'], cur)}" for k in c["classes"] if k["transfer_fee"]]
     if fee_bits:
         out.append({"q": t("What is the {club} membership transfer fee?", club=c["short"]),
                     "a": t("; ").join(fee_bits) + t(".") + " " + t("Fees change, so confirm with the club before you agree a price.")})
-    courses = t("; ").join(t("{course} course to {date} ({status})", course=co["name"], date=fmt_date(co["lease_end"]), status=t(co["status"])) for co in c["courses"])
-    out.append({"q": t("When does {club}'s lease end?", club=c["name"]), "a": courses + t(".") + " " + t("Source: Ministry of Law.")})
+    if c["has_lease"]:
+        courses = t("; ").join(t("{course} course to {date} ({status})", course=co["name"], date=fmt_date(co["lease_end"]), status=t(co["status"])) for co in c["courses"])
+        out.append({"q": t("When does {club}'s lease end?", club=c["name"]), "a": courses + t(".") + " " + t("Source: Ministry of Law.")})
+    else:
+        out.append({"q": t("What exactly am I buying at {club}?", club=c["short"]), "a": t(COUNTRY_TEXT[c["country"]]["buying"])})
     if h and h["per_year"]:
         out.append({"q": t("How much does a year of golf at {club} cost?", club=c["short"]),
                     "a": t("At the indicative price of {price} and {years} years of lease left, about {per_year} per year before monthly fees and the transfer fee.",
-                           price=sgd(h["indicative"]), years=c["years_left"], per_year=sgd(h["per_year"]))})
+                           price=cash(h["indicative"], cur), years=c["years_left"], per_year=cash(h["per_year"], cur))})
     return out
 
 
@@ -284,7 +439,7 @@ def crumbs_ld(items):
 
 def org_ld():
     ld = {"@context": "https://schema.org", "@type": "Organization", "name": SITE["name"], "url": SITE["url"],
-          "logo": SITE["url"] + "/favicon.svg", "areaServed": "SG",
+          "logo": SITE["url"] + "/favicon.svg", "areaServed": [k["code"] for k in MARKET["countries"]],
           "contactPoint": {"@type": "ContactPoint", "contactType": "customer support", "url": SITE["url"] + "/contact/",
                            "availableLanguage": [LANGS[c]["name"] for c in LANGS]}}
     if SITE.get("contact_email"):
@@ -299,13 +454,13 @@ def site_ld():
 def dataset_ld():
     return {
         "@context": "https://schema.org", "@type": "Dataset",
-        "name": t("Singapore golf club membership price index"),
-        "description": t("Weekly indicative prices, transfer fees and land lease dates for transferable golf club memberships in Singapore, with the source and date of every figure."),
+        "name": t("Southeast Asia golf club membership price index"),
+        "description": t("Weekly golf club membership and club share prices for Singapore, Malaysia and the Philippines, with transfer fees, Singapore land lease dates and the source and date of every figure."),
         "url": SITE["url"] + lp("/data/"), "creator": {"@type": "Organization", "name": SITE["name"], "url": SITE["url"]},
-        "license": SITE["data_licence_url"], "isAccessibleForFree": True, "spatialCoverage": "Singapore",
+        "license": SITE["data_licence_url"], "isAccessibleForFree": True, "spatialCoverage": [t(k["name"]) for k in MARKET["countries"]],
         "temporalCoverage": f"1990-07-01/{MARKET['as_of']}", "dateModified": MARKET["as_of"], "inLanguage": LANGS[I.code]["html"],
-        "keywords": ["golf club membership", "Singapore", "membership price", "SICC", "Sentosa Golf Club", "Tanah Merah Country Club", "transfer fee", "golf course lease"],
-        "variableMeasured": ["Indicative price (SGD)", "Transfer fee (SGD)", "Monthly subscription (SGD)", "Land lease end date"],
+        "keywords": ["golf club membership", "Singapore", "Malaysia", "Philippines", "club shares", "membership price", "SICC", "Manila Golf", "KLGCC", "transfer fee", "golf course lease"],
+        "variableMeasured": ["Indicative price (local currency)", "Last reported price (local currency)", "Transfer fee (local currency)", "Monthly subscription", "Land lease end date"],
         "distribution": [
             {"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": SITE["url"] + "/data/market.json"},
             {"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": SITE["url"] + "/data/listings.csv"},
@@ -314,14 +469,17 @@ def dataset_ld():
 
 
 def history_for(c):
-    h = c["headline"]
+    h = c["headline"] or c["reference"]
     if not h or not h["history"]:
         return None, None
     pts = [{"date": e["posted"], "price": e["price"], "kind": "Sold" if e["type"] == "sale" else "Reported"} for e in h["history"]]
-    pts.append({"date": MARKET["as_of"], "price": h["indicative"], "kind": "Now"})
     first = min(e["posted"] for e in h["history"])[:4]
-    title = t("{cls}, {first} to this week", cls=cls_name(h), first=first)
-    return {"points": pts, "ink": c["ink"]}, title
+    if h.get("indicative"):
+        pts.append({"date": MARKET["as_of"], "price": h["indicative"], "kind": "Now"})
+        title = t("{cls}, {first} to this week", cls=cls_name(h), first=first)
+    else:
+        title = t("{cls}, {first} to {last}", cls=cls_name(h), first=first, last=max(e["posted"] for e in h["history"])[:4])
+    return {"points": pts, "ink": c["ink"], "currency": c["currency"]}, title
 
 
 def render(template, path, page, **ctx):
@@ -347,22 +505,46 @@ def render(template, path, page, **ctx):
 def build_language(code):
     I.use(code)
     paths = []
-    priced = [c for c in MARKET["clubs"] if c["headline"]]
+    priced = [c for c in MARKET["clubs"] if c["headline"] or c["reference"]]
     week_of = AS_OF - timedelta(days=AS_OF.weekday())
     warren, changi = CLUBS["warren"], CLUBS["changi"]
     home_q = home_faqs()
+    open_markets = [k for k in MARKET["countries"] if k["tier"] != "thin"]
     paths.append(render("home.html", "/", {
-        "title": t("Singapore golf membership prices this week") + " | " + SITE["name"],
-        "description": t("What SICC, Sentosa, Tanah Merah, Laguna, Seletar, Warren, Orchid, Changi and Keppel memberships are asking this week, with transfer fees and lease expiry dates. Updated every Monday."),
+        "title": t("Golf club membership prices in Singapore and Southeast Asia this week") + " | " + SITE["name"],
+        "description": t("What golf memberships and club shares are asking this week in Singapore, Malaysia and the Philippines: SICC, Sentosa, Manila Golf, Wack Wack, Saujana, Tropicana and more, with transfer fees and sources. Updated every Monday."),
         "section": "home", "jsonld": [org_ld(), site_ld(), dataset_ld(), faq_ld(home_q)],
-    }, faqs=home_q, priced_clubs=len(priced), week_of=week_of.isoformat(),
+    }, faqs=home_q, priced_clubs=len(priced), week_of=week_of.isoformat(), open_markets=open_markets,
+        thin_markets=[k for k in MARKET["countries"] if k["tier"] == "thin"], sg=sg_clubs(),
+        mgcc=CLUBS["manilagolf"],
         sicc_ask=headline("sicc"), sicc_meeting_value=round(26 * headline("sicc"), -5) if headline("sicc") else None,
         tmcc_ask=headline("tmcc"),
         warren_ask=headline("warren"), warren_years=warren["years_left"], warren_per_year=(warren["headline"] or {}).get("per_year"),
         changi_ask=headline("changi"), changi_years=changi["years_left"], changi_per_year=(changi["headline"] or {}).get("per_year")))
 
+    for k in MARKET["countries"]:
+        code, slug = k["code"], k["slug"]
+        text = COUNTRY_TEXT[code]
+        cc = [c for c in MARKET["clubs"] if c["country"] == code]
+        faqs = country_faqs(code)
+        path = f"/markets/{slug}/"
+        ld = [crumbs_ld([(t("Index"), "/"), (t("Countries"), "/markets/"), (country_name(code), path)]), faq_ld(faqs)]
+        rng = country_range(code)
+        desc = t(text["lede"])
+        if rng:
+            desc = t("{country} golf membership prices from {lo} to {hi} as of {date}.", country=country_name(code), lo=cash(rng[0][1], k["currency"]),
+                     hi=cash(rng[1][1], k["currency"]), date=fmt_date(MARKET["as_of"])) + " " + t("Every club, price and source, updated every Monday.")
+        paths.append(render("country.html", path, {
+            "title": t(text["h1"]) + " " + str(AS_OF.year) + " | " + SITE["name"], "description": desc, "section": "markets",
+            "kind": "country", "h1": t(text["h1"]), "lede": t(text["lede"]), "jsonld": ld,
+        }, country=k, country_clubs=cc, priced_clubs=[c for c in cc if c["has_page"]], watched=[c for c in cc if not c["has_page"]],
+            how=[t(x) for x in text["how"]], faqs=faqs))
+
     for c in MARKET["clubs"]:
+        if not c["has_page"]:
+            continue
         h = c["headline"]
+        cur = c["currency"]
         listings = []
         for k in c["classes"]:
             for e in k["listings"]:
@@ -374,21 +556,24 @@ def build_language(code):
         listings.sort(key=lambda e: e["posted"], reverse=True)
         series, htitle = history_for(c)
         faqs = club_faqs(c)
-        ld = [crumbs_ld([(t("Index"), "/"), (t("Clubs"), "/clubs/"), (c["short"], f"/clubs/{c['id']}/")]), faq_ld(faqs)]
+        ld = [crumbs_ld([(t("Index"), "/"), (country_name(c["country"]), f"/markets/{country_of(c)['slug']}/"), (c["short"], f"/clubs/{c['id']}/")]), faq_ld(faqs)]
         course = {"@context": "https://schema.org", "@type": "GolfCourse", "name": c["name"]}
         if c.get("website"):
             course["sameAs"] = c["website"]
         if c.get("address"):
-            course["address"] = {"@type": "PostalAddress", "streetAddress": c["address"], "addressCountry": "SG"}
+            course["address"] = {"@type": "PostalAddress", "streetAddress": c["address"], "addressCountry": c["country"]}
+        elif c.get("city"):
+            course["address"] = {"@type": "PostalAddress", "addressLocality": c["city"], "addressCountry": c["country"]}
         ld.append(course)
         if h:
             ld.append({"@context": "https://schema.org", "@type": "Product", "name": f"{c['name']} {h['name'].lower()} membership",
                        "category": "Golf club membership", "productID": h["uid"],
-                       "offers": {"@type": "AggregateOffer", "priceCurrency": "SGD", "lowPrice": h["low"], "highPrice": h["high"],
+                       "offers": {"@type": "AggregateOffer", "priceCurrency": cur, "lowPrice": h["low"], "highPrice": h["high"],
                                   "offerCount": h["counted"], "availability": "https://schema.org/InStock"}})
         class_rosettes = {k["uid"]: rosette_svg(k["uid"], "currentColor", None, "rosette rosette-big", "full", f"Rosette for {k['uid']}") for k in c["classes"]}
-        club_data = {"classes": [{**{key: k.get(key) for key in ("uid", "indicative", "low", "high", "counted", "transfer_fee", "subscription", "per_year", "last_seen")},
+        club_data = {"currency": cur, "classes": [{**{key: k.get(key) for key in ("uid", "indicative", "low", "high", "counted", "transfer_fee", "subscription", "per_year", "last_seen")},
                                   "name": cls_name(k), "basis_line": basis_line(k), "last_sale_text": last_sale_text(k),
+                                  "reference": k["reference"] and {"price": k["reference"]["price"], "posted": k["reference"]["posted"], "text": reference_text(k)},
                                   "vs_prior": k.get("vs_prior") and {**k["vs_prior"], "text": vs_prior_text(k["vs_prior"])}} for k in c["classes"]]}
         sids = [co["source"] for co in c["courses"]] + [n["source"] for n in c["notes"]]
         for k in c["classes"]:
@@ -396,19 +581,28 @@ def build_language(code):
         sids += [e["source_id"] for e in c["unclassified"]]
         club_sources = list(dict.fromkeys(x for x in sids if x))
         when = fmt_month(AS_OF)
-        desc = (t("{club} membership is {price} ({cls}) as of {date}.", club=c["name"], price=sgd(h["indicative"]), cls=cls_name(h), date=fmt_date(MARKET["as_of"])) + " "
-                if h else t("{club} membership prices.", club=c["name"]) + " ")
-        desc += t("Every listing, broker price, transfer fee, monthly fee and lease date, with sources.")
+        r = c["reference"]
+        if h:
+            desc = t("{club} membership is {price} ({cls}) as of {date}.", club=c["name"], price=cash(h["indicative"], cur), cls=cls_name(h), date=fmt_date(MARKET["as_of"])) + " "
+        elif r:
+            desc = t("{club} last reported price: {price} ({cls}), {month}.", club=c["name"], price=cash(r["reference"]["price"], cur), cls=cls_name(r), month=fmt_month(r["reference"]["posted"])) + " "
+        else:
+            desc = t("{club} membership prices.", club=c["name"]) + " "
+        desc += t("Every listing, broker price, transfer fee, monthly fee and lease date, with sources.") if c["has_lease"] else t("Every listing, reported price and source, updated every Monday.")
+        headline_price = cash(h["indicative"], cur) if h else cash(r["reference"]["price"], cur) if r else t("latest listings")
+        word = t("share price") if c["country"] == "PH" else t("membership price")
         paths.append(render("club.html", f"/clubs/{c['id']}/", {
-            "title": t("{club} membership price {when}: {price}", club=c["short"], when=when, price=sgd(h["indicative"]) if h else t("latest listings")) + " | " + SITE["name"],
+            "title": t("{club} {word} {when}: {price}", club=c["short"], word=word, when=when, price=headline_price) + " | " + SITE["name"],
             "description": desc, "section": "clubs", "club": c, "jsonld": ld,
-        }, club=c, all_listings=listings, history_series=series, history_title=htitle, faqs=faqs, class_rosettes=class_rosettes, club_data=club_data, club_sources=club_sources))
+        }, club=c, country=country_of(c), buying=t(COUNTRY_TEXT[c["country"]]["buying"]), all_listings=listings, history_series=series, history_title=htitle, faqs=faqs, class_rosettes=class_rosettes, club_data=club_data, club_sources=club_sources))
 
     simple = [
-        ("clubs", "/clubs/", t("Golf club membership prices by club"), t("Every club we track, sorted by indicative price."),
-         t("Singapore golf club membership prices by club"), t("Indicative prices, listing counts and lease dates for every Singapore golf club with transferable memberships.")),
+        ("markets", "/markets/", t("Golf membership prices by country"), t("Six markets, from open resale markets with weekly prices to ones where we are still waiting for the first published price."),
+         t("Golf club membership prices in Southeast Asia by country"), t("Golf membership and club share prices in Singapore, Malaysia, the Philippines, Thailand, Indonesia and Vietnam, with how each market works.")),
+        ("clubs", "/clubs/", t("Golf club membership prices by club"), t("Every club we track, by country, highest price first."),
+         t("Southeast Asia golf club membership prices by club"), t("Prices, listing counts and sources for every golf club we track in Singapore, Malaysia and the Philippines.")),
         ("value", "/value/", t("Value a golf club membership"), t("The going price, what the transfer fee adds, and the years of golf the lease still covers."),
-         t("Golf membership valuation tool for Singapore clubs"), t("Estimate what a Singapore golf club membership is worth: indicative price, transfer fee, lease left and price per lease year.")),
+         t("Golf membership valuation tool"), t("Estimate what a golf club membership in Singapore, Malaysia or the Philippines is worth: going price, transfer fee and, in Singapore, lease left and price per lease year.")),
         ("leases", "/leases/", t("Singapore golf course lease expiry dates"), t("Which courses close, when, and what happens to the land."),
          t("Singapore golf course closures and lease dates"), t("Lease end dates for every Singapore golf course: Warren and Orchid close in 2030, Keppel Sime and SICC Bukit become public, Tanah Merah Garden ends 2035.")),
         ("method", "/method/", t("How we measure membership prices"), t("Plain rules, applied the same way every week."),
@@ -418,9 +612,9 @@ def build_language(code):
         ("brokers", "/brokers/", t("For membership brokers"), t("Get your name on the listings you bring, and enquiries sent straight to you."),
          t("For golf membership brokers"), t("Claim a verified broker profile on the Fairway Bourse. No commission on your deals.")),
         ("data", "/data/", t("Open data"), t("Everything on the site, free to reuse with credit."),
-         t("Singapore golf membership price data, open licence"), t("Download weekly Singapore golf club membership prices, listings and the tamper-evident ledger under CC BY 4.0.")),
+         t("Southeast Asia golf membership price data, open licence"), t("Download weekly golf club membership prices for Singapore, Malaysia and the Philippines, listings and the tamper-evident ledger under CC BY 4.0.")),
         ("contact", "/contact/", t("Contact us"), t("Questions about a price, a club, buying or selling, our data, or working together. A person reads every message."),
-         t("Contact {name}", name=SITE["name"]), t("Get in touch with Fairway Bourse about Singapore golf membership prices, listings, data use, brokers or partnerships.")),
+         t("Contact {name}", name=SITE["name"]), t("Get in touch with Fairway Bourse about golf membership prices in Southeast Asia, listings, data use, brokers or partnerships.")),
     ]
     for kind, path, h1, lede, title, desc in simple:
         ld = [crumbs_ld([(t("Index"), "/"), (h1, path)])]
@@ -462,20 +656,25 @@ def write_data_files():
               "chain_head": MARKET["chain_head"], "merkle_root": MARKET["merkle_root"], "clubs": []}
     for c in MARKET["clubs"]:
         public["clubs"].append({
-            "id": c["id"], "name": c["name"], "courses": c["courses"], "years_left": c["years_left"],
+            "id": c["id"], "name": c["name"], "country": c["country"], "city": c.get("city"), "currency": c["currency"],
+            "courses": c["courses"], "years_left": c["years_left"], "watched_only": not c["has_page"],
             "classes": [{k2: k[k2] for k2 in ("uid", "name", "residency", "holder", "indicative", "counted", "transfer_fee", "subscription", "per_year")}
-                        | {"low": k.get("low"), "high": k.get("high")} for k in c["classes"]],
+                        | {"low": k.get("low"), "high": k.get("high"),
+                           "last_reported": k["reference"] and {"price": k["reference"]["price"], "date": k["reference"]["posted"], "source": k["reference"]["source_id"]}}
+                        for k in c["classes"]],
         })
+    public["countries"] = [{key: k[key] for key in ("code", "name", "slug", "currency", "tier")} for k in MARKET["countries"]]
     (data_dir / "market.json").write_text(json.dumps(public, indent=2, ensure_ascii=False))
     events = load_events()
     (data_dir / "ledger.json").write_text(json.dumps({"as_of": MARKET["as_of"], "chain_head": MARKET["chain_head"],
                                                       "merkle_root": MARKET["merkle_root"], "events": events}, indent=1, ensure_ascii=False))
     buf = io.StringIO()
     w = csv.writer(buf)
-    w.writerow(["posted", "club_id", "class_uid", "type", "price_sgd", "source", "detail", "hash"])
+    w.writerow(["posted", "country", "club_id", "class_uid", "type", "price", "currency", "source", "detail", "hash"])
     for e in events:
-        if e["type"] in ("ask", "reported", "sale"):
-            w.writerow([e["posted"], e["club_id"], e.get("class_uid") or "", e["type"], e["price"], e["source_id"], e.get("detail") or "", e["hash"]])
+        if e["type"] in ("ask", "reported", "sale", "quote"):
+            country = CLUBS[e["club_id"]]["country"] if e["club_id"] in CLUBS else ""
+            w.writerow([e["posted"], country, e["club_id"], e.get("class_uid") or "", e["type"], e["price"], e.get("currency", "SGD"), e["source_id"], e.get("detail") or "", e["hash"]])
     (data_dir / "listings.csv").write_text(buf.getvalue())
 
 
@@ -496,57 +695,79 @@ def write_chat_context():
     """chat-context.md: everything the site assistant may use. Built from the same data as the pages."""
     base, L = SITE["url"], []
     L += [f"# {SITE['name']}: knowledge for the site assistant", "",
-          f"Site: {base}. Data as of {fmt_date(MARKET['as_of'])} (updated every Monday). Currency: Singapore dollars (S$).",
-          f"{SITE['name']} tracks prices of transferable golf club memberships in Singapore. It is an independent price guide, not a broker, "
+          f"Site: {base}. Data as of {fmt_date(MARKET['as_of'])} (updated every Monday).",
+          f"{SITE['name']} tracks prices of transferable golf club memberships and club shares in Southeast Asia: Singapore, Malaysia and the Philippines have weekly prices; "
+          "Thailand, Indonesia and Vietnam are watched and get prices as they are reported. It is an independent price guide, not a broker, "
           "not affiliated with any club, and not an offer or a valuation for lending. Clubs approve every transfer and set their own fees.",
+          "Currencies: each club is priced in its own country's currency (S$ Singapore dollars, RM Malaysian ringgit, ₱ Philippine pesos, ฿ baht, Rp rupiah, ₫ dong). "
+          "When asked to compare across countries, give each figure in its own currency and say that conversions move with exchange rates.",
           f"Contact: the contact form at {base}/contact/ (a person reads every message)" + (f", or email {SITE['contact_email']}" if SITE['contact_email'] else "") + ". Use it for enquiries about buying, selling, listing, data use, corrections, press or partnerships.",
-          "The site is also available in Chinese (/zh/), Japanese (/ja/) and Korean (/ko/), and prices can be shown in other currencies, converted from S$ at the week's exchange rate.", "",
-          "Key pages: " + "; ".join(f"{n}: {base}{p}" for n, p in [("Home and price board", "/"), ("All clubs", "/clubs/"), ("Value a membership", "/value/"),
-                                                                    ("Lease expiry dates", "/leases/"), ("How we measure", "/method/"), ("Report a sale", "/report-a-sale/"),
+          "The site is also available in Chinese (/zh/), Japanese (/ja/) and Korean (/ko/), and prices can be shown in other currencies, converted at the week's exchange rate.", "",
+          "Key pages: " + "; ".join(f"{n}: {base}{p}" for n, p in [("Home and price board", "/"), ("Countries", "/markets/"), ("All clubs", "/clubs/"), ("Value a membership", "/value/"),
+                                                                    ("Singapore lease expiry dates", "/leases/"), ("How we measure", "/method/"), ("Report a sale", "/report-a-sale/"),
                                                                     ("For brokers", "/brokers/"), ("Open data", "/data/"), ("Contact us", "/contact/")]), "",
           "## Glossary", "",
           "- Indicative price: the median (middle value) of asking prices from individual listings in the last six months plus each broker's current board price (each broker counts once). Not a sold price.",
+          "- Last reported price: for a club with no live listing, the most recent price reported by a broker, the press or the club's own filing in the last 18 months. Not an indicative price; always say who reported it and when.",
           "- Asking price: what a seller is asking in an advert.",
           "- Broker's current price: the price a membership broker publishes on its price board.",
           "- Last done / last completed sale: the most recent sale price a broker reports.",
           "- Transfer fee: the fee the club charges when a membership changes hands. Who pays it is agreed between buyer and seller.",
-          "- Lease left: years until the club's land lease ends. Price per lease year = indicative price divided by years of lease left.", ""]
-    L += ["## This week's price board", ""]
+          "- Club share (Philippines): a proprietary share in the club, registered with the SEC. Owning one gives the right to apply for membership; the club must still accept the buyer.",
+          "- Lease left (Singapore only): years until the club's land lease ends. Price per lease year = indicative price divided by years of lease left.", ""]
+    for k in MARKET["countries"]:
+        code = k["code"]
+        L += [f"## {k['name']} ({k['currency']})", "", COUNTRY_TEXT[code]["lede"], f"Country page: {base}/markets/{k['slug']}/", ""]
+        for c in MARKET["clubs"]:
+            if c["country"] != code:
+                continue
+            h, r = c["headline"], c["reference"]
+            if h:
+                price = f"{cash(h['indicative'], c['currency'])} indicative ({h['name'].lower()}; {basis_line(h)})"
+            elif r:
+                price = f"last reported {cash(r['reference']['price'], c['currency'])} ({r['name'].lower()}; {reference_text(r)})"
+            else:
+                price = "no price recorded yet (watched)"
+            lease = f" Lease: {c['years_left']} years left." if c["has_lease"] else ""
+            page = f" Page: {base}/clubs/{c['id']}/" if c["has_page"] else ""
+            L.append(f"- {c['name']} ({c.get('city') or k['name']}): {price}.{lease}{page}")
+        L += ["", f"### {k['name']} questions", ""] + [f"Q: {f['q']}\nA: {f['a']}" for f in country_faqs(code)] + [""]
     for c in MARKET["clubs"]:
-        h = c["headline"]
-        L.append(f"- {c['name']}: " + (f"{sgd(h['indicative'])} indicative ({h['name'].lower()}; {basis_line(h)})" if h else "no price in the last six months")
-                 + f". Lease: {c['years_left']} years left. Page: {base}/clubs/{c['id']}/")
-    L.append("")
-    for c in MARKET["clubs"]:
-        L += [f"## {c['name']} ({c['short']})", "", f"Page: {base}/clubs/{c['id']}/"]
+        if not c["has_page"]:
+            continue
+        cur = c["currency"]
+        L += [f"## {c['name']} ({c['short']}), {c['country_name']}", "", f"Page: {base}/clubs/{c['id']}/"]
         if c.get("website"):
             L.append(f"Club website: {c['website']}")
         for co in c["courses"]:
             L.append(f"- {co['name']} course lease ends {fmt_date(co['lease_end'])}: {co['status']}.")
-        L.append(f"- Years of lease left (longest course): {c['years_left']}.")
+        if c["has_lease"]:
+            L.append(f"- Years of lease left (longest course): {c['years_left']}.")
         for n in c["notes"]:
             L.append(f"- Note: {n['text']} (source: {MARKET['sources'][n['source']]['title']})")
         for k in c["classes"]:
             L += ["", f"### {c['short']} {k['name']} (id {k['uid']})"]
             if k["indicative"]:
-                L.append(f"- Indicative price: {sgd(k['indicative'])}. {basis_line(k)}.")
+                L.append(f"- Indicative price: {cash(k['indicative'], cur)}. {basis_line(k)}.")
+            elif k["reference"]:
+                L.append(f"- No indicative price. Last reported price: {cash(k['reference']['price'], cur)}, {reference_text(k)} ({k['reference'].get('detail') or ''}).")
             else:
                 ls = k.get("last_seen")
-                L.append("- No indicative price: nothing counted in the window." + (f" Last price seen {sgd(ls['price'])} on {fmt_date(ls['posted'])}." if ls else ""))
+                L.append("- No indicative price: nothing counted in the window." + (f" Last price seen {cash(ls['price'], cur)} on {fmt_date(ls['posted'])}." if ls else ""))
             if last_sale_text(k):
                 L.append(f"- {last_sale_text(k)}.")
             if k.get("vs_prior"):
                 v = k["vs_prior"]
-                L.append(f"- Change: {v['pct']:+}% against the {'last sale' if v['type'] == 'sale' else 'report'} of {sgd(v['price'])} on {fmt_date(v['posted'])}.")
-            L.append(f"- Transfer fee: {sgd(k['transfer_fee']) if k['transfer_fee'] else 'not published; ask the club'}. "
-                     f"Monthly fee: {('S$' + format(k['subscription'], ',.2f')) if k['subscription'] else 'not published; ask the club'}. "
-                     f"Price per lease year: {sgd(k['per_year']) if k['per_year'] else 'n/a'}.")
+                L.append(f"- Change: {v['pct']:+}% against the {'last sale' if v['type'] == 'sale' else 'report'} of {cash(v['price'], cur)} on {fmt_date(v['posted'])}.")
+            L.append(f"- Transfer fee: {cash(k['transfer_fee'], cur) if k['transfer_fee'] else 'not published; ask the club'}. "
+                     f"Monthly fee: {(SYMBOL[cur] + format(k['subscription'], ',.2f')) if k['subscription'] else 'not published; ask the club'}."
+                     + (f" Price per lease year: {cash(k['per_year'], cur) if k['per_year'] else 'n/a'}." if c["has_lease"] else ""))
             for q in k["quotes"]:
-                L.append(f"- Broker price: {sgd(q['price'])} from {MARKET['sources'][q['source_id']]['publisher']}, board dated {fmt_date(q['posted'])}"
+                L.append(f"- Broker price: {cash(q['price'], cur)} from {MARKET['sources'][q['source_id']]['publisher']}, board dated {fmt_date(q['posted'])}"
                          + (" (transfer fee included)" if q.get("includes_transfer_fee") else "") + (" (too old to count)" if q["stale"] else "") + ".")
             for e in k["listings"][:12]:
                 old = (AS_OF - date.fromisoformat(e["posted"])).days > MARKET["window_days"]
-                L.append(f"- Listing: asking {sgd(e['price'])}, posted {fmt_date(e['posted'])} on {MARKET['sources'][e['source_id']]['publisher']}"
+                L.append(f"- Listing: asking {cash(e['price'], cur)}, posted {fmt_date(e['posted'])} on {MARKET['sources'][e['source_id']]['publisher']}"
                          + (" (older than six months, not counted)" if old else "") + ".")
             yearly = [e for e in k["history"] if e["source_id"] == "teeup-history"]
             if yearly:
@@ -554,13 +775,14 @@ def write_chat_context():
                          + ", ".join(f"{e['posted'][:4]} {sgd_short(e['price'])}" for e in yearly) + ".")
             for e in k["history"]:
                 if e["source_id"] != "teeup-history":
-                    L.append(f"- {'Sale' if e['type'] == 'sale' else 'Reported'}: {sgd(e['price'])} on {fmt_date(e['posted'])} ({MARKET['sources'][e['source_id']]['publisher']}).")
+                    L.append(f"- {'Sale' if e['type'] == 'sale' else 'Reported'}: {cash(e['price'], cur)} on {fmt_date(e['posted'])} ({MARKET['sources'][e['source_id']]['publisher']}"
+                             + (f"; {e['detail']}" if e.get("detail") else "") + ").")
         unc = c["unclassified"]
         if unc:
-            L.append(f"- Also {len(unc)} listing(s) that don't state the membership type, so they are not counted.")
+            L.append(f"- Also {len(unc)} listing(s) that don't state the membership type or aren't golf sales, so they are not counted.")
         L += ["", f"### {c['short']} questions", ""] + [f"Q: {f['q']}\nA: {f['a']}" for f in club_faqs(c)] + [""]
     L += ["## General questions", ""] + [f"Q: {f['q']}\nA: {f['a']}" for f in home_faqs()] + [""]
-    for name, path in [("How we measure", "/method/"), ("Lease expiry dates", "/leases/"), ("Report a sale", "/report-a-sale/"),
+    for name, path in [("How we measure", "/method/"), ("Singapore lease expiry dates", "/leases/"), ("Report a sale", "/report-a-sale/"),
                        ("For brokers", "/brokers/"), ("Open data", "/data/"), ("Value a membership", "/value/"), ("Contact us", "/contact/")]:
         L += [f"## Page: {name} ({base}{path})", "", _page_text(path), ""]
     L += ["## Sources", ""] + [f"- {s['title']}: {s['url']}" for s in MARKET["sources"].values()]
@@ -578,24 +800,34 @@ def write_seo_files(paths):
     (OUT / f"{SITE['indexnow_key']}.txt").write_text(SITE["indexnow_key"])
     (OUT / "favicon.svg").write_text(rosette_svg("FAIRWAY-BOURSE-SEAL", "#1D5446", None, "rosette", "lite").replace("<svg ", '<svg xmlns="http://www.w3.org/2000/svg" ', 1))
     lines = [f"# {SITE['name']}", "",
-             f"> Weekly indicative asking prices, transfer fees and land lease dates for transferable golf club memberships in Singapore. Updated every Monday. Last update: {fmt_date(MARKET['as_of'])}.",
-             "", "Indicative prices are medians of public asking prices posted in the last six months and the current prices on three brokers' published price boards (each broker counts once). Brokers' last completed sales and yearly prices back to 1990 are shown as history. Every figure on the site links to its source.", "",
-             "## Indicative asking prices this week", ""]
-    for c in MARKET["clubs"]:
-        h = c["headline"]
-        lease = "; ".join(f"{co['name']} to {co['lease_end']}" for co in c["courses"])
-        price = f"{sgd(h['indicative'])} ({h['name'].lower()}; {basis_line(h)[0].lower() + basis_line(h)[1:]})" if h else "no listing in the last six months"
-        if h and last_sale_text(h):
-            price += f". {last_sale_text(h)}"
-        lines.append(f"- [{c['name']}]({base}/clubs/{c['id']}/): {price}. Lease: {lease}.")
-    lines += ["", "## Key pages", "",
+             f"> Weekly golf club membership and club share prices for Singapore, Malaysia and the Philippines, with Thailand, Indonesia and Vietnam watched. Transfer fees, Singapore land lease dates and the source of every figure. Updated every Monday. Last update: {fmt_date(MARKET['as_of'])}.",
+             "", "Indicative prices are medians of public asking prices posted in the last six months and brokers' current board prices (each broker counts once). Where a club has no live listing, its last reported price (broker, press or the club's own SEC filing) is shown and labelled as such. Each club is priced in its own currency. Every figure on the site links to its source.", ""]
+    for k in MARKET["countries"]:
+        lines += [f"## {k['name']} ({k['currency']})", "", f"Country page: {base}/markets/{k['slug']}/", ""]
+        for c in MARKET["clubs"]:
+            if c["country"] != k["code"] or not c["has_page"]:
+                continue
+            h, r = c["headline"], c["reference"]
+            if h:
+                price = f"{cash(h['indicative'], c['currency'])} indicative ({h['name'].lower()}; {basis_line(h)[0].lower() + basis_line(h)[1:]})"
+                if last_sale_text(h):
+                    price += f". {last_sale_text(h)}"
+            elif r:
+                price = f"last reported {cash(r['reference']['price'], c['currency'])} ({reference_text(r)})"
+            else:
+                price = "no recent price"
+            lease = (" Lease: " + "; ".join(f"{co['name']} to {co['lease_end']}" for co in c["courses"]) + ".") if c["has_lease"] else ""
+            lines.append(f"- [{c['name']}]({base}/clubs/{c['id']}/): {price}.{lease}")
+        lines.append("")
+    lines += ["## Key pages", "",
+              f"- [Countries]({base}/markets/): how each market works",
               f"- [Value a membership]({base}/value/): price, transfer fee, lease left, price per lease year",
               f"- [Golf course lease expiry dates]({base}/leases/): which Singapore courses close and when",
               f"- [Method]({base}/method/): how prices are measured and checked",
               f"- [Open data]({base}/data/): market.json, listings.csv and the hash-chained ledger, CC BY 4.0", "",
               "## Data", "",
               f"- {base}/data/market.json", f"- {base}/data/listings.csv", f"- {base}/data/ledger.json", "", "## Languages", "",
-              f"Every page is also available in Chinese ({base}/zh/), Japanese ({base}/ja/) and Korean ({base}/ko/). Prices are recorded in Singapore dollars."]
+              f"Every page is also available in Chinese ({base}/zh/), Japanese ({base}/ja/) and Korean ({base}/ko/). Prices are recorded in each club's local currency."]
     (OUT / "llms.txt").write_text("\n".join(lines) + "\n")
 
 

@@ -41,19 +41,42 @@ You do once, after the domain is live:
 3. **Press:** the lease-closure page and the SICC transfer numbers are newsworthy. Send them to CNA, The Straits Times, The Edge Singapore and The Peak. One citation from a news site does more than any amount of on-page work.
 4. **Golf communities:** post the weekly board in Singapore golf Facebook groups and on Reddit (r/singapore, r/golf), linking to the club pages.
 
+## Countries
+
+Six countries are in the register (`data/registry.json`, "countries"), each priced in its own currency:
+
+- **Singapore** (S$): listings, three broker boards, history back to 1990, land leases.
+- **Malaysia** (RM): Carousell Malaysia listings each week; Mudah.my adverts only by hand (its robots.txt bans automated access); broker feeds by agreement.
+- **Philippines** (₱): clubs are owned through SEC-registered shares. Prices come from club share brokers and Leechiu quoted in the press, the quarterly high and low bids in each club's SEC annual report, and Carousell Philippines.
+- **Thailand, Indonesia, Vietnam**: clubs mostly sell memberships themselves and resale prices are rarely published. The main clubs are "watched" and get a page as soon as anything is recorded.
+
+A club outside Singapore gets its own page once a price is recorded. Where a club has no live listing, the site shows its **last reported price** from the last 18 months, labelled with who reported it and when, never called indicative.
+
+To add a club: add it to `pipeline/add_sea_register.py` (name, city, classes, a name pattern) and run it. `pipeline/backfill_sea.py` holds the prices found when the countries were added.
+
 ## Data sources
 
-- Carousell: individual asking prices (check Carousell's terms before relying on it long term).
-- Broker price boards, read weekly by `pipeline/sources/brokers.py`: Singolf Services (last done and available sellers), Tee Up Marketing and Active Golf Services. Each broker's current price counts once toward the indicative price; a board not updated for 60 days stops counting.
-- Tee Up's yearly price history 1990 to 2025, loaded once by `pipeline/backfill_teeup_history.py`.
-- SICC committee transfer counts, club fee pages, Ministry of Law lease announcements.
-- Not collected: ClubMarket SG (its terms forbid scraping) and Facebook posts.
+Weekly (every Monday):
+- Carousell Singapore, Malaysia and the Philippines: individual asking prices (`pipeline/sources/carousell.py`; switch each on or off in `data/sources.json`). Check Carousell's terms before relying on it long term.
+- Broker price boards (`pipeline/sources/brokers.py`): Singolf Services, Tee Up Marketing and Active Golf Services. Each broker's current price counts once; a board not updated for 60 days stops counting.
+- Partner feeds (`pipeline/sources/partner_feeds.py`): a CSV or published Google Sheet that a broker or marketplace keeps up to date, read only with their written agreement. Add them to `data/partner_feeds.json`. This is the route for sites we may not scrape.
+- SICC committee transfer counts, club fee pages, exchange rates.
+
+Monthly (first Monday):
+- News check (`pipeline/sources/news_watch.py`): searches known news sites in all six countries for reported prices. Unknown sites are skipped; figures far from the current price are held for review.
+- Philippine SEC filings (`pipeline/sources/ph_filings.py`): reads the quarterly high and low bid table from each club's annual report.
+
+Loaded once: Tee Up's yearly price history 1990 to 2025 (`pipeline/backfill_teeup_history.py`).
+
+Never scraped: ClubMarket SG (terms forbid it), Mudah.my (robots.txt forbids automated access), Facebook groups. Ask them for a partner feed instead.
+
+Held items go to `data/review.jsonl`. Delete any line you reject, then run `python pipeline/approve.py`.
 
 ## Languages and currencies
 
-English pages are at the root; Chinese, Japanese and Korean at /zh/, /ja/ and /ko/, each with hreflang links so search engines show the right one. Text lives in `translations/<code>.json`, keyed by the English wording. After any wording change, `python build.py` lists untranslated text in `translations/missing.json`. To add a language (for example Bahasa Melayu for Malaysia), add it to `LANGS` in `i18n.py` and create its JSON file.
+English pages are at the root; Chinese, Japanese and Korean at /zh/, /ja/ and /ko/, each with hreflang links so search engines show the right one. Text lives in `translations/<code>.json`, keyed by the English wording. After any wording change, `python build.py` lists untranslated text in `translations/missing.json`. To add a language (for example Bahasa Melayu or Thai), add it to `LANGS` in `i18n.py` and create its JSON file.
 
-Prices are recorded in S$. Visitors can show them in 14 currencies; rates come from ExchangeRate-API each week (`pipeline/fx.py`). Each language opens in its own currency (Chinese CNY, Japanese JPY, Korean KRW) until the visitor picks one.
+Every price is recorded in its club's own currency. English opens in "Local" (each club in its own currency); Chinese, Japanese and Korean open in CNY, JPY and KRW. Visitors can pick any of 14 currencies; rates come from ExchangeRate-API each week (`pipeline/fx.py`). A listing advertised in another currency (a Johor club priced in S$) is converted when recorded and keeps its original price.
 
 ## Contact page
 
