@@ -122,7 +122,7 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.85em;ove
 .nav nav .nav-cta:hover{color:var(--paper);opacity:.88}
 
 /* masthead */
-.mast{background:var(--mast) url("__WAVE_URI__") center/480px 140px repeat;color:var(--on-mast);padding:clamp(44px,7vw,96px) max(5vw,18px) clamp(48px,7vw,96px)}
+.mast{background:transparent;color:var(--on-mast);padding:clamp(44px,7vw,96px) max(5vw,18px) clamp(48px,7vw,96px)}
 .mast-inner{max-width:1200px;margin:0 auto}
 .mast-title{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 48px;align-items:end;margin-bottom:clamp(28px,4vw,48px)}
 .mast-title h1{max-width:15ch;margin:0;font-weight:500}
@@ -347,7 +347,7 @@ fieldset{border:0;padding:0;margin:16px 0 0;min-width:0}
 .faq p{color:var(--muted);margin-bottom:22px}
 
 /* page heads, prose */
-.page-head{background:var(--mast) url("__WAVE_URI__") center/480px 140px repeat;color:var(--on-mast);padding:clamp(44px,6vw,88px) max(5vw,18px) clamp(36px,5vw,64px);
+.page-head{background:transparent;color:var(--on-mast);padding:clamp(44px,6vw,88px) max(5vw,18px) clamp(36px,5vw,64px);
   --ink:var(--on-mast);--muted:color-mix(in oklab,var(--on-mast) 80%,transparent);--faint:color-mix(in oklab,var(--on-mast) 62%,transparent);
   --rule:color-mix(in oklab,var(--on-mast) 22%,transparent);--rule-strong:color-mix(in oklab,var(--on-mast) 38%,transparent);--bond:var(--on-mast);--seal:#F4A08C}
 .page-head a{color:inherit}
@@ -656,3 +656,13 @@ fieldset{border:0;padding:0;margin:16px 0 0;min-width:0}
 .guide-list span{font-size:15px;color:var(--muted);line-height:1.55}
 
 [hidden].ex-foot,.btn[hidden],.ex-empty[hidden]{display:none}
+
+/* The green guilloche wallpaper runs behind every page; the content sits on a paper sheet laid over it. */
+body{background:var(--mast) url("__WAVE_URI__") center top/480px 140px repeat}
+main{padding-bottom:clamp(14px,4vw,56px)}
+.foot{background:transparent}
+main>section:not(.mast):not(.page-head){background:var(--paper);width:min(1320px,calc(100% - 2 * clamp(10px,2.6vw,40px)));margin-inline:auto;box-sizing:border-box}
+main>.mast+section,main>.page-head+section{border-top-left-radius:8px;border-top-right-radius:8px}
+main>section:last-of-type:not(.mast):not(.page-head){border-bottom-left-radius:8px;border-bottom-right-radius:8px}
+@media (max-width:720px){main>section:not(.mast):not(.page-head){padding-left:16px;padding-right:16px}}
+@media print{body{background:none}main{padding:0}main>section:not(.mast):not(.page-head){width:auto}}
