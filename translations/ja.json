@@ -603,5 +603,20 @@
  "{price} per lease year": "リース1年あたり{price}",
  ", plus a {fee} transfer fee": "、さらに名義書換料{fee}",
  "As of {date}, a {club} {cls} membership costs about {price}{fee}.": "{date}時点で、{club}の{cls}は約{price}{fee}です。",
- "{club}'s last reported price is {price} ({cls}), reported in {month}.": "{club}の直近の報道価格は{price}（{cls}）で、{month}の報道です。"
+ "{club}'s last reported price is {price} ({cls}), reported in {month}.": "{club}の直近の報道価格は{price}（{cls}）で、{month}の報道です。",
+ "Ask Fairway Bourse for golf club membership price histories and market figures for Singapore, Malaysia and the Philippines.": "シンガポール、マレーシア、フィリピンのゴルフ会員権の価格履歴や市場データはFairway Bourseにお問い合わせください。",
+ "Ask for data": "データを依頼",
+ "Ask for the data": "データを依頼する",
+ "Checks on a figure you have seen elsewhere.": "他で見た数字の確認。",
+ "Data requests": "データのご依頼",
+ "Golf membership price data requests": "ゴルフ会員権価格データのご依頼",
+ "Journalists, researchers, clubs, lenders and valuers. Tell us what you need and how you will use it, and we will reply within two working days.": "記者、研究者、クラブ、金融機関、鑑定人の方へ。必要なデータと用途をお知らせいただければ、2営業日以内にご返信します。",
+ "Market figures for an article or report: ranges, changes over time and transfer fees.": "記事やレポート向けの市場データ：価格帯、推移、名義書換料。",
+ "Once a price is recorded it stays, with its date and source. If something was wrong, the correction is added next to it rather than replacing it, so you can always see what changed and when.": "記録した価格は日付と出典とともに残します。誤りがあれば置き換えずに訂正を併記するので、何がいつ変わったかを常に確認できます。",
+ "Price histories and market figures for journalists, researchers, clubs and valuers, on request.": "記者、研究者、クラブ、鑑定人の方に、ご依頼に応じて価格履歴と市場データを提供します。",
+ "Price history for a club or a group of clubs, with the source and date of every figure.": "クラブ単体または複数クラブの価格履歴（すべての数字に出典と日付付き）。",
+ "Quoting our prices": "価格の引用について",
+ "What we can share": "提供できるもの",
+ "Who it is for": "対象",
+ "You are welcome to quote a price from any page. Please credit Fairway Bourse and link to the page you took it from.": "どのページの価格も引用していただけます。Fairway Bourseの名前と、引用元ページへのリンクを記載してください。"
 }

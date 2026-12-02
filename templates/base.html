@@ -33,7 +33,6 @@
 <link rel="preload" href="{{ u('/static/fonts/bodoni-moda.woff2') }}" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{{ u('/static/fonts/schibsted-grotesk.woff2') }}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{{ u('/static/css/site.css') }}">
-<link rel="alternate" type="application/json" title="Market data" href="{{ u('/data/market.json') }}">
 {% for block in page.jsonld %}<script type="application/ld+json">{{ block | tojson }}</script>
 {% endfor %}
 </head>
@@ -77,7 +76,7 @@
     <div>
       <p class="foot-name">{{ site.name }}</p>
       <p>{{ t("Golf membership prices across Southeast Asia, checked every week.") }} {{ t("Indicative prices are what sellers and brokers ask, unless marked as sold. They are a guide, not an offer or a valuation for lending.") }}</p>
-      <p class="foot-ledger">{{ t("The record holds {count} prices, each with its source and date.", count=market.event_count) }} <a href="{{ u('/data/') }}">{{ t("Open data") }}</a></p>
+      <p class="foot-ledger">{{ t("The record holds {count} prices, each with its source and date.", count=market.event_count) }} <a href="{{ u('/data/') }}">{{ t("Data requests") }}</a></p>
     </div>
     <div>
       <p class="foot-h">{{ t("Countries") }}</p>
@@ -92,7 +91,7 @@
         <li><a href="{{ u('/guides/', 'en') }}">{{ t("Guides") }}</a></li>
         <li><a href="{{ u('/leases/') }}">{{ t("Golf lease expiry dates") }}</a></li>
         <li><a href="{{ u('/method/') }}">{{ t("How we measure") }}</a></li>
-        <li><a href="{{ u('/data/') }}">{{ t("Open data") }}</a></li>
+        <li><a href="{{ u('/data/') }}">{{ t("Data requests") }}</a></li>
         <li><a href="{{ u('/contact/') }}">{{ t("Contact us") }}</a></li>
       </ul>
     </div>
@@ -143,7 +142,7 @@
     <li><a href="{{ u('/method/') }}"{% if page.section == 'method' %} aria-current="page"{% endif %}>{{ t("How we measure") }}</a></li>
     <li><a href="{{ u('/report-a-sale/') }}"{% if page.section == 'report' %} aria-current="page"{% endif %}>{{ t("Report a sale") }}</a></li>
     <li><a href="{{ u('/brokers/') }}"{% if page.section == 'brokers' %} aria-current="page"{% endif %}>{{ t("For brokers") }}</a></li>
-    <li><a href="{{ u('/data/') }}"{% if page.section == 'data' %} aria-current="page"{% endif %}>{{ t("Open data") }}</a></li>
+    <li><a href="{{ u('/data/') }}"{% if page.section == 'data' %} aria-current="page"{% endif %}>{{ t("Data requests") }}</a></li>
     <li><a href="{{ u('/contact/') }}"{% if page.section == 'contact' %} aria-current="page"{% endif %}>{{ t("Contact us") }}</a></li>
   </ul>
   <p class="sheet-h">{{ t("Language") }}</p>

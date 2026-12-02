@@ -82,8 +82,8 @@
   <h2>{{ t("Checks before anything is published") }}</h2>
   <p>{{ t("If a new figure would move a membership's indicative price by more than 20% in a week, or is far from the current price (below 60% or above 150% of it), it is held for review instead of going live. Duplicate listings are counted once.") }}</p>
   <h2>{{ t("We never rewrite history") }}</h2>
-  <p>{{ t("Once a price is recorded it stays, with its date and source. If something was wrong, the correction is added next to it rather than replacing it, so you can always see what changed and when. The full history is free to download.") }}</p>
-  <p>{{ t("This week the record holds {count} prices, sales and reports.", count=market.event_count) }} <a href="{{ u('/data/') }}">{{ t("Download the data") }}</a></p>
+  <p>{{ t("Once a price is recorded it stays, with its date and source. If something was wrong, the correction is added next to it rather than replacing it, so you can always see what changed and when.") }}</p>
+  <p>{{ t("This week the record holds {count} prices, sales and reports.", count=market.event_count) }} <a href="{{ u('/data/') }}">{{ t("Ask for the data") }}</a></p>
   <h2>{{ t("What this is not") }}</h2>
   <p>{{ t("The index is a guide to the market, not a valuation for lending, tax or probate, and not an offer to buy or sell. Clubs approve every transfer and set their own fees.") }}</p>
 </div></section>
@@ -147,16 +147,17 @@
 
 {% elif page.kind == 'data' %}
 <section class="band"><div class="wrap narrow prose">
-  <h2>{{ t("Download") }}</h2>
+  <h2>{{ t("What we can share") }}</h2>
   <ul>
-    <li><a href="{{ u('/data/market.json') }}">market.json</a>: {{ t("indicative prices, ranges, fees and leases for every club and membership type.") }}</li>
-    <li><a href="{{ u('/data/listings.csv') }}">listings.csv</a>: {{ t("every listing we've recorded, with date and source.") }}</li>
-    <li><a href="{{ u('/data/history.json') }}">history.json</a>: {{ t("every price, sale and report we have recorded, each with its date and source.") }}</li>
+    <li>{{ t("Price history for a club or a group of clubs, with the source and date of every figure.") }}</li>
+    <li>{{ t("Market figures for an article or report: ranges, changes over time and transfer fees.") }}</li>
+    <li>{{ t("Checks on a figure you have seen elsewhere.") }}</li>
   </ul>
-  <h2>{{ t("Licence") }}</h2>
-  <p>{{ tm("Free to use under {licence}. Credit \"{name}\" with a link.", licence=('<a href="' ~ site.data_licence_url ~ '" rel="license">' ~ site.data_licence ~ '</a>') | safe, name=site.name) }}</p>
-  <h2>{{ t("Membership IDs") }}</h2>
-  <p>{{ t("Every membership type has a permanent ID, such as FB-SG-SICC-ORD-L. IDs never change, so you can store them and look prices up later.") }}</p>
+  <h2>{{ t("Who it is for") }}</h2>
+  <p>{{ t("Journalists, researchers, clubs, lenders and valuers. Tell us what you need and how you will use it, and we will reply within two working days.") }}</p>
+  <p><a class="btn" href="{{ u('/contact/') }}?topic=data">{{ t("Ask for data") }}</a></p>
+  <h2>{{ t("Quoting our prices") }}</h2>
+  <p>{{ t("You are welcome to quote a price from any page. Please credit Fairway Bourse and link to the page you took it from.") }}</p>
 </div></section>
 
 {% elif page.kind == 'contact' %}

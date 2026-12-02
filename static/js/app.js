@@ -386,6 +386,13 @@
   }
 }
 
+// contact form: a link like /contact/?topic=data picks the topic for the reader
+{
+  const topic = new URLSearchParams(location.search).get('topic');
+  const sel = document.querySelector('select[name="topic"]');
+  if (topic && sel && [...sel.options].some(o => o.value === topic)) sel.value = topic;
+}
+
 // club finder: filter, sort and search the price register without reloading
 {
   const T = window.fbT || (x => x);

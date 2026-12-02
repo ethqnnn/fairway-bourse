@@ -603,5 +603,20 @@
  "{price} per lease year": "每地契年{price}",
  ", plus a {fee} transfer fee": "，另加{fee}转让费",
  "As of {date}, a {club} {cls} membership costs about {price}{fee}.": "截至{date}，{club}{cls}约为{price}{fee}。",
- "{club}'s last reported price is {price} ({cls}), reported in {month}.": "{club}最近报道的价格为{price}（{cls}），报道于{month}。"
+ "{club}'s last reported price is {price} ({cls}), reported in {month}.": "{club}最近报道的价格为{price}（{cls}），报道于{month}。",
+ "Ask Fairway Bourse for golf club membership price histories and market figures for Singapore, Malaysia and the Philippines.": "向Fairway Bourse索取新加坡、马来西亚和菲律宾高尔夫俱乐部会籍的价格历史和市场数据。",
+ "Ask for data": "索取数据",
+ "Ask for the data": "索取数据",
+ "Checks on a figure you have seen elsewhere.": "核查您在别处看到的数字。",
+ "Data requests": "数据申请",
+ "Golf membership price data requests": "高尔夫会籍价格数据申请",
+ "Journalists, researchers, clubs, lenders and valuers. Tell us what you need and how you will use it, and we will reply within two working days.": "记者、研究人员、俱乐部、贷款机构和估价师。请告诉我们您需要什么、如何使用，我们会在两个工作日内回复。",
+ "Market figures for an article or report: ranges, changes over time and transfer fees.": "用于文章或报告的市场数据：价格区间、长期变化和转让费。",
+ "Once a price is recorded it stays, with its date and source. If something was wrong, the correction is added next to it rather than replacing it, so you can always see what changed and when.": "价格一经记录便会保留，并附日期和来源。如有错误，更正会附在旁边而不是替换原记录，因此您随时可以看到改了什么、何时改的。",
+ "Price histories and market figures for journalists, researchers, clubs and valuers, on request.": "应要求向记者、研究人员、俱乐部和估价师提供价格历史和市场数据。",
+ "Price history for a club or a group of clubs, with the source and date of every figure.": "单个或多个俱乐部的价格历史，每个数字都附来源和日期。",
+ "Quoting our prices": "引用我们的价格",
+ "What we can share": "我们可以提供什么",
+ "Who it is for": "适用对象",
+ "You are welcome to quote a price from any page. Please credit Fairway Bourse and link to the page you took it from.": "欢迎引用任何页面上的价格。请注明Fairway Bourse，并链接到引用的页面。"
 }

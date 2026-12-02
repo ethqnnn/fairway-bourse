@@ -506,14 +506,10 @@ def dataset_ld():
         "name": t("Southeast Asia golf club membership price index"),
         "description": t("Weekly golf club membership and club share prices for Singapore, Malaysia and the Philippines, with transfer fees, Singapore land lease dates and the source and date of every figure."),
         "url": SITE["url"] + lp("/data/"), "creator": {"@type": "Organization", "name": SITE["name"], "url": SITE["url"]},
-        "license": SITE["data_licence_url"], "isAccessibleForFree": True, "spatialCoverage": [t(k["name"]) for k in MARKET["countries"]],
+        "isAccessibleForFree": False, "spatialCoverage": [t(k["name"]) for k in MARKET["countries"]],
         "temporalCoverage": f"1990-07-01/{MARKET['as_of']}", "dateModified": MARKET["as_of"], "inLanguage": LANGS[I.code]["html"],
         "keywords": ["golf club membership", "Singapore", "Malaysia", "Philippines", "club shares", "membership price", "SICC", "Manila Golf", "KLGCC", "transfer fee", "golf course lease"],
         "variableMeasured": ["Indicative price (local currency)", "Last reported price (local currency)", "Transfer fee (local currency)", "Monthly subscription", "Land lease end date"],
-        "distribution": [
-            {"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": SITE["url"] + "/data/market.json"},
-            {"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": SITE["url"] + "/data/listings.csv"},
-        ],
     }
 
 
@@ -664,8 +660,8 @@ def build_language(code):
          t("Report a golf membership sale price"), t("Report the price a golf club membership or club share sold for, in any country we cover, to make the index more accurate for every owner.")),
         ("brokers", "/brokers/", t("For membership brokers"), t("Get your name on the listings you bring, and enquiries sent straight to you."),
          t("For golf membership brokers"), t("Claim a verified broker profile on the Fairway Bourse. No commission on your deals.")),
-        ("data", "/data/", t("Open data"), t("Everything on the site, free to reuse with credit."),
-         t("Southeast Asia golf membership price data, open licence"), t("Download weekly golf club membership prices for Singapore, Malaysia and the Philippines, listings and the full price history under CC BY 4.0.")),
+        ("data", "/data/", t("Data requests"), t("Price histories and market figures for journalists, researchers, clubs and valuers, on request."),
+         t("Golf membership price data requests"), t("Ask Fairway Bourse for golf club membership price histories and market figures for Singapore, Malaysia and the Philippines.")),
         ("contact", "/contact/", t("Contact us"), t("Questions about a price, a club, buying or selling, our data, or working together. A person reads every message."),
          t("Contact {name}", name=SITE["name"]), t("Get in touch with Fairway Bourse about golf membership prices in Southeast Asia, listings, data use, brokers or partnerships.")),
     ]
@@ -892,7 +888,6 @@ def main():
     for code in LANGS:
         paths += build_language(code)
     I.use("en")
-    write_data_files()
     write_seo_files(paths)
     write_chat_context()
     missing = I.missing()
@@ -900,37 +895,6 @@ def main():
     (ROOT / "translations" / "missing.json").write_text(json.dumps(missing, indent=1, ensure_ascii=False) + "\n")
     print(f"built {len(paths)} pages in {len(LANGS)} languages into {OUT.relative_to(ROOT)}/ (as of {MARKET['as_of']}, preview={PREVIEW})"
           + (f"; untranslated strings: {gaps} (see translations/missing.json)" if gaps else ""))
-
-
-def write_data_files():
-    data_dir = OUT / "data"
-    data_dir.mkdir(exist_ok=True)
-    public = {"as_of": MARKET["as_of"], "window_days": MARKET["window_days"], "licence": SITE["data_licence"],
-              "chain_head": MARKET["chain_head"], "merkle_root": MARKET["merkle_root"], "clubs": []}
-    for c in MARKET["clubs"]:
-        public["clubs"].append({
-            "id": c["id"], "name": c["name"], "country": c["country"], "city": c.get("city"), "currency": c["currency"],
-            "courses": c["courses"], "years_left": c["years_left"], "watched_only": not c["has_page"],
-            "classes": [{k2: k[k2] for k2 in ("uid", "name", "residency", "holder", "indicative", "counted", "transfer_fee", "subscription", "per_year")}
-                        | {"low": k.get("low"), "high": k.get("high"),
-                           "last_reported": k["reference"] and {"price": k["reference"]["price"], "date": k["reference"]["posted"], "source": k["reference"]["source_id"]}}
-                        for k in c["classes"]],
-        })
-    public["countries"] = [{key: k[key] for key in ("code", "name", "slug", "currency", "tier")} for k in MARKET["countries"]]
-    (data_dir / "market.json").write_text(json.dumps(public, indent=2, ensure_ascii=False))
-    events = load_events()
-    keep = ("type", "club_id", "class_uid", "price", "currency", "posted", "observed", "source_id", "source_url", "detail", "includes_transfer_fee", "original")
-    history = [{k: e[k] for k in keep if e.get(k) is not None} for e in events]
-    (data_dir / "history.json").write_text(json.dumps({"as_of": MARKET["as_of"], "licence": SITE["data_licence"], "count": len(history),
-                                                       "entries": history}, indent=1, ensure_ascii=False))
-    buf = io.StringIO()
-    w = csv.writer(buf)
-    w.writerow(["posted", "country", "club_id", "class_uid", "type", "price", "currency", "source", "detail"])
-    for e in events:
-        if e["type"] in ("ask", "reported", "sale", "quote"):
-            country = CLUBS[e["club_id"]]["country"] if e["club_id"] in CLUBS else ""
-            w.writerow([e["posted"], country, e["club_id"], e.get("class_uid") or "", e["type"], e["price"], e.get("currency", "SGD"), e["source_id"], e.get("detail") or ""])
-    (data_dir / "listings.csv").write_text(buf.getvalue())
 
 
 def _page_text(path: str) -> str:
@@ -960,7 +924,7 @@ def write_chat_context():
           "The site is also available in Chinese (/zh/), Japanese (/ja/) and Korean (/ko/), and prices can be shown in other currencies, converted at the week's exchange rate.", "",
           "Key pages: " + "; ".join(f"{n}: {base}{p}" for n, p in [("Home and price board", "/"), ("Countries", "/markets/"), ("All clubs", "/clubs/"), ("Value a membership", "/value/"),
                                                                     ("Singapore lease expiry dates", "/leases/"), ("How we measure", "/method/"), ("Report a sale", "/report-a-sale/"),
-                                                                    ("For brokers", "/brokers/"), ("Open data", "/data/"), ("Contact us", "/contact/")]), "",
+                                                                    ("For brokers", "/brokers/"), ("Data requests", "/data/"), ("Contact us", "/contact/")]), "",
           "## Glossary", "",
           "- Indicative price: the median (middle value) of asking prices from individual listings in the last six months plus each broker's current board price (each broker counts once). Not a sold price.",
           "- Last reported price: for a club with no live listing, the most recent price reported by a broker, the press or the club's own filing in the last 18 months. Not an indicative price; always say who reported it and when.",
@@ -1038,7 +1002,7 @@ def write_chat_context():
         L += ["", f"### {c['short']} questions", ""] + [f"Q: {f['q']}\nA: {f['a']}" for f in club_faqs(c)] + [""]
     L += ["## General questions", ""] + [f"Q: {f['q']}\nA: {f['a']}" for f in home_faqs()] + [""]
     for name, path in [("How we measure", "/method/"), ("Singapore lease expiry dates", "/leases/"), ("Report a sale", "/report-a-sale/"),
-                       ("For brokers", "/brokers/"), ("Open data", "/data/"), ("Value a membership", "/value/"), ("Contact us", "/contact/")]:
+                       ("For brokers", "/brokers/"), ("Data requests", "/data/"), ("Value a membership", "/value/"), ("Contact us", "/contact/")]:
         L += [f"## Page: {name} ({base}{path})", "", _page_text(path), ""]
     L += ["## Sources", ""] + [f"- {s['title']}: {s['url']}" for s in MARKET["sources"].values()]
     (OUT / "chat-context.md").write_text("\n".join(L) + "\n")
@@ -1081,9 +1045,8 @@ def write_seo_files(paths):
               f"- [Value a membership]({base}/value/): price, transfer fee, lease left, price per lease year",
               f"- [Golf course lease expiry dates]({base}/leases/): which Singapore courses close and when",
               f"- [Method]({base}/method/): how prices are measured and checked",
-              f"- [Open data]({base}/data/): market.json, listings.csv and the full price history, CC BY 4.0", "",
-              "## Data", "",
-              f"- {base}/data/market.json", f"- {base}/data/listings.csv", f"- {base}/data/history.json", "", "## Languages", "",
+              f"- [Data requests]({base}/data/): price histories for press and research, on request", "",
+              "## Languages", "",
               f"Every page is also available in Chinese ({base}/zh/), Japanese ({base}/ja/) and Korean ({base}/ko/). Prices are recorded in each club's local currency."]
     (OUT / "llms.txt").write_text("\n".join(lines) + "\n")
 
