@@ -312,6 +312,8 @@
           body: JSON.stringify(row),
         });
         if (!r.ok) throw new Error(r.status);
+        // email a copy to the team; the form has already been saved, so a failure here is ignored
+        fetch('/api/notify/', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ form: form.dataset.form, row }) }).catch(() => {});
         form.reset();
         msg.textContent = T({ owner_signups: 'Done. We will email you when the price moves.', sale_reports: 'Sale price received. Thank you.', broker_claims: 'Profile claim received. We will email you to verify it.', contact_messages: "Message sent. We'll reply by email." }[form.dataset.form] || 'Sent.');
         msg.classList.add('ok');
