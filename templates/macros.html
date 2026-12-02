@@ -102,7 +102,7 @@
     {% endfor %}
   </div>
   <div class="ex-empty" data-ex-empty hidden><p>{{ t("No clubs match these filters.") }}</p><button type="button" class="btn btn-quiet" data-ex-reset>{{ t("Clear filters") }}</button></div>
-  {% if limit %}<div class="ex-foot"><button type="button" class="btn btn-quiet" data-ex-all hidden></button></div>{% endif %}
+  {% if limit %}<div class="ex-foot" hidden><button type="button" class="btn btn-quiet" data-ex-all></button></div>{% endif %}
 </div>
 {% endmacro %}
 

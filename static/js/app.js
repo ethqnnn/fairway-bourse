@@ -437,7 +437,7 @@
       count.textContent = shown.length < list.length ? T('Showing {shown} of {total} clubs', { shown: shown.length, total: list.length })
         : list.length === 1 ? T('Showing {total} club', { total: 1 }) : T('Showing {total} clubs', { total: list.length });
       empty.hidden = list.length > 0;
-      if (all) { all.hidden = shown.length >= list.length; all.textContent = T('Show all {count} clubs', { count: list.length }); }
+      if (all) { all.parentElement.hidden = shown.length >= list.length; all.hidden = false; all.textContent = T('Show all {count} clubs', { count: list.length }); }
       if (save && !fixed) {
         const p = new URLSearchParams(location.search);
         const put = (k, v) => (v ? p.set(k, v) : p.delete(k));
