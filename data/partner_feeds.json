@@ -6,7 +6,7 @@
    "name": "Hand-check form",
    "hand": true,
    "country": "SG",
-   "url": "",
+   "url": "https://docs.google.com/spreadsheets/d/13_DhoMe2RciEj26vYlZg46mdSmhkfLOUopiFmG_x9zI/export?format=csv&gid=713620899",
    "enabled": true,
    "agreed": "Our own form. Ethan records public adverts by hand; each row is credited to the site the advert was on. Paste the published CSV link of the form's responses sheet into url."
   }
