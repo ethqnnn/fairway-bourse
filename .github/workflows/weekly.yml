@@ -9,6 +9,10 @@ permissions:
   contents: write
   actions: write   # lets the run keep its own schedule switched on
 
+concurrency:
+  group: data-writes
+  cancel-in-progress: false
+
 jobs:
   update:
     runs-on: ubuntu-latest

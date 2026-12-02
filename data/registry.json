@@ -209,6 +209,30 @@
    "url": "https://sec.gov.ph/wp-content/uploads/2024/07/2024List-of-Prop-and-Non-Prop-Issuers_as-of-30JUNE2024.pdf",
    "published": "2024-06-30",
    "publisher": "Securities and Exchange Commission (Philippines)"
+  },
+  "hand-carousell": {
+   "title": "Carousell adverts, recorded by hand",
+   "url": "https://www.carousell.sg/",
+   "published": "2026-12-02",
+   "publisher": "Carousell (recorded by hand)"
+  },
+  "hand-mudah": {
+   "title": "Mudah.my adverts, recorded by hand",
+   "url": "https://www.mudah.my/",
+   "published": "2026-12-02",
+   "publisher": "Mudah.my (recorded by hand)"
+  },
+  "hand-facebook": {
+   "title": "Facebook Marketplace and group adverts, recorded by hand",
+   "url": "https://www.facebook.com/marketplace/",
+   "published": "2026-12-02",
+   "publisher": "Facebook (recorded by hand)"
+  },
+  "hand-other": {
+   "title": "Public adverts, recorded by hand",
+   "url": "https://www.fairwaybourse.com/method/",
+   "published": "2026-12-02",
+   "publisher": "Public advert (recorded by hand)"
   }
  },
  "clubs": [

@@ -1,4 +1,14 @@
 {
  "_about": "Feeds from brokers and marketplaces that agreed in writing to share prices. See pipeline/sources/partner_feeds.py for the sheet format. Nothing is read from a partner until enabled is true.",
- "feeds": []
+ "feeds": [
+  {
+   "id": "hand-check",
+   "name": "Hand-check form",
+   "hand": true,
+   "country": "SG",
+   "url": "",
+   "enabled": true,
+   "agreed": "Our own form. Ethan records public adverts by hand; each row is credited to the site the advert was on. Paste the published CSV link of the form's responses sheet into url."
+  }
+ ]
 }

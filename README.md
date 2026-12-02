@@ -99,5 +99,6 @@ The workflow commits `data/weekly_report.md`: what moved, what was held for revi
 
 - Prices are **asking** prices. Sold prices reported through the site will lead the index as they arrive.
 - Some listings don't state the membership type. Those are shown on the club page as "Type not stated" and are not counted.
-- Carousell is no longer collected automatically (its terms forbid it). Listing prices now come from the hand-check sheet, broker price boards, partner feeds and direct submissions.
+- Carousell is no longer collected automatically (its terms forbid it). Listing prices now come from the hand-check form, broker price boards, partner feeds and direct submissions.
+- Hand-check form: a Google Form (club, membership, price, kind, posted, currency, link) whose responses sheet is published as CSV; paste that link into the hand-check entry in data/partner_feeds.json. .github/workflows/daily.yml reads it every morning at 07:23 Singapore time, so a price entered one day is live the next morning. Each row is credited to the site the advert was on (Carousell, Mudah, Facebook or other), recorded by hand.
 - `site.json` uses placeholder values for the domain and contact email. Replace them before launch.

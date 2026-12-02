@@ -37,18 +37,55 @@ from fx import convert
 ROOT = Path(__file__).resolve().parents[2]
 CONFIG = ROOT / "data" / "partner_feeds.json"
 REGISTRY = ROOT / "data" / "registry.json"
-KINDS = {"ask": "ask", "asking": "ask", "quote": "quote", "board": "quote", "sold": "sale", "sale": "sale", "last done": "sale"}
+KINDS = {"ask": "ask", "asking": "ask", "asking price": "ask", "quote": "quote", "board": "quote",
+         "sold": "sale", "sale": "sale", "sold price": "sale", "last done": "sale"}
+
+# Our own hand-check form: each row is credited to the site the advert was on.
+HAND_SOURCES = [("carousell.", "hand-carousell"), ("mudah.my", "hand-mudah"), ("facebook.com", "hand-facebook"), ("fb.com", "hand-facebook")]
 
 
-def parse(text: str, feed: dict, seen: date, club_ids: set[str]) -> tuple[list[dict], list[str]]:
+def hand_source(link: str) -> str:
+    link = link.lower()
+    return next((sid for dom, sid in HAND_SOURCES if dom in link), "hand-other")
+
+
+def parse_date(text: str, fallback: str, seen: date) -> str | None:
+    """YYYY-MM-DD, or a Google Forms date (day first, else month first). Blank means the day it was entered."""
+    text = (text or "").strip()
+    if not text:
+        text = fallback
+    if re.fullmatch(r"\d{4}-\d{2}-\d{2}", text):
+        return text
+    m = re.match(r"(\d{1,2})/(\d{1,2})/(\d{4})", text)
+    if not m:
+        return None
+    a, b, y = int(m.group(1)), int(m.group(2)), int(m.group(3))
+    options = []
+    for d, mo in ((a, b), (b, a)):
+        try:
+            options.append(date(y, mo, d))
+        except ValueError:
+            pass
+    options = [o for o in options if o <= seen]
+    return max(options).isoformat() if options else None
+
+
+def club_by_name(name: str, names: dict[str, str]) -> str | None:
+    key = re.sub(r"\s*\((sg|my|ph|th|id|vn)\)\s*$", "", name.strip().lower())
+    return names.get(key)
+
+
+def parse(text: str, feed: dict, seen: date, club_ids: set[str], names: dict[str, str] | None = None) -> tuple[list[dict], list[str]]:
     events, problems = [], []
+    names = names or {}
     rows = csv.DictReader(io.StringIO(text))
     for i, row in enumerate(rows, 2):
         row = {(k or "").strip().lower(): (v or "").strip() for k, v in row.items()}
         name = row.get("club", "")
-        club = name.lower() if name.lower() in club_ids else club_of(name, feed.get("country", "SG"))
-        kind = KINDS.get(row.get("kind", "ask").lower())
-        posted = row.get("posted", "")
+        club = name.lower() if name.lower() in club_ids else club_by_name(name, names) or club_of(name, feed.get("country", "SG"))
+        kind = KINDS.get((row.get("kind") or "ask").lower())
+        stamp = parse_date((row.get("timestamp") or "").split(" ")[0], "", seen) or seen.isoformat()
+        posted = parse_date(row.get("posted", ""), stamp, seen) or ""
         try:
             price = float(re.sub(r"[^\d.]", "", row.get("price", "")))
         except ValueError:
@@ -64,9 +101,12 @@ def parse(text: str, feed: dict, seen: date, club_ids: set[str]) -> tuple[list[d
             problems.append(f"{feed['name']} row {i}: price out of range")
             continue
         cls, note = class_of(club, f"{name} {row.get('membership', '')}")
+        link = row.get("link") or ""
+        sid = hand_source(link) if feed.get("hand") else feed["id"]
+        listing = f"{sid}:{link}" if feed.get("hand") and link else f"{feed['id']}:{cls or club}:{'board' if kind == 'quote' else posted + ':' + str(int(price))}"
         e = {"type": kind, "club_id": club, "class_uid": cls, "price": int(round(price)), "currency": cur, "posted": posted,
-             "observed": seen.isoformat(), "source_id": feed["id"], "source_url": row.get("link") or feed["url"],
-             "listing_id": f"{feed['id']}:{cls or club}:{'board' if kind == 'quote' else posted + ':' + str(int(price))}",
+             "observed": seen.isoformat(), "source_id": sid, "source_url": link or (None if feed.get("hand") else feed["url"]),
+             "listing_id": listing,
              "includes_transfer_fee": None, "detail": note or (row.get("membership") or None)}
         events.append(e)
     return events, problems
@@ -74,10 +114,12 @@ def parse(text: str, feed: dict, seen: date, club_ids: set[str]) -> tuple[list[d
 
 def fetch(seen: date) -> tuple[list[dict], list[str]]:
     feeds = json.loads(CONFIG.read_text()).get("feeds", []) if CONFIG.exists() else []
-    club_ids = {c["id"] for c in json.loads(REGISTRY.read_text())["clubs"]}
+    clubs = json.loads(REGISTRY.read_text())["clubs"]
+    club_ids = {c["id"] for c in clubs}
+    names = {c["name"].lower(): c["id"] for c in clubs}
     events, problems = [], []
     for feed in feeds:
-        if not feed.get("enabled"):
+        if not feed.get("enabled") or not feed.get("url"):
             continue
         try:
             req = urllib.request.Request(feed["url"], headers={"User-Agent": "FairwayBourse/1.0 (+https://www.fairwaybourse.com)"})
@@ -86,7 +128,7 @@ def fetch(seen: date) -> tuple[list[dict], list[str]]:
         except Exception as e:
             problems.append(f"{feed['name']}: could not read the feed ({e})")
             continue
-        got, issues = parse(text, feed, seen, club_ids)
+        got, issues = parse(text, feed, seen, club_ids, names)
         events += got
         problems += issues
     return events, problems

@@ -1,0 +1,38 @@
+name: Daily hand-check prices
+
+on:
+  schedule:
+    - cron: "23 23 * * *"   # every day at 07:23 Singapore time
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: data-writes
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Read the hand-check form and partner feeds
+        run: python pipeline/run_daily.py
+      - name: Check the record and the build
+        run: |
+          python pipeline/test_pipeline.py
+          python build.py
+      - name: Commit new prices
+        run: |
+          git config user.name "fairway-bourse-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add data/
+          git diff --cached --quiet && exit 0
+          git commit -m "Daily prices $(date -u +%F)" -m "$(cat data/daily_report.md)"
+          git pull --rebase
+          git push

@@ -96,4 +96,12 @@ assert [e["club_id"] for e in ne_ok] == ["manilagolf"] and [e["club_id"] for e i
 _, held_untrusted = news_events({"prices": [{"club": "Manila Golf", "price": 200_000_000, "currency": "PHP", "kind": "market"}]},
                                 "https://randomblog.example/a", "PH", SEEN, {})
 assert len(held_untrusted) == 1
+# the hand-check form: Google Forms columns, day-first dates, credited to the advert's site
+hand_csv = ('Timestamp,club,membership,price,kind,posted,currency,link\n'
+            '15/11/2026 10:00:00,Saujana Golf & Country Club (MY),Family golf,"30,000",Asking price,14/11/2026,MYR,https://www.carousell.com.my/p/1\n'
+            '15/11/2026 10:05:00,Warren Golf & Country Club (SG),Golf,12000,Sold price,,SGD,\n')
+hev, hissues = feed_parse(hand_csv, {"id": "hand-check", "name": "Hand", "hand": True, "country": "SG", "url": ""}, SEEN,
+                          {"saujana", "warren"}, {"saujana golf & country club": "saujana", "warren golf & country club": "warren"})
+assert [(e["club_id"], e["type"], e["posted"], e["source_id"]) for e in hev] == [
+    ("saujana", "ask", "2026-11-14", "hand-carousell"), ("warren", "sale", "2026-11-15", "hand-other")] and not hissues, hev
 print("southeast asia tests passed")
