@@ -500,11 +500,19 @@ def site_ld():
     return {"@context": "https://schema.org", "@type": "WebSite", "name": SITE["name"], "url": SITE["url"] + lp("/"), "inLanguage": LANGS[I.code]["html"]}
 
 
+def dataset_description():
+    text = t("Weekly golf club membership and club share prices for Singapore, Malaysia and the Philippines, with transfer fees, Singapore land lease dates and the source and date of every figure. Prices come from public listings, club annual reports, news reports and sales reported by members, and are checked every Monday.")
+    # Google rejects Dataset descriptions under 50 characters, so fail the build rather than publish one.
+    if len(text) < 50:
+        raise SystemExit(f"Dataset description too short in {I.code}: {len(text)} characters")
+    return text
+
+
 def dataset_ld():
     return {
         "@context": "https://schema.org", "@type": "Dataset",
         "name": t("Southeast Asia golf club membership price index"),
-        "description": t("Weekly golf club membership and club share prices for Singapore, Malaysia and the Philippines, with transfer fees, Singapore land lease dates and the source and date of every figure."),
+        "description": dataset_description(),
         "url": SITE["url"] + lp("/data/"), "creator": {"@type": "Organization", "name": SITE["name"], "url": SITE["url"]},
         "isAccessibleForFree": False, "spatialCoverage": [t(k["name"]) for k in MARKET["countries"]],
         "temporalCoverage": f"1990-07-01/{MARKET['as_of']}", "dateModified": MARKET["as_of"], "inLanguage": LANGS[I.code]["html"],
