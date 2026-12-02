@@ -46,8 +46,8 @@ You do once, after the domain is live:
 Six countries are in the register (`data/registry.json`, "countries"), each priced in its own currency:
 
 - **Singapore** (S$): listings, three broker boards, history back to 1990, land leases.
-- **Malaysia** (RM): Carousell Malaysia listings each week; Mudah.my adverts only by hand (its robots.txt bans automated access); broker feeds by agreement.
-- **Philippines** (₱): clubs are owned through SEC-registered shares. Prices come from club share brokers and Leechiu quoted in the press, the quarterly high and low bids in each club's SEC annual report, and Carousell Philippines.
+- **Malaysia** (RM): Carousell Malaysia and Mudah.my adverts only by hand (Carousell's terms and Mudah's robots.txt ban automated access); broker feeds by agreement.
+- **Philippines** (₱): clubs are owned through SEC-registered shares. Prices come from club share brokers and Leechiu quoted in the press, the quarterly high and low bids in each club's SEC annual report, and adverts recorded by hand.
 - **Thailand, Indonesia, Vietnam**: clubs mostly sell memberships themselves and resale prices are rarely published. The main clubs are "watched" and get a page as soon as anything is recorded.
 
 A club outside Singapore gets its own page once a price is recorded. Where a club has no live listing, the site shows its **last reported price** from the last 18 months, labelled with who reported it and when, never called indicative.
@@ -57,7 +57,7 @@ To add a club: add it to `pipeline/add_sea_register.py` (name, city, classes, a 
 ## Data sources
 
 Weekly (every Monday):
-- Carousell Singapore, Malaysia and the Philippines: individual asking prices (`pipeline/sources/carousell.py`; switch each on or off in `data/sources.json`). Check Carousell's terms before relying on it long term.
+- Carousell Singapore, Malaysia and the Philippines: switched off on 2 Dec 2026 because Carousell's Terms of Service (section 2) ban scrapers, bots and other automated access. The code stays in `pipeline/sources/carousell.py` but must not be re-enabled without Carousell's written permission. Carousell adverts go in the hand-check sheet instead.
 - Broker price boards (`pipeline/sources/brokers.py`): Singolf Services, Tee Up Marketing and Active Golf Services. Each broker's current price counts once; a board not updated for 60 days stops counting.
 - Partner feeds (`pipeline/sources/partner_feeds.py`): a CSV or published Google Sheet that a broker or marketplace keeps up to date, read only with their written agreement. Add them to `data/partner_feeds.json`. This is the route for sites we may not scrape.
 - SICC committee transfer counts, club fee pages, exchange rates.
@@ -99,5 +99,5 @@ The workflow commits `data/weekly_report.md`: what moved, what was held for revi
 
 - Prices are **asking** prices. Sold prices reported through the site will lead the index as they arrive.
 - Some listings don't state the membership type. Those are shown on the club page as "Type not stated" and are not counted.
-- Carousell is currently the main listing source. Read Carousell's terms before relying on it long term. If needed, switch it off in `data/sources.json` and rely on direct submissions.
+- Carousell is no longer collected automatically (its terms forbid it). Listing prices now come from the hand-check sheet, broker price boards, partner feeds and direct submissions.
 - `site.json` uses placeholder values for the domain and contact email. Replace them before launch.

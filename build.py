@@ -266,29 +266,29 @@ COUNTRY_TEXT = {
         "h1": "Singapore golf membership prices",
         "lede": "Transferable memberships at Singapore's private clubs, priced every week from public listings and three brokers' price boards. Most courses sit on state land leases, so the years left on the lease matter as much as the price.",
         "resale": "Yes. Most private clubs in Singapore have transferable memberships that owners sell through adverts and membership brokers. The club must approve the buyer and charges a transfer fee; buyer and seller agree who pays it.",
-        "sources": "Public listings on Carousell, the price boards of Singolf Services, Tee Up Marketing and Active Golf Services, Tee Up's yearly prices back to 1990, the clubs' own fees and transfer records, and the Ministry of Law's lease announcements.",
+        "sources": "Public adverts recorded by hand, the price boards of Singolf Services, Tee Up Marketing and Active Golf Services, Tee Up's yearly prices back to 1990, the clubs' own fees and transfer records, and the Ministry of Law's lease announcements.",
         "buying": "A transferable membership: the right to use the club, which the club must approve you for. It lasts as long as the club holds its land lease.",
-        "how": ["Public listings on Carousell Singapore, every Monday", "Price boards of three membership brokers, every Monday",
+        "how": ["Public adverts recorded by hand, including Carousell Singapore", "Price boards of three membership brokers, every Monday",
                 "Yearly prices back to 1990 from Tee Up Marketing", "Club fee pages and SICC's monthly transfer approvals", "Sale prices reported to us by owners"],
     },
     "MY": {
         "h1": "Malaysia golf membership prices",
         "lede": "Malaysian clubs sell transferable memberships, and owners resell them through adverts and membership brokers. Prices here are asking prices in ringgit. The club approves every buyer and charges a transfer fee on every sale.",
         "resale": "Yes. Most proprietary golf clubs in Malaysia allow members to sell their membership. You agree a price with the seller, the club approves you, and the club's transfer fee is paid on top unless the advert says it is included.",
-        "sources": "Public listings on Carousell Malaysia, adverts we record by hand where a site does not allow automated collection, price feeds from brokers who agree to share them, and prices reported in the press.",
+        "sources": "Adverts we record by hand, because Carousell Malaysia and Mudah.my do not allow automated collection, price feeds from brokers who agree to share them, and prices reported in the press.",
         "buying": "A transferable membership: the right to use the club, which the club must approve you for. Most Malaysian golf clubs also charge a transfer fee and a monthly subscription. Family and single memberships are priced separately.",
-        "how": ["Public listings on Carousell Malaysia, every Monday", "Adverts recorded by hand from Mudah.my, which does not allow automated collection",
+        "how": ["Adverts recorded by hand from Carousell Malaysia", "Adverts recorded by hand from Mudah.my, which does not allow automated collection",
                 "Price feeds from brokers who agree to share them", "Prices reported in the Malaysian press, checked monthly", "Sale prices reported to us by owners"],
     },
     "PH": {
         "h1": "Philippine golf club share prices",
         "lede": "Philippine golf clubs are owned by their members through proprietary shares. The shares are registered with the SEC and change hands through licensed club share brokers. Owning a share does not make you a member: the club still has to accept you. Prices here are in pesos.",
         "resale": "Yes, by buying a share from an existing shareholder, usually through a licensed club share broker. The club must then approve you as a member, and transfer fees and taxes apply on top of the share price.",
-        "sources": "Prices reported by club share brokers and Leechiu Property Consultants in the press, the high and low bid prices that each club lists in its annual report to the SEC, and public listings on Carousell Philippines.",
+        "sources": "Prices reported by club share brokers and Leechiu Property Consultants in the press, the high and low bid prices that each club lists in its annual report to the SEC, and public adverts recorded by hand.",
         "buying": "A proprietary share in the club, registered with the SEC. The share gives you the right to apply for membership; the club must still accept you. Some clubs also lease shares out to non-owners for a yearly fee.",
         "how": ["Prices reported by club share brokers and Leechiu Property Consultants in the press, checked monthly",
                 "Quarterly high and low bid prices from the clubs' annual reports to the SEC, checked monthly",
-                "Public listings on Carousell Philippines, every Monday", "Sale prices reported to us by owners"],
+                "Adverts recorded by hand from Carousell Philippines", "Sale prices reported to us by owners"],
     },
     "TH": {
         "h1": "Thailand golf membership prices",
@@ -396,9 +396,9 @@ def home_faqs():
         {"q": t("How often are prices updated?"),
          "a": t("Every Monday. Each club page shows the date of every listing and broker price counted.")},
         {"q": t("Where does the data come from?"),
-         "a": t("In Singapore: public listings on Carousell, the price boards of three membership brokers (Singolf Services, Tee Up Marketing and Active Golf Services), "
+         "a": t("In Singapore: public adverts recorded by hand, the price boards of three membership brokers (Singolf Services, Tee Up Marketing and Active Golf Services), "
                 "Tee Up's yearly price history back to 1990, the clubs' own published fees and transfer records, and government lease announcements. "
-                "In Malaysia and the Philippines: public listings, prices reported by brokers and the press, and Philippine clubs' annual reports to the SEC. "
+                "In Malaysia and the Philippines: public adverts, prices reported by brokers and the press, and Philippine clubs' annual reports to the SEC. "
                 "Every figure links to its source.")},
     ]
 

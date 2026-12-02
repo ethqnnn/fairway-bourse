@@ -1,7 +1,7 @@
 {
   "carousell": {
-    "enabled": true,
-    "note": "Public listings on Carousell Singapore. Check Carousell's terms before relying on it long term."
+    "enabled": false,
+    "note": "Switched off 2 Dec 2026: Carousell's Terms of Service (section 2) forbid scrapers, bots or other automated means to access, copy or monitor the Services. Adverts may still be recorded by hand in the weekly hand-check sheet."
   },
   "brokers": {
     "enabled": true,
@@ -16,12 +16,12 @@
     "note": "Flags changes on club fee pages for review."
   },
   "carousell_my": {
-    "enabled": true,
-    "note": "Public listings on Carousell Malaysia (same company and terms as Carousell Singapore)."
+    "enabled": false,
+    "note": "Switched off 2 Dec 2026: Carousell's Terms of Service (section 2) forbid scrapers, bots or other automated means to access, copy or monitor the Services. Adverts may still be recorded by hand in the weekly hand-check sheet."
   },
   "carousell_ph": {
-    "enabled": true,
-    "note": "Public listings on Carousell Philippines (same company and terms as Carousell Singapore)."
+    "enabled": false,
+    "note": "Switched off 2 Dec 2026: Carousell's Terms of Service (section 2) forbid scrapers, bots or other automated means to access, copy or monitor the Services. Adverts may still be recorded by hand in the weekly hand-check sheet."
   },
   "news_watch": {
     "enabled": true,
@@ -37,6 +37,6 @@
   },
   "not_collected": {
     "enabled": false,
-    "note": "Never scraped because their terms or robots.txt forbid it: ClubMarket SG, Mudah.my. The route for these is a partner feed."
+    "note": "Never scraped because their terms or robots.txt forbid it: ClubMarket SG, Mudah.my, Carousell (SG, MY, PH). The route for these is a partner feed or the hand-check sheet."
   }
 }
