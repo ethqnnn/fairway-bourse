@@ -884,7 +884,16 @@ def build_guides():
     return out
 
 
+def write_email_lookup():
+    """Club and membership names for the confirmation emails (api/notify/_clubs.json)."""
+    reg = json.loads((ROOT / "data" / "registry.json").read_text())
+    out = {"clubs": {c["id"]: {"name": c["name"], "short": c.get("short") or c["name"], "country": c["country"]} for c in reg["clubs"]},
+           "classes": {k["uid"]: {"club": c["id"], "name": k["name"]} for c in reg["clubs"] for k in c.get("classes", [])}}
+    (ROOT / "api" / "notify" / "_clubs.json").write_text(json.dumps(out, ensure_ascii=False, sort_keys=True, indent=0) + "\n")
+
+
 def main():
+    write_email_lookup()
     if OUT.exists():
         shutil.rmtree(OUT)
     OUT.mkdir()

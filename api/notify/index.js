@@ -5,11 +5,14 @@
 // here, so a visitor can never choose who gets mailed. Needs RESEND_API_KEY in Vercel
 // (Production). Without it the function does nothing and the form still works.
 
+const { confirmation } = require('./_confirm');
+
 const FROM = process.env.ALERT_FROM || 'Fairway Bourse <alerts@fairwaybourse.com>';
 const ALLOWED_HOSTS = ['fairwaybourse.com', 'www.fairwaybourse.com', 'fairway-bourse.vercel.app', 'localhost'];
 const LIMIT = 8;                 // alerts per visitor per window, per server instance
 const WINDOW_MS = 10 * 60 * 1000;
 const hits = new Map();
+const confirmed = new Map(); // email -> time of the last confirmation, so the forms can't be used to flood someone's inbox
 
 const TO = {
   support: 'support@fairwaybourse.com',
@@ -111,15 +114,27 @@ module.exports = async (req, res) => {
   const payload = { from: FROM, to: [to], subject: subject.slice(0, 150), text: emailText(form, row) };
   if (/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(replyTo)) payload.reply_to = replyTo;
 
-  try {
-    const r = await fetch('https://api.resend.com/emails', {
-      method: 'POST',
-      headers: { 'content-type': 'application/json', authorization: `Bearer ${process.env.RESEND_API_KEY}` },
-      body: JSON.stringify(payload),
-    });
-    if (!r.ok) return send(res, 502, { error: 'upstream', status: r.status });
-    return send(res, 200, { ok: true });
-  } catch {
-    return send(res, 502, { error: 'upstream' });
+  const resend = body => fetch('https://api.resend.com/emails', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json', authorization: `Bearer ${process.env.RESEND_API_KEY}` },
+    body: JSON.stringify(body),
+  });
+
+  let teamOk = false, confirmOk = null;
+  try { teamOk = (await resend(payload)).ok; } catch { teamOk = false; }
+
+  // a branded confirmation to the person, from the address that will handle their reply
+  const key = replyTo.toLowerCase();
+  const last = confirmed.get(key) || 0;
+  if (payload.reply_to && Date.now() - last > 60 * 60 * 1000) {
+    const mail = confirmation(form, row, body.meta && typeof body.meta === 'object' ? body.meta : {});
+    if (mail) {
+      confirmed.set(key, Date.now());
+      if (confirmed.size > 5000) confirmed.clear();
+      try {
+        confirmOk = (await resend({ from: `Fairway Bourse <${to}>`, to: [replyTo], reply_to: to, subject: mail.subject, html: mail.html, text: mail.text })).ok;
+      } catch { confirmOk = false; }
+    }
   }
+  return send(res, teamOk ? 200 : 502, { ok: teamOk, confirmation: confirmOk });
 };

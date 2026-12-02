@@ -1,0 +1,505 @@
+{
+"classes": {
+"FB-ID-DAMAI-MEM": {
+"club": "damaiindah",
+"name": "Membership"
+},
+"FB-ID-PIGC-MEM": {
+"club": "pondokindah",
+"name": "Membership"
+},
+"FB-ID-RANCAMAYA-MEM": {
+"club": "rancamaya",
+"name": "Membership"
+},
+"FB-ID-RJGC-MEM": {
+"club": "royalejakarta",
+"name": "Membership"
+},
+"FB-MY-BUKITJALIL-GOLF": {
+"club": "bukitjalil",
+"name": "Golf"
+},
+"FB-MY-GLENMARIE-GOLF": {
+"club": "glenmarie",
+"name": "Golf"
+},
+"FB-MY-HORIZON-GOLF": {
+"club": "horizonhills",
+"name": "Golf"
+},
+"FB-MY-KGSAAS-CORP": {
+"club": "kgsaas",
+"name": "Corporate"
+},
+"FB-MY-KGSAAS-IND": {
+"club": "kgsaas",
+"name": "Individual"
+},
+"FB-MY-KLGCC-CORP": {
+"club": "klgcc",
+"name": "Corporate"
+},
+"FB-MY-KLGCC-IND": {
+"club": "klgcc",
+"name": "Individual"
+},
+"FB-MY-KOTAPERMAI-GOLF": {
+"club": "kotapermai",
+"name": "Golf"
+},
+"FB-MY-KRP-GOLF": {
+"club": "krp",
+"name": "Golf, Malaysian"
+},
+"FB-MY-MINES-GOLF": {
+"club": "mines",
+"name": "Golf"
+},
+"FB-MY-PALM-GOLF": {
+"club": "palmresort",
+"name": "Golf"
+},
+"FB-MY-PONDEROSA-GOLF": {
+"club": "ponderosa",
+"name": "Golf"
+},
+"FB-MY-SAUJANA-FAM": {
+"club": "saujana",
+"name": "Family golf"
+},
+"FB-MY-SAUJANA-SGL": {
+"club": "saujana",
+"name": "Single golf"
+},
+"FB-MY-TIARA-GOLF": {
+"club": "tiara",
+"name": "Golf"
+},
+"FB-MY-TROPICANA-FAM": {
+"club": "tropicana",
+"name": "Family golf"
+},
+"FB-MY-TROPICANA-SGL": {
+"club": "tropicana",
+"name": "Single golf"
+},
+"FB-PH-ACC-SHARE": {
+"club": "alabang",
+"name": "Proprietary share"
+},
+"FB-PH-ANVAYA-SHARE": {
+"club": "anvaya",
+"name": "Share"
+},
+"FB-PH-BAGUIO-SHARE": {
+"club": "baguiocc",
+"name": "Share"
+},
+"FB-PH-CANLUBANG-SHARE": {
+"club": "canlubang",
+"name": "Share"
+},
+"FB-PH-MALARAYAT-SHARE": {
+"club": "malarayat",
+"name": "Share"
+},
+"FB-PH-MGCC-SHARE": {
+"club": "manilagolf",
+"name": "Proprietary share"
+},
+"FB-PH-ORCHARD-SHARE": {
+"club": "orchardph",
+"name": "Share"
+},
+"FB-PH-PDO-A": {
+"club": "pueblodeoro",
+"name": "Class A share (Filipino)"
+},
+"FB-PH-RIVIERA-SHARE": {
+"club": "riviera",
+"name": "Share"
+},
+"FB-PH-SHERWOOD-SHARE": {
+"club": "sherwood",
+"name": "Share"
+},
+"FB-PH-SOUTHWOODS-SHARE": {
+"club": "southwoods",
+"name": "Share"
+},
+"FB-PH-STAELENA-A": {
+"club": "staelena",
+"name": "Class A share"
+},
+"FB-PH-THIGC-SHARE": {
+"club": "tagaytayhighlands",
+"name": "Share"
+},
+"FB-PH-TMGC-SHARE": {
+"club": "midlands",
+"name": "Share"
+},
+"FB-PH-VALLEY-SHARE": {
+"club": "valleygolf",
+"name": "Proprietary share"
+},
+"FB-PH-WACK-SHARE": {
+"club": "wackwack",
+"name": "Proprietary share"
+},
+"FB-SG-CHANGI-FULL": {
+"club": "changi",
+"name": "Full golfing"
+},
+"FB-SG-KEPPEL-GOLF": {
+"club": "keppel",
+"name": "Full golfing"
+},
+"FB-SG-LAGUNA-FULL": {
+"club": "laguna",
+"name": "Full, all days"
+},
+"FB-SG-LAGUNA-WKDY": {
+"club": "laguna",
+"name": "Weekday"
+},
+"FB-SG-ORCHID-GOLD-L": {
+"club": "orchid",
+"name": "Individual golfing (gold)"
+},
+"FB-SG-SELETAR-ORD-F": {
+"club": "seletar",
+"name": "Ordinary, foreign"
+},
+"FB-SG-SELETAR-ORD-L": {
+"club": "seletar",
+"name": "Ordinary, local"
+},
+"FB-SG-SENTOSA-CORP-L": {
+"club": "sentosa",
+"name": "Corporate, two nominees"
+},
+"FB-SG-SENTOSA-ORD-F": {
+"club": "sentosa",
+"name": "Ordinary, foreign"
+},
+"FB-SG-SENTOSA-ORD-L": {
+"club": "sentosa",
+"name": "Ordinary, local"
+},
+"FB-SG-SICC-ORD-F": {
+"club": "sicc",
+"name": "Ordinary, foreign"
+},
+"FB-SG-SICC-ORD-L": {
+"club": "sicc",
+"name": "Ordinary, local"
+},
+"FB-SG-TMCC-ORD-L": {
+"club": "tmcc",
+"name": "Ordinary, local"
+},
+"FB-SG-WARREN-GOLF": {
+"club": "warren",
+"name": "Golfing"
+},
+"FB-SG-WARREN-SOC": {
+"club": "warren",
+"name": "Social"
+},
+"FB-TH-ALPINE-MEM": {
+"club": "alpine",
+"name": "Membership"
+},
+"FB-TH-BMGC-MEM": {
+"club": "blackmountain",
+"name": "Lifetime membership"
+},
+"FB-TH-NIKANTI-MEM": {
+"club": "nikanti",
+"name": "Membership"
+},
+"FB-TH-SIAMCC-MEM": {
+"club": "siamcc",
+"name": "Membership"
+},
+"FB-TH-TCC-MEM": {
+"club": "thaicc",
+"name": "Membership"
+},
+"FB-VN-KINGS-MEM": {
+"club": "kingsisland",
+"name": "Membership card"
+},
+"FB-VN-LTGC-MEM": {
+"club": "longthanh",
+"name": "Membership card"
+},
+"FB-VN-VGCC-MEM": {
+"club": "vgcc",
+"name": "Membership card"
+},
+"FB-VN-VINPEARL-LT": {
+"club": "vinpearlgolf",
+"name": "Long-term card"
+}
+},
+"clubs": {
+"alabang": {
+"country": "PH",
+"name": "Alabang Country Club",
+"short": "Alabang CC"
+},
+"alpine": {
+"country": "TH",
+"name": "Alpine Golf & Sports Club",
+"short": "Alpine"
+},
+"anvaya": {
+"country": "PH",
+"name": "Anvaya Cove Golf & Sports Club",
+"short": "Anvaya Cove"
+},
+"baguiocc": {
+"country": "PH",
+"name": "Baguio Country Club",
+"short": "Baguio CC"
+},
+"blackmountain": {
+"country": "TH",
+"name": "Black Mountain Golf Club",
+"short": "Black Mountain"
+},
+"bukitjalil": {
+"country": "MY",
+"name": "Bukit Jalil Golf & Country Resort",
+"short": "Bukit Jalil"
+},
+"canlubang": {
+"country": "PH",
+"name": "Canlubang Golf & Country Club",
+"short": "Canlubang"
+},
+"changi": {
+"country": "SG",
+"name": "Changi Golf Club",
+"short": "Changi"
+},
+"damaiindah": {
+"country": "ID",
+"name": "Damai Indah Golf",
+"short": "Damai Indah"
+},
+"glenmarie": {
+"country": "MY",
+"name": "Glenmarie Golf & Country Club",
+"short": "Glenmarie"
+},
+"horizonhills": {
+"country": "MY",
+"name": "Horizon Hills Golf & Country Club",
+"short": "Horizon Hills"
+},
+"keppel": {
+"country": "SG",
+"name": "Keppel Club",
+"short": "Keppel"
+},
+"kgsaas": {
+"country": "MY",
+"name": "Kelab Golf Sultan Abdul Aziz Shah",
+"short": "KGSAAS"
+},
+"kingsisland": {
+"country": "VN",
+"name": "BRG Kings Island Golf Resort",
+"short": "Kings Island"
+},
+"klgcc": {
+"country": "MY",
+"name": "Kuala Lumpur Golf & Country Club (TPC Kuala Lumpur)",
+"short": "KLGCC"
+},
+"kotapermai": {
+"country": "MY",
+"name": "Kota Permai Golf & Country Club",
+"short": "Kota Permai"
+},
+"krp": {
+"country": "MY",
+"name": "Kelab Rahman Putra Malaysia",
+"short": "KRPM"
+},
+"laguna": {
+"country": "SG",
+"name": "Laguna National Golf Resort Club",
+"short": "Laguna National"
+},
+"longthanh": {
+"country": "VN",
+"name": "Long Thanh Golf Club",
+"short": "Long Thanh"
+},
+"malarayat": {
+"country": "PH",
+"name": "Mt. Malarayat Golf & Country Club",
+"short": "Malarayat"
+},
+"manilagolf": {
+"country": "PH",
+"name": "Manila Golf & Country Club",
+"short": "Manila Golf"
+},
+"midlands": {
+"country": "PH",
+"name": "Tagaytay Midlands Golf Club",
+"short": "Midlands"
+},
+"mines": {
+"country": "MY",
+"name": "The Mines Resort & Golf Club",
+"short": "The Mines"
+},
+"nikanti": {
+"country": "TH",
+"name": "Nikanti Golf Club",
+"short": "Nikanti"
+},
+"orchardph": {
+"country": "PH",
+"name": "The Orchard Golf & Country Club",
+"short": "The Orchard"
+},
+"orchid": {
+"country": "SG",
+"name": "Orchid Country Club",
+"short": "Orchid"
+},
+"palmresort": {
+"country": "MY",
+"name": "Palm Resort Golf & Country Club",
+"short": "Palm Resort"
+},
+"ponderosa": {
+"country": "MY",
+"name": "Ponderosa Golf & Country Resort",
+"short": "Ponderosa"
+},
+"pondokindah": {
+"country": "ID",
+"name": "Pondok Indah Golf & Country Club",
+"short": "Pondok Indah"
+},
+"pueblodeoro": {
+"country": "PH",
+"name": "Pueblo de Oro Golf & Country Club",
+"short": "Pueblo de Oro"
+},
+"rancamaya": {
+"country": "ID",
+"name": "Rancamaya Golf & Country Club",
+"short": "Rancamaya"
+},
+"riviera": {
+"country": "PH",
+"name": "Riviera Golf Club",
+"short": "Riviera"
+},
+"royalejakarta": {
+"country": "ID",
+"name": "Royale Jakarta Golf Club",
+"short": "Royale Jakarta"
+},
+"saujana": {
+"country": "MY",
+"name": "Saujana Golf & Country Club",
+"short": "Saujana"
+},
+"seletar": {
+"country": "SG",
+"name": "Seletar Country Club",
+"short": "Seletar"
+},
+"sentosa": {
+"country": "SG",
+"name": "Sentosa Golf Club",
+"short": "Sentosa"
+},
+"sherwood": {
+"country": "PH",
+"name": "Sherwood Hills Golf Club",
+"short": "Sherwood Hills"
+},
+"siamcc": {
+"country": "TH",
+"name": "Siam Country Club",
+"short": "Siam CC"
+},
+"sicc": {
+"country": "SG",
+"name": "Singapore Island Country Club",
+"short": "SICC"
+},
+"southwoods": {
+"country": "PH",
+"name": "Manila Southwoods Golf & Country Club",
+"short": "Southwoods"
+},
+"staelena": {
+"country": "PH",
+"name": "Sta. Elena Golf & Country Club",
+"short": "Sta. Elena"
+},
+"tagaytayhighlands": {
+"country": "PH",
+"name": "Tagaytay Highlands International Golf Club",
+"short": "Tagaytay Highlands"
+},
+"thaicc": {
+"country": "TH",
+"name": "Thai Country Club",
+"short": "Thai CC"
+},
+"tiara": {
+"country": "MY",
+"name": "Tiara Melaka Golf & Country Club",
+"short": "Tiara Melaka"
+},
+"tmcc": {
+"country": "SG",
+"name": "Tanah Merah Country Club",
+"short": "Tanah Merah"
+},
+"tropicana": {
+"country": "MY",
+"name": "Tropicana Golf & Country Resort",
+"short": "Tropicana"
+},
+"valleygolf": {
+"country": "PH",
+"name": "Valley Golf & Country Club",
+"short": "Valley Golf"
+},
+"vgcc": {
+"country": "VN",
+"name": "Vietnam Golf & Country Club",
+"short": "VGCC"
+},
+"vinpearlgolf": {
+"country": "VN",
+"name": "Vinpearl Golf",
+"short": "Vinpearl Golf"
+},
+"wackwack": {
+"country": "PH",
+"name": "Wack Wack Golf & Country Club",
+"short": "Wack Wack"
+},
+"warren": {
+"country": "SG",
+"name": "Warren Golf & Country Club",
+"short": "Warren"
+}
+}
+}
