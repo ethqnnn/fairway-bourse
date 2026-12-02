@@ -16,6 +16,7 @@
 
       <div class="market-main">
         <h1>{{ club.name }}</h1>
+        <p class="answer-line">{{ summary }}</p>
         {% if club.classes | length > 1 %}
         <div class="chips" role="group" aria-label="{{ t('Membership type') }}">
           {% for k in club.classes %}<button class="chip" type="button" data-class="{{ k.uid }}" aria-pressed="{{ 'true' if k.uid == h.uid else 'false' }}">{{ cls_name(k) }}</button>{% endfor %}
@@ -164,7 +165,7 @@
     <div>
       <p class="lede" style="font-size:16px">{{ t("Every figure on this page comes from a named source with a date. Nothing is estimated by hand.") }}</p>
       {% for n in club.notes %}<p>{{ t(n.text) }} <span class="note-src">{{ src(n.source) }}</span></p>{% endfor %}
-      <p class="ledger-line">{{ t("Each figure is an entry in a record nobody can quietly edit.") }} {{ t("Latest fingerprint") }} <code>{{ market.chain_head[:24] }}</code>. <a href="{{ u('/method/') }}">{{ t("How the record works") }}</a></p>
+      <p class="ledger-line">{{ t("We never overwrite a figure: corrections are added next to the original, with their own date.") }} <a href="{{ u('/method/') }}">{{ t("How we check prices") }}</a></p>
     </div>
     <ul class="sources">
       {% for sid in club_sources %}{% set s = market.sources[sid] %}

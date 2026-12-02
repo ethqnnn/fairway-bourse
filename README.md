@@ -1,13 +1,13 @@
 # Fairway Bourse
 
-Weekly indicative prices for Singapore's transferable golf club memberships, with transfer fees, lease dates and a tamper-evident record of every figure.
+Weekly golf club membership prices for Southeast Asia, with transfer fees, lease dates and the source of every figure.
 
 ## What's in here
 
 | Path | What it does |
 |---|---|
 | `data/registry.json` | The register: clubs, courses, lease dates, membership classes with permanent IDs, fees, and every source |
-| `data/events.jsonl` | The record: every price, sale and transfer count, hash-chained |
+| `data/events.jsonl` | The record: every price, sale and transfer count, append-only |
 | `data/sources.json` | Switch each data source on or off |
 | `pipeline/` | Weekly collection, review rules, the ledger, valuation maths, rosette generator |
 | `build.py` | Builds the site into `dist/` (`--preview` builds a self-contained copy) |
@@ -94,20 +94,6 @@ The workflow commits `data/weekly_report.md`: what moved, what was held for revi
 
 - **Held for review:** open `data/review.jsonl`, delete anything wrong, then run `python pipeline/approve.py`.
 - **Fee page changed:** read the club's page and update `data/registry.json`.
-
-## The path to tokenized titles
-
-Built from day 1:
-- Every membership class has a permanent ID (`FB-SG-SICC-ORD-L`) that never changes.
-- Every figure is an append-only, hash-chained event. Changing history breaks the chain (`pipeline/ledger.py`).
-- Each build publishes the chain head and a Merkle root (a single fingerprint of the whole record) in `/data/ledger.json`.
-- Each class has a guilloché rosette generated from its ID, ready to be the token's face.
-- `supabase/schema.sql` has a `memberships` table with token columns, waiting.
-
-Next steps when trading starts:
-1. **Anchor the weekly Merkle root on Base.** One cheap transaction a week proves the record existed unaltered on that date.
-2. **Mint one token per membership traded through you**, holding the class ID and a hash of the membership number. Keep users' wallets invisible.
-3. **Only whole memberships.** Never sell fractions: fractions turn a membership into an investment product that needs a licence.
 
 ## Honest limits
 

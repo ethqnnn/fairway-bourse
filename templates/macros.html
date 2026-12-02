@@ -32,6 +32,80 @@
 </div>
 {% endmacro %}
 
+{% macro explorer(clubs, limit=0, country=none) %}{% set rows = clubs | selectattr('has_page') | list %}
+<div class="explorer" data-explorer data-limit="{{ limit }}"{% if country %} data-fixed="{{ country.code | lower }}"{% endif %}>
+  <div class="ex-bar">
+    <label class="ex-search">
+      <span class="sr-only">{{ t("Search clubs") }}</span>
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <input type="search" data-ex-q placeholder="{{ t('Search a club or city') }}" autocomplete="off" enterkeyhint="search">
+    </label>
+    {% if not country %}
+    <div class="ex-chips" role="group" aria-label="{{ t('Country') }}">
+      <button type="button" data-ex-country="" aria-pressed="true">{{ t("All") }} <span>{{ rows | length }}</span></button>
+      {% for k in market.countries %}{% set n = rows | selectattr('country', 'equalto', k.code) | list | length %}{% if n %}<button type="button" data-ex-country="{{ k.code | lower }}" aria-pressed="false">{{ country_name(k.code) }} <span>{{ n }}</span></button>{% endif %}{% endfor %}
+    </div>
+    {% endif %}
+    <details class="ex-more" data-ex-more open>
+    <summary>{{ t("Filters and sort") }} <span data-ex-active></span></summary>
+    <div class="ex-selects">
+      <label><span>{{ t("Budget") }}</span>
+        <select data-ex-budget>
+          <option value="">{{ t("Any budget") }}</option>
+          <option value="0-20000">{{ t("Under {price}", price=sgd(20000)) }}</option>
+          <option value="20000-100000">{{ t("{lo} to {hi}", lo=sgd(20000), hi=sgd(100000)) }}</option>
+          <option value="100000-500000">{{ t("{lo} to {hi}", lo=sgd(100000), hi=sgd(500000)) }}</option>
+          <option value="500000-999999999">{{ t("Over {price}", price=sgd(500000)) }}</option>
+        </select>
+      </label>
+      <label><span>{{ t("Membership") }}</span>
+        <select data-ex-type>
+          <option value="">{{ t("Any type") }}</option>
+          <option value="individual">{{ t("Individual") }}</option>
+          <option value="family">{{ t("Family") }}</option>
+          <option value="corporate">{{ t("Corporate") }}</option>
+          <option value="share">{{ t("Club share") }}</option>
+        </select>
+      </label>
+      <label><span>{{ t("Sort by") }}</span>
+        <select data-ex-sort>
+          <option value="featured">{{ t("Live prices first") }}</option>
+          <option value="high">{{ t("Highest price") }}</option>
+          <option value="low">{{ t("Lowest price") }}</option>
+          <option value="listings">{{ t("Most listings") }}</option>
+          <option value="name">{{ t("Name") }}</option>
+          {% if not country or country.code == 'SG' %}<option value="lease">{{ t("Most lease left") }}</option>{% endif %}
+        </select>
+      </label>
+      <label class="ex-check"><input type="checkbox" data-ex-live> <span>{{ t("Live prices only") }}</span></label>
+    </div>
+    </details>
+  </div>
+  <div class="ex-meta">
+    <p class="ex-count" data-ex-count aria-live="polite">{{ t("Showing {total} clubs", total=rows | length) }}</p>
+    <p class="ex-legend"><span class="kind kind-live" title="{{ t('The middle of this week\'s asking prices and broker prices') }}">{{ t("Indicative: this week's market") }}</span><span class="kind kind-ref" title="{{ t('The latest price a broker, the press or the club published') }}">{{ t("Last reported: no live listing") }}</span> <a href="{{ u('/method/') }}">{{ t("What these mean") }}</a></p>
+  </div>
+  <div class="board board-ex" role="table" aria-label="{{ t('Golf club membership prices') }}">
+    <div class="board-head" role="row">
+      <span role="columnheader">{{ t("Club and membership") }}</span>
+      <span role="columnheader">{{ t("Price") }}</span>
+      <span role="columnheader">{{ t("Range") }}</span>
+      <span role="columnheader">{{ t("Lease or location") }}</span>
+    </div>
+    {% for c in rows %}{% set h = c.headline %}{% set r = c.reference %}{% set k = h or r or c.classes[0] %}{% set d = ex(c) %}
+    <a class="board-row" role="row" href="{{ u('/clubs/' ~ c.id ~ '/') }}" style="--club:{{ c.ink }}" data-country="{{ d.country }}" data-v="{{ d.v }}" data-live="{{ d.live }}" data-types="{{ d.types }}" data-n="{{ d.n }}" data-years="{{ d.years }}" data-name="{{ d.name }}" data-q="{{ d.q }}">
+      <span role="cell" class="b-club">{{ rosettes_small[c.id] | safe }}<span><strong>{{ c.name }}</strong><small>{% if not country %}{{ country_name(c.country) }}{{ t(", ") }}{% endif %}{{ cls_name(k) }}</small></span></span>
+      <span role="cell" class="b-price">{% if h %}<span class="fig">{{ money(h.indicative, c.currency, True) }}</span><span class="kind kind-live">{{ t("Indicative") }}</span>{% elif r %}<span class="fig fig-ref">{{ money(r.reference.price, c.currency, True) }}</span><span class="kind kind-ref">{{ t("Last reported") }}</span>{% else %}<span class="nil">{{ t("No recent listing") }}</span>{% endif %}</span>
+      <span role="cell" class="b-range">{% if h %}{% if h.low != h.high %}{{ t("{lo} to {hi}", lo=cash(h.low, c.currency), hi=cash(h.high, c.currency)) }}{% else %}{{ cash(h.indicative, c.currency) }}{% endif %}<small>{{ basis_short(h) }}{% if h.per_year %}{{ t(", ") }}{{ t("{price} per lease year", price=cash(h.per_year, c.currency)) }}{% endif %}</small>{% elif r %}{{ t("Reported {month}", month=fmt_month(r.reference.posted)) }}<small>{{ market.sources[r.reference.source_id].publisher.split(' (')[0] }}</small>{% else %}{% set ls = c.classes[0].last_seen %}{% if ls %}{{ t("Last {price}, {month}", price=cash(ls.price, c.currency), month=fmt_month(ls.posted)) }}{% endif %}{% endif %}</span>
+      <span role="cell" class="b-lease">{% if c.has_lease %}{{ lease_pill(c) }}{% else %}<span class="pill pill-quiet pill-place">{{ c.city }}</span>{% endif %}</span>
+    </a>
+    {% endfor %}
+  </div>
+  <div class="ex-empty" data-ex-empty hidden><p>{{ t("No clubs match these filters.") }}</p><button type="button" class="btn btn-quiet" data-ex-reset>{{ t("Clear filters") }}</button></div>
+  {% if limit %}<div class="ex-foot"><button type="button" class="btn btn-quiet" data-ex-all hidden></button></div>{% endif %}
+</div>
+{% endmacro %}
+
 {% macro runway(clubs, as_of) %}
 {% set start = 2026 %}{% set end = 2041 %}
 <figure class="runway" aria-labelledby="runway-cap">

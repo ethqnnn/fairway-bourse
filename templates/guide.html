@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block main %}
+<section class="page-head">
+  <div class="wrap narrow">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="{{ u('/') }}">{{ t("Register") }}</a> / {% if page.kind == 'guide' %}<a href="{{ u('/guides/', 'en') }}">Guides</a> / <span>{{ page.h1 }}</span>{% else %}<span>Guides</span>{% endif %}</nav>
+    <h1>{{ page.h1 }}</h1>
+    <p class="lede">{{ page.lede }}</p>
+    {% if page.kind == 'guide' %}
+    <div class="guide-answer">
+      <p class="guide-answer-label">The short answer</p>
+      <p>{{ guide.answer }}</p>
+      <p class="guide-meta">Updated {{ fmt_date(market.as_of) }} from this week's prices. Every figure links to its source.</p>
+    </div>
+    {% endif %}
+  </div>
+</section>
+
+{% if page.kind == 'index' %}
+<section class="band"><div class="wrap narrow">
+  <ul class="guide-list">
+    {% for g in cards %}
+    <li><a href="{{ u('/guides/' ~ g.slug ~ '/', 'en') }}"><strong>{{ g.title }}</strong><span>{{ g.answer }}</span></a></li>
+    {% endfor %}
+  </ul>
+</div></section>
+{% else %}
+<article class="band"><div class="wrap narrow prose guide">
+  {% for s in guide.sections %}
+  <h2>{{ s.h }}</h2>
+  {% for p in s.body or [] %}<p>{{ p | safe }}</p>{% endfor %}
+  {% if s.table %}
+  <div class="guide-table"><table class="tbl stack">
+    <thead><tr>{% for h in s.table.head %}<th scope="col">{{ h }}</th>{% endfor %}</tr></thead>
+    <tbody>{% for r in s.table.rows %}<tr>{% for v in r %}<td data-l="{{ s.table.head[loop.index0] }}">{{ v | safe }}</td>{% endfor %}</tr>{% endfor %}</tbody>
+  </table></div>
+  {% endif %}
+  {% for p in s.after or [] %}<p>{{ p | safe }}</p>{% endfor %}
+  {% if s.steps %}<ol class="guide-steps">{% for st in s.steps %}<li>{{ st | safe }}</li>{% endfor %}</ol>{% endif %}
+  {% endfor %}
+
+  <h2>Questions</h2>
+  {% for q in guide.faqs %}<details class="faq"{% if loop.first %} open{% endif %}><summary>{{ q.q }}</summary><p>{{ q.a }}</p></details>{% endfor %}
+
+  <div class="guide-related">
+    <p>Keep going</p>
+    <ul>{% for p, label in guide.related %}<li><a href="{{ p }}">{{ label }}</a></li>{% endfor %}
+    {% for sl, title in guides if sl != slug %}<li><a href="{{ u('/guides/' ~ sl ~ '/', 'en') }}">{{ title }}</a></li>{% endfor %}</ul>
+  </div>
+  <p class="fineprint">A guide, not financial or legal advice. Clubs approve every transfer and set their own fees; confirm the details with the club before you pay.</p>
+</div></article>
+{% endif %}
+{% endblock %}

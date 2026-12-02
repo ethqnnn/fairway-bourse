@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% from "macros.html" import board, runway, value_tool, sgd, src, money with context %}
+{% from "macros.html" import board, explorer, runway, value_tool, sgd, src, money with context %}
 {% block main %}
 <section class="mast">
   <div class="mast-inner">
@@ -13,16 +13,10 @@
     <div class="cert">
       <div class="cert-head">
         <p class="cert-title">{{ t("Register of transferable memberships") }}</p>
-        <p class="cert-meta">{{ t("By country, highest price first") }}</p>
+        <p class="cert-meta">{{ t("Filter by country, budget or type") }}</p>
         <div class="cert-seal">{{ seal | safe }}</div>
       </div>
-      {% for k in open_markets %}{% set cc = market.clubs | selectattr('country', 'equalto', k.code) | selectattr('has_page') | selectattr('sort_value') | list %}
-      <div class="board-country" id="m-{{ k.slug }}">
-        <h2 class="board-country-name">{{ country_name(k.code) }} <span>{{ k.currency }}</span></h2>
-        <a href="{{ u('/markets/' ~ k.slug ~ '/') }}">{{ t("All {country} prices", country=country_name(k.code)) }}</a>
-      </div>
-      {{ board(cc, k.code) }}
-      {% endfor %}
+      {{ explorer(market.clubs, 8) }}
       <div class="board-thin">
         <p>{{ t("Thailand, Indonesia and Vietnam: clubs mostly sell memberships themselves and resale prices are rarely published. We watch the main clubs and add prices as they are reported.") }}</p>
         <p class="board-thin-links">{% for k in thin_markets %}<a href="{{ u('/markets/' ~ k.slug ~ '/') }}">{{ country_name(k.code) }}</a>{% endfor %}</p>

@@ -1,11 +1,12 @@
 {% extends "base.html" %}
-{% from "macros.html" import board, track_form, src with context %}
+{% from "macros.html" import board, explorer, track_form, src with context %}
 {% block main %}
 <section class="page-head">
   <div class="wrap">
     <nav class="crumbs" aria-label="{{ t('Breadcrumb') }}"><a href="{{ u('/') }}">{{ t("Register") }}</a> / <a href="{{ u('/markets/') }}">{{ t("Countries") }}</a> / <span>{{ country_name(country.code) }}</span></nav>
     <h1>{{ page.h1 }}</h1>
     <p class="lede">{{ page.lede }}</p>
+    <p class="answer-line">{{ summary }}</p>
     <dl class="stats country-stats">
       <div><dt>{{ t("Clubs with prices") }}</dt><dd>{{ priced_clubs | selectattr('sort_value') | list | length }}</dd></div>
       <div><dt>{{ t("Live listings") }}</dt><dd>{{ country.ask_count }}</dd></div>
@@ -19,11 +20,7 @@
 <section class="band band-tight">
   <div class="wrap">
     <div class="cert cert-country">
-      <div class="cert-head">
-        <p class="cert-title">{{ t("Register of transferable memberships") }}</p>
-        <p class="cert-meta">{{ t("Highest price first") }}</p>
-      </div>
-      {{ board(priced_clubs, country.code) }}
+      {{ explorer(priced_clubs, 0, country) }}
       <div class="cert-foot"><span>{% if country.code == 'SG' %}{{ t("Indicative prices are what sellers and brokers ask, not what buyers paid.") }}{% else %}{{ t("Where a club has no live listing, the figure is its last reported price, labelled with who reported it and when.") }}{% endif %}</span><a href="{{ u('/method/') }}">{{ t("How we measure") }}</a></div>
     </div>
   </div>

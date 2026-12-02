@@ -386,6 +386,88 @@
   }
 }
 
+// club finder: filter, sort and search the price register without reloading
+{
+  const T = window.fbT || (x => x);
+  document.querySelectorAll('[data-explorer]').forEach(ex => {
+    const rows = [...ex.querySelectorAll('.board-ex .board-row')];
+    if (!rows.length) return;
+    const body = rows[0].parentElement;
+    const limit = Number(ex.dataset.limit) || 0;
+    const fixed = ex.dataset.fixed || '';
+    const $ = sel => ex.querySelector(sel);
+    const q = $('[data-ex-q]'), budget = $('[data-ex-budget]'), type = $('[data-ex-type]'), sort = $('[data-ex-sort]'), live = $('[data-ex-live]');
+    const chips = [...ex.querySelectorAll('[data-ex-country]')];
+    const count = $('[data-ex-count]'), empty = $('[data-ex-empty]'), all = $('[data-ex-all]');
+    let country = '', expanded = !limit;
+    const ORDER = {
+      featured: (a, b) => b.dataset.live - a.dataset.live || b.dataset.v - a.dataset.v,
+      high: (a, b) => b.dataset.v - a.dataset.v,
+      low: (a, b) => (Number(a.dataset.v) || Infinity) - (Number(b.dataset.v) || Infinity),
+      listings: (a, b) => b.dataset.n - a.dataset.n || b.dataset.v - a.dataset.v,
+      name: (a, b) => a.dataset.name.localeCompare(b.dataset.name),
+      lease: (a, b) => b.dataset.years - a.dataset.years || b.dataset.v - a.dataset.v,
+    };
+    // filters are kept in the address so a filtered view can be shared or bookmarked
+    const params = new URLSearchParams(location.search);
+    const setIf = (el, v) => { if (el && v != null && [...(el.options || [])].some(o => o.value === v)) el.value = v; };
+    if (!fixed && params.get('country')) country = params.get('country');
+    setIf(budget, params.get('budget')); setIf(type, params.get('type')); setIf(sort, params.get('sort'));
+    if (live && params.get('live') === '1') live.checked = true;
+    if (q && params.get('q')) q.value = params.get('q');
+    const filtering = () => !!(country || (q && q.value.trim()) || (budget && budget.value) || (type && type.value) || (live && live.checked));
+    function apply(save) {
+      const term = q ? q.value.trim().toLowerCase() : '';
+      const [lo, hi] = budget && budget.value ? budget.value.split('-').map(Number) : [0, Infinity];
+      const list = rows.filter(r =>
+        (!country || r.dataset.country === country) &&
+        (!term || r.dataset.q.includes(term)) &&
+        (!type || !type.value || r.dataset.types.split(' ').includes(type.value)) &&
+        (!live || !live.checked || r.dataset.live === '1') &&
+        (!budget || !budget.value || (Number(r.dataset.v) >= lo && Number(r.dataset.v) < hi)));
+      list.sort(ORDER[sort ? sort.value : 'featured'] || ORDER.featured);
+      const shown = expanded ? list : list.slice(0, limit);
+      rows.forEach(r => { r.hidden = true; });
+      list.forEach(r => body.appendChild(r));
+      shown.forEach(r => { r.hidden = false; });
+      chips.forEach(c => {
+        c.setAttribute('aria-pressed', String(c.dataset.exCountry === country));
+        if (c.dataset.exCountry === country && c.parentElement.scrollWidth > c.parentElement.clientWidth) c.parentElement.scrollLeft = c.offsetLeft - c.parentElement.offsetLeft - 8;
+      });
+      count.textContent = shown.length < list.length ? T('Showing {shown} of {total} clubs', { shown: shown.length, total: list.length })
+        : list.length === 1 ? T('Showing {total} club', { total: 1 }) : T('Showing {total} clubs', { total: list.length });
+      empty.hidden = list.length > 0;
+      if (all) { all.hidden = shown.length >= list.length; all.textContent = T('Show all {count} clubs', { count: list.length }); }
+      if (save && !fixed) {
+        const p = new URLSearchParams(location.search);
+        const put = (k, v) => (v ? p.set(k, v) : p.delete(k));
+        put('country', country); put('q', q && q.value.trim()); put('budget', budget && budget.value);
+        put('type', type && type.value); put('sort', sort && sort.value !== 'featured' ? sort.value : ''); put('live', live && live.checked ? '1' : '');
+        const qs = p.toString();
+        history.replaceState(null, '', location.pathname + (qs ? '?' + qs : '') + location.hash);
+      }
+    }
+    chips.forEach(c => c.addEventListener('click', () => { country = c.dataset.exCountry; apply(true); }));
+    [budget, type, sort, live].forEach(el => el && el.addEventListener('change', () => apply(true)));
+    let timer;
+    if (q) q.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(() => apply(true), 120); });
+    if (all) all.addEventListener('click', () => { expanded = true; apply(false); });
+    $('[data-ex-reset]').addEventListener('click', () => {
+      country = ''; if (q) q.value = ''; if (budget) budget.value = ''; if (type) type.value = ''; if (live) live.checked = false; if (sort) sort.value = 'featured';
+      apply(true);
+    });
+    if (filtering() && limit) expanded = true;
+    // on phones the extra filters fold away until asked for
+    const more = $('[data-ex-more]');
+    if (more && matchMedia('(max-width:720px)').matches) more.open = false;
+    const badge = $('[data-ex-active]');
+    const extra = () => [budget && budget.value, type && type.value, live && live.checked, sort && sort.value !== 'featured'].filter(Boolean).length;
+    [budget, type, sort, live].forEach(el => el && el.addEventListener('change', () => { if (badge) badge.textContent = extra() ? String(extra()) : ''; }));
+    if (badge) badge.textContent = extra() ? String(extra()) : '';
+    apply(false);
+  });
+}
+
 // site assistant: answers from the site's own data via /api/chat
 {
   const T = window.fbT || (x => x);

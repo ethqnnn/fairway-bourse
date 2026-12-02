@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% from "macros.html" import board, runway, value_tool, track_form, sgd, src, money with context %}
+{% from "macros.html" import board, explorer, runway, value_tool, track_form, sgd, src, money with context %}
 {% block main %}
 <section class="page-head">
   <div class="wrap">
@@ -24,12 +24,7 @@
 
 {% elif page.kind == 'clubs' %}
 <section class="band"><div class="wrap">
-  {% for k in market.countries if k.tier != 'thin' %}{% set cc = market.clubs | selectattr('country', 'equalto', k.code) | selectattr('has_page') | list %}
-  <div class="cert cert-country">
-    <div class="board-country"><h2 class="board-country-name">{{ country_name(k.code) }} <span>{{ k.currency }}</span></h2><a href="{{ u('/markets/' ~ k.slug ~ '/') }}">{{ t("How the {country} market works", country=country_name(k.code)) }}</a></div>
-    {{ board(cc, k.code) }}
-  </div>
-  {% endfor %}
+  <div class="cert">{{ explorer(market.clubs) }}</div>
   <p class="fineprint">{{ t("Watched, with no price yet: clubs in Thailand, Indonesia and Vietnam, and Malaysian and Philippine clubs that have not had a listing or report. They appear here as soon as one comes in.") }} <a href="{{ u('/markets/') }}">{{ t("All countries") }}</a></p>
   <p class="fineprint">{{ t("Not listed yet: National Service Resort & Country Club and Sembawang Country Club, whose memberships are not openly traded, and social clubs without golf. Ask us to add a club through the contact page.") }}</p>
 </div></section>
@@ -86,9 +81,9 @@
   <p>{{ t("Each membership is bought and sold in its own country's currency, and the record keeps every price that way: S$ in Singapore, RM in Malaysia, pesos in the Philippines. If you choose one currency for the whole site, prices are converted at the exchange rates we collect each week, so a converted figure can move even when the local price does not. A listing advertised in another currency, such as a Johor club priced in S$, is converted into the club's currency when it is recorded and keeps its original price.") }}</p>
   <h2>{{ t("Checks before anything is published") }}</h2>
   <p>{{ t("If a new figure would move a membership's indicative price by more than 20% in a week, or is far from the current price (below 60% or above 150% of it), it is held for review instead of going live. Duplicate listings are counted once.") }}</p>
-  <h2>{{ t("A record nobody can quietly edit") }}</h2>
-  <p>{{ t("Every price, fee and transfer count is an entry in an append-only record. Each entry carries a fingerprint (a SHA-256 hash) that covers its contents and the entry before it, so changing any past figure breaks every fingerprint after it. Each week we publish the latest fingerprint and a combined fingerprint of the whole record. That is the foundation for digital ownership titles later.") }}</p>
-  <p>{{ t("This week: {count} entries, latest fingerprint", count=market.event_count) }} <code>{{ market.chain_head }}</code>, {{ t("combined") }} <code>{{ market.merkle_root }}</code>.</p>
+  <h2>{{ t("We never rewrite history") }}</h2>
+  <p>{{ t("Once a price is recorded it stays, with its date and source. If something was wrong, the correction is added next to it rather than replacing it, so you can always see what changed and when. The full history is free to download.") }}</p>
+  <p>{{ t("This week the record holds {count} prices, sales and reports.", count=market.event_count) }} <a href="{{ u('/data/') }}">{{ t("Download the data") }}</a></p>
   <h2>{{ t("What this is not") }}</h2>
   <p>{{ t("The index is a guide to the market, not a valuation for lending, tax or probate, and not an offer to buy or sell. Clubs approve every transfer and set their own fees.") }}</p>
 </div></section>
@@ -156,7 +151,7 @@
   <ul>
     <li><a href="{{ u('/data/market.json') }}">market.json</a>: {{ t("indicative prices, ranges, fees and leases for every club and membership type.") }}</li>
     <li><a href="{{ u('/data/listings.csv') }}">listings.csv</a>: {{ t("every listing we've recorded, with date and source.") }}</li>
-    <li><a href="{{ u('/data/ledger.json') }}">ledger.json</a>: {{ t("the full hash-chained record and this week's combined fingerprint.") }}</li>
+    <li><a href="{{ u('/data/history.json') }}">history.json</a>: {{ t("every price, sale and report we have recorded, each with its date and source.") }}</li>
   </ul>
   <h2>{{ t("Licence") }}</h2>
   <p>{{ tm("Free to use under {licence}. Credit \"{name}\" with a link.", licence=('<a href="' ~ site.data_licence_url ~ '" rel="license">' ~ site.data_licence ~ '</a>') | safe, name=site.name) }}</p>

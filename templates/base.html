@@ -20,7 +20,12 @@
 <meta property="og:description" content="{{ page.description }}">
 <meta property="og:url" content="{{ site.url }}{{ page.path }}">
 <meta property="og:locale" content="{{ I.info.og }}">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="{{ site.url }}/static/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Fairway Bourse: golf membership prices across Southeast Asia">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="{{ site.url }}/static/og.png">
 <meta name="twitter:title" content="{{ page.title }}">
 <meta name="twitter:description" content="{{ page.description }}">
 <meta name="dcterms.modified" content="{{ market.as_of }}">
@@ -72,7 +77,7 @@
     <div>
       <p class="foot-name">{{ site.name }}</p>
       <p>{{ t("Golf membership prices across Southeast Asia, checked every week.") }} {{ t("Indicative prices are what sellers and brokers ask, unless marked as sold. They are a guide, not an offer or a valuation for lending.") }}</p>
-      <p class="foot-ledger">{{ t("The record holds {count} entries.", count=market.event_count) }} {{ t("Latest fingerprint") }} <code>{{ market.chain_head[:16] }}</code>. <a href="{{ u('/data/') }}">{{ t("Open data and ledger") }}</a></p>
+      <p class="foot-ledger">{{ t("The record holds {count} prices, each with its source and date.", count=market.event_count) }} <a href="{{ u('/data/') }}">{{ t("Open data") }}</a></p>
     </div>
     <div>
       <p class="foot-h">{{ t("Countries") }}</p>
@@ -84,6 +89,7 @@
         <li><a href="{{ u('/value/') }}">{{ t("Value a membership") }}</a></li>
         <li><a href="{{ u('/report-a-sale/') }}">{{ t("Report a sale price") }}</a></li>
         <li><a href="{{ u('/brokers/') }}">{{ t("For brokers") }}</a></li>
+        <li><a href="{{ u('/guides/', 'en') }}">{{ t("Guides") }}</a></li>
         <li><a href="{{ u('/leases/') }}">{{ t("Golf lease expiry dates") }}</a></li>
         <li><a href="{{ u('/method/') }}">{{ t("How we measure") }}</a></li>
         <li><a href="{{ u('/data/') }}">{{ t("Open data") }}</a></li>
@@ -125,7 +131,7 @@
   <a href="{{ u('/clubs/') }}"{% if page.section == 'clubs' %} aria-current="page"{% endif %}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 20V4l10 4-10 4" stroke-linejoin="round" stroke-linecap="round"/><path d="M4 20h10" stroke-linecap="round"/></svg><span>{{ t("Clubs") }}</span></a>
   <a href="{{ u('/value/') }}"{% if page.section == 'value' %} aria-current="page"{% endif %}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="5" y="3.5" width="14" height="17" rx="2.5"/><path d="M8.5 7.5h7M8.5 12h1.5M14 12h1.5M8.5 16h1.5M14 16h1.5" stroke-linecap="round"/></svg><span>{{ t("Value") }}</span></a>
   <button type="button" data-open-chat><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 5.5h16v10H10l-4.5 3.5v-3.5H4z" stroke-linejoin="round"/></svg><span>{{ t("Ask") }}</span></button>
-  <button type="button" data-open-more aria-controls="more-sheet" aria-expanded="false"{% if page.section in ['markets', 'leases', 'method', 'report', 'brokers', 'data', 'contact'] %} data-current{% endif %}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="6" cy="12" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="18" cy="12" r="1.3" fill="currentColor"/></svg><span>{{ t("More") }}</span></button>
+  <button type="button" data-open-more aria-controls="more-sheet" aria-expanded="false"{% if page.section in ['markets', 'guides', 'leases', 'method', 'report', 'brokers', 'data', 'contact'] %} data-current{% endif %}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="6" cy="12" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="18" cy="12" r="1.3" fill="currentColor"/></svg><span>{{ t("More") }}</span></button>
 </nav>
 <div class="sheet-backdrop" data-sheet-backdrop hidden></div>
 <section class="sheet" id="more-sheet" role="dialog" aria-modal="true" aria-label="{{ t('More') }}" hidden>
@@ -133,6 +139,7 @@
   <ul class="sheet-links">
     <li><a href="{{ u('/markets/') }}"{% if page.section == 'markets' %} aria-current="page"{% endif %}>{{ t("Countries") }}</a></li>
     <li><a href="{{ u('/leases/') }}"{% if page.section == 'leases' %} aria-current="page"{% endif %}>{{ t("Singapore lease expiry") }}</a></li>
+    <li><a href="{{ u('/guides/', 'en') }}"{% if page.section == 'guides' %} aria-current="page"{% endif %}>{{ t("Guides") }}</a></li>
     <li><a href="{{ u('/method/') }}"{% if page.section == 'method' %} aria-current="page"{% endif %}>{{ t("How we measure") }}</a></li>
     <li><a href="{{ u('/report-a-sale/') }}"{% if page.section == 'report' %} aria-current="page"{% endif %}>{{ t("Report a sale") }}</a></li>
     <li><a href="{{ u('/brokers/') }}"{% if page.section == 'brokers' %} aria-current="page"{% endif %}>{{ t("For brokers") }}</a></li>
