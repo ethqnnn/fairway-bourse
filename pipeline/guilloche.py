@@ -67,7 +67,7 @@ def wave_band_data_uri(ink: str, opacity: float = 0.5, width: int = 480, height:
     for i in range(lines):
         phase = i * math.pi / lines
         pts = []
-        for x in range(0, width + 1, 6):
+        for x in range(-12, width + 13, 6):
             t = x / width * 2 * math.pi
             y = height / 2 + (height * 0.36) * math.sin(2 * t + phase) * math.cos(t - phase / 2)
             pts.append(f"{x} {y:.1f}")

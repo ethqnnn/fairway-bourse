@@ -2,9 +2,15 @@
 {% from "macros.html" import sgd, money, src, track_form, lease_pill with context %}
 {% block main %}
 {% set h = club.headline or club.reference or club.classes[0] %}{% set cur = club.currency %}{% set ref = h.reference if not h.indicative else none %}
-<section class="band band-tight">
+<section class="page-head page-head-club">
   <div class="wrap">
     <nav class="crumbs" aria-label="{{ t('Breadcrumb') }}"><a href="{{ u('/') }}">{{ t("Register") }}</a> / <a href="{{ u('/markets/' ~ country.slug ~ '/') }}">{{ country_name(club.country) }}</a> / <span>{{ club.short }}</span></nav>
+    <h1>{{ club.name }}</h1>
+    <p class="answer-line">{{ summary }}</p>
+  </div>
+</section>
+<section class="band band-tight">
+  <div class="wrap">
     <div class="market">
       <div class="cert title-cert">
         <p class="cert-kicker">{{ t("{name} register", name=site.name) }}</p>
@@ -15,8 +21,6 @@
       </div>
 
       <div class="market-main">
-        <h1>{{ club.name }}</h1>
-        <p class="answer-line">{{ summary }}</p>
         {% if club.classes | length > 1 %}
         <div class="chips" role="group" aria-label="{{ t('Membership type') }}">
           {% for k in club.classes %}<button class="chip" type="button" data-class="{{ k.uid }}" aria-pressed="{{ 'true' if k.uid == h.uid else 'false' }}">{{ cls_name(k) }}</button>{% endfor %}

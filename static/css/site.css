@@ -122,7 +122,7 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.85em;ove
 .nav nav .nav-cta:hover{color:var(--paper);opacity:.88}
 
 /* masthead */
-.mast{background:var(--mast) url("__WAVE_URI__") center/520px 150px repeat;color:var(--on-mast);padding:clamp(44px,7vw,96px) max(5vw,18px) clamp(48px,7vw,96px)}
+.mast{background:var(--mast) url("__WAVE_URI__") center/480px 140px repeat;color:var(--on-mast);padding:clamp(44px,7vw,96px) max(5vw,18px) clamp(48px,7vw,96px)}
 .mast-inner{max-width:1200px;margin:0 auto}
 .mast-title{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 48px;align-items:end;margin-bottom:clamp(28px,4vw,48px)}
 .mast-title h1{max-width:15ch;margin:0;font-weight:500}
@@ -347,7 +347,12 @@ fieldset{border:0;padding:0;margin:16px 0 0;min-width:0}
 .faq p{color:var(--muted);margin-bottom:22px}
 
 /* page heads, prose */
-.page-head{padding:clamp(44px,6vw,88px) max(5vw,18px) 0}
+.page-head{background:var(--mast) url("__WAVE_URI__") center/480px 140px repeat;color:var(--on-mast);padding:clamp(44px,6vw,88px) max(5vw,18px) clamp(36px,5vw,64px);
+  --ink:var(--on-mast);--muted:color-mix(in oklab,var(--on-mast) 80%,transparent);--faint:color-mix(in oklab,var(--on-mast) 62%,transparent);
+  --rule:color-mix(in oklab,var(--on-mast) 22%,transparent);--rule-strong:color-mix(in oklab,var(--on-mast) 38%,transparent);--bond:var(--on-mast);--seal:#F4A08C}
+.page-head a{color:inherit}
+.page-head h1{color:var(--on-mast)}
+.page-head-club h1{max-width:24ch}
 .page-head h1{max-width:18ch}
 .prose h2{margin-top:1.6em;font-size:22px}
 .prose h2:first-child{margin-top:0}
@@ -562,7 +567,7 @@ fieldset{border:0;padding:0;margin:16px 0 0;min-width:0}
   .tool{border-radius:16px}
   .fx-note{padding-block:8px}
   .fx-note p{font-size:12.5px}
-  .page-head{padding-top:28px}
+  .page-head{padding-top:28px;padding-bottom:30px}
   .page-head h1{font-size:clamp(32px,9vw,42px)}
   .lede{font-size:16px}
 }
@@ -632,7 +637,7 @@ fieldset{border:0;padding:0;margin:16px 0 0;min-width:0}
 .page-head .answer-line{font-size:16px;color:var(--ink)}
 
 /* guides */
-.guide-answer{margin-top:22px;padding:18px 20px;border-left:3px solid var(--bond);background:color-mix(in oklab,var(--bond) 6%,transparent);border-radius:0 10px 10px 0}
+.guide-answer{margin-top:22px;padding:18px 20px;border-left:3px solid var(--bond);background:color-mix(in oklab,var(--bond) 9%,transparent);border-radius:0 10px 10px 0}
 .guide-answer p{margin:0;font-size:17px;line-height:1.55}
 .guide-answer .guide-answer-label{font:600 13px var(--sans);color:var(--bond);margin-bottom:6px}
 .guide-answer .guide-meta{margin-top:10px;font-size:13px;color:var(--muted)}
