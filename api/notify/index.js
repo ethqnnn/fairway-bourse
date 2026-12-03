@@ -7,12 +7,13 @@
 
 const { confirmation } = require('./_confirm');
 
+const { fromOurSite, isJson, clientIp, limiter, readBody, send } = require('../_guard');
+
 const FROM = process.env.ALERT_FROM || 'Fairway Bourse <alerts@fairwaybourse.com>';
-const ALLOWED_HOSTS = ['fairwaybourse.com', 'www.fairwaybourse.com', 'fairway-bourse.vercel.app', 'localhost'];
-const LIMIT = 8;                 // alerts per visitor per window, per server instance
-const WINDOW_MS = 10 * 60 * 1000;
-const hits = new Map();
+const limited = limiter({ perIp: 6, total: 120, windowMs: 10 * 60 * 1000 });
+const confirmLimited = limiter({ perIp: 3, total: 40, windowMs: 60 * 60 * 1000 });
 const confirmed = new Map(); // email -> time of the last confirmation, so the forms can't be used to flood someone's inbox
+const CONFIRM_GAP_MS = 24 * 60 * 60 * 1000;
 
 const TO = {
   support: 'support@fairwaybourse.com',
@@ -47,38 +48,9 @@ function clean(v, max) {
   return String(v).replace(/[\r\n]+/g, ' ').trim().slice(0, max);
 }
 
-function allowedOrigin(req) {
-  const o = req.headers.origin || req.headers.referer || '';
-  if (!o) return true;
-  try {
-    const host = new URL(o).hostname;
-    return ALLOWED_HOSTS.includes(host) || (host.startsWith('fairway-bourse') && host.endsWith('.vercel.app'));
-  } catch { return false; }
-}
 
-function limited(ip) {
-  const now = Date.now();
-  const list = (hits.get(ip) || []).filter(t => now - t < WINDOW_MS);
-  list.push(now);
-  hits.set(ip, list);
-  if (hits.size > 5000) hits.clear();
-  return list.length > LIMIT;
-}
 
-async function readBody(req) {
-  if (req.body && typeof req.body === 'object') return req.body;
-  if (typeof req.body === 'string') return JSON.parse(req.body || '{}');
-  let raw = '';
-  for await (const chunk of req) { raw += chunk; if (raw.length > 20000) throw new Error('too large'); }
-  return JSON.parse(raw || '{}');
-}
 
-const send = (res, status, body) => {
-  res.statusCode = status;
-  res.setHeader('Content-Type', 'application/json; charset=utf-8');
-  res.setHeader('Cache-Control', 'no-store');
-  res.end(JSON.stringify(body));
-};
 
 function emailText(form, row) {
   const lines = [];
@@ -95,24 +67,25 @@ function emailText(form, row) {
 }
 
 module.exports = async (req, res) => {
-  if (req.method === 'GET') return send(res, 200, { ok: true, configured: Boolean(process.env.RESEND_API_KEY) });
+  if (req.method === 'GET') return send(res, 200, { ok: true });
   if (req.method !== 'POST') return send(res, 405, { error: 'method' });
-  if (!allowedOrigin(req)) return send(res, 403, { error: 'origin' });
+  if (!fromOurSite(req) || !isJson(req)) return send(res, 403, { error: 'origin' });
   if (!process.env.RESEND_API_KEY) return send(res, 200, { ok: false, error: 'not_configured' });
 
-  const ip = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() || 'unknown';
+  const ip = clientIp(req);
   if (limited(ip)) return send(res, 429, { error: 'rate' });
 
   let body;
-  try { body = await readBody(req); } catch { return send(res, 400, { error: 'body' }); }
+  try { body = await readBody(req, 20000); } catch { return send(res, 400, { error: 'body' }); }
   const form = String(body.form || '');
-  const row = body.row && typeof body.row === 'object' ? body.row : null;
-  if (!FORMS[form] || !row) return send(res, 400, { error: 'form' });
+  const row = body.row && typeof body.row === 'object' && !Array.isArray(body.row) ? body.row : null;
+  if (!Object.prototype.hasOwnProperty.call(FORMS, form) || !row) return send(res, 400, { error: 'form' });
 
   const { to, subject } = FORMS[form](row);
   const replyTo = clean(row.email, 200);
   const payload = { from: FROM, to: [to], subject: subject.slice(0, 150), text: emailText(form, row) };
-  if (/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(replyTo)) payload.reply_to = replyTo;
+  const validEmail = /^[^@\s<>,;"']+@[^@\s<>,;"']+\.[^@\s<>,;"']{2,}$/.test(replyTo);
+  if (validEmail) payload.reply_to = replyTo;
 
   const resend = body => fetch('https://api.resend.com/emails', {
     method: 'POST',
@@ -123,11 +96,13 @@ module.exports = async (req, res) => {
   let teamOk = false, confirmOk = null;
   try { teamOk = (await resend(payload)).ok; } catch { teamOk = false; }
 
-  // a branded confirmation to the person, from the address that will handle their reply
+  // a branded confirmation to the person, from the address that will handle their reply.
+  // It holds only fixed wording from our own lookup, at most one per address a day.
   const key = replyTo.toLowerCase();
   const last = confirmed.get(key) || 0;
-  if (payload.reply_to && Date.now() - last > 60 * 60 * 1000) {
-    const mail = confirmation(form, row, body.meta && typeof body.meta === 'object' ? body.meta : {});
+  if (validEmail && Date.now() - last > CONFIRM_GAP_MS && !confirmLimited(ip)) {
+    const lang = String((body.meta && body.meta.lang) || row.lang || 'en');
+    const mail = confirmation(form, row, { lang });
     if (mail) {
       confirmed.set(key, Date.now());
       if (confirmed.size > 5000) confirmed.clear();

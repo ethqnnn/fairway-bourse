@@ -15,6 +15,7 @@ import io
 import json
 import os
 import posixpath
+import re
 import shutil
 import sys
 from datetime import date, timedelta
@@ -230,6 +231,8 @@ def lease_pill_text(c):
 
 env = Environment(loader=FileSystemLoader(ROOT / "templates"), autoescape=select_autoescape(["html"]),
                   trim_blocks=True, lstrip_blocks=True)
+# Links that came from outside (feeds, forms) are only ever http(s), never javascript: or data:.
+env.filters["safe_url"] = lambda u: u if isinstance(u, str) and re.match(r"https?://[^\s<>\"']+$", u) else ""
 env.globals.update(sgd_short=sgd_short, fmt_date=fmt_date, fmt_month=fmt_month, fmt_year=fmt_year, year_frac=year_frac,
                    site=SITE, market=MARKET, t=t, tm=tm, n_=n_, I=I, LANGS=LANGS, cls_name=cls_name, status=status,
                    basis_short=basis_short, basis_line=basis_line, last_sale_text=last_sale_text, vs_prior_text=vs_prior_text,
@@ -891,10 +894,39 @@ def write_email_lookup():
     reg = json.loads((ROOT / "data" / "registry.json").read_text())
     out = {"clubs": {c["id"]: {"name": c["name"], "short": c.get("short") or c["name"], "country": c["country"]} for c in reg["clubs"]},
            "classes": {k["uid"]: {"club": c["id"], "name": k["name"]} for c in reg["clubs"] for k in c.get("classes", [])}}
+    # The confirmation email only ever shows these fixed, translated words, never text a visitor typed,
+    # so the forms can't be used to send someone else a message through our domain.
+    options = {
+        "topic": {"general": "A general question", "buying": "Buying a membership", "selling": "Selling a membership",
+                  "correction": "Something on the site is wrong", "broker": "I'm a broker", "club": "I represent a club",
+                  "data": "Using the data", "press": "Press", "partnership": "Partnership or investment"},
+        "includes_transfer_fee": {"true": "Yes", "false": "No", "unknown": "Not sure"},
+        "role": {"seller": "Seller", "buyer": "Buyer", "broker": "Broker"},
+        "intent": {"tracking": "No, just tracking", "12m": "Maybe in the next year", "3m": "Yes, within three months"},
+    }
+    out["labels"], out["class_names"] = {}, {}
+    for code in LANGS:
+        I.use(code)
+        out["labels"][code] = {f: {v: t(s) for v, s in vals.items()} for f, vals in options.items()}
+        out["class_names"][code] = {uid: t(k["name"]) for uid, k in out["classes"].items()}
+    I.use("en")
     (ROOT / "api" / "notify" / "_clubs.json").write_text(json.dumps(out, ensure_ascii=False, sort_keys=True, indent=0) + "\n")
 
 
+def check_csp():
+    """The Content-Security-Policy in vercel.json allows one inline script by its hash. Fail the build if they drift apart."""
+    import base64, hashlib
+    base = (ROOT / "templates" / "base.html").read_text()
+    inline = [m for m in re.findall(r"<script(?: type=\"speculationrules\")?>(.*?)</script>", base, re.S)]
+    csp = next(h["value"] for r in json.loads((ROOT / "vercel.json").read_text())["headers"] for h in r["headers"] if h["key"] == "Content-Security-Policy")
+    for code in inline:
+        digest = base64.b64encode(hashlib.sha256(code.encode()).digest()).decode()
+        if f"'sha256-{digest}'" not in csp:
+            raise SystemExit(f"Inline script in base.html is not allowed by the CSP in vercel.json. Add 'sha256-{digest}' to script-src.")
+
+
 def main():
+    check_csp()
     write_email_lookup()
     if OUT.exists():
         shutil.rmtree(OUT)

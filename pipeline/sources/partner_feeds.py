@@ -101,7 +101,10 @@ def parse(text: str, feed: dict, seen: date, club_ids: set[str], names: dict[str
             problems.append(f"{feed['name']} row {i}: price out of range")
             continue
         cls, note = class_of(club, f"{name} {row.get('membership', '')}")
-        link = row.get("link") or ""
+        link = (row.get("link") or "").strip()
+        if link and not re.fullmatch(r"https://[^\s<>\"']{4,500}", link):
+            problems.append(f"{feed['name']} row {i}: link ignored (must start with https://)")
+            link = ""
         sid = hand_source(link) if feed.get("hand") else feed["id"]
         listing = f"{sid}:{link}" if feed.get("hand") and link else f"{feed['id']}:{cls or club}:{'board' if kind == 'quote' else posted + ':' + str(int(price))}"
         e = {"type": kind, "club_id": club, "class_uid": cls, "price": int(round(price)), "currency": cur, "posted": posted,

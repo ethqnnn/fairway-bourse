@@ -126,7 +126,7 @@
     <form class="chat-form">
       <label class="sr-only" for="chat-input">{{ t("Your question") }}</label>
       <div class="chat-box">
-        <textarea id="chat-input" rows="1" maxlength="1200" placeholder="{{ t('Ask about prices, fees or leases') }}" enterkeyhint="send"></textarea>
+        <textarea id="chat-input" rows="1" maxlength="800" placeholder="{{ t('Ask about prices, fees or leases') }}" enterkeyhint="send"></textarea>
         <button class="chat-send" type="submit" aria-label="{{ t('Send') }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 19V6M6.5 11.5L12 6l5.5 5.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       </div>
       <p class="chat-foot">{{ t("A guide, not financial advice. Check with the club or a broker before you act.") }}</p>
@@ -163,7 +163,7 @@
   </div>
   <div class="sheet-row"><span>{{ t("Dark mode") }}</span><button class="theme-btn sheet-switch" type="button" role="switch" aria-checked="false" aria-label="{{ t('Dark mode') }}"><span></span></button></div>
 </section>
-<script>window.FI_CONFIG={{ public_config | tojson }};</script>
+<script type="application/json" id="fi-config">{{ public_config | tojson }}</script>
 <script src="{{ u('/static/js/app.js') }}" defer blocking="render"></script>
 {% block scripts %}{% endblock %}
 </body>

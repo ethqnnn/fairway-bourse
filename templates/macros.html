@@ -2,7 +2,7 @@
 
 {% macro money(n, cur="SGD", compact=False) %}{% if n is not none %}{% set k = compact and n >= 10000000 %}<span class="money" data-v="{{ n }}" data-c="{{ cur }}"{% if k %} data-k="1"{% endif %}><span class="cur">{{ SYMBOL[cur] }}</span><span class="amt">{% if k %}{{ ("%.1f" % (n / 1000000)).replace(".0", "") }}m{% else %}{{ "{:,.0f}".format(n) }}{% endif %}</span></span>{% else %}–{% endif %}{% endmacro %}
 
-{% macro src(id) %}{% set s = market.sources[id] %}<a class="src" href="{{ s.url }}" rel="nofollow noopener">{{ s.publisher }}{% if s.published %}, {{ fmt_month(s.published) }}{% endif %}</a>{% endmacro %}
+{% macro src(id) %}{% set s = market.sources[id] %}<a class="src" href="{{ s.url | safe_url }}" rel="nofollow noopener">{{ s.publisher }}{% if s.published %}, {{ fmt_month(s.published) }}{% endif %}</a>{% endmacro %}
 
 {% macro lease_pill(c) %}{% set kind, text = lease_pill_text(c) %}<span class="pill pill-{{ kind }}">{{ text }}</span>{% endmacro %}
 

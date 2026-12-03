@@ -159,29 +159,35 @@ function monthName(ym, lang) {
 
 // What the email is about: the club, its page and a summary of what was sent.
 function describe(form, row, meta, lang) {
-  const labels = (meta && meta.labels) || {};
+  // Only fixed words from our own lookup reach the email. Anything a visitor typed is left out,
+  // so nobody can use the form to mail their own text to someone else from our address.
+  const L = (LOOKUP.labels && (LOOKUP.labels[lang] || LOOKUP.labels.en)) || {};
+  const pick = (field, value) => (L[field] && typeof value === 'string' && Object.prototype.hasOwnProperty.call(L[field], value) ? L[field][value] : '');
   let clubId = short(row.club_id, 40);
-  if (!clubId && row.class_uid && LOOKUP.classes[row.class_uid]) clubId = LOOKUP.classes[row.class_uid].club;
-  const club = LOOKUP.clubs[clubId];
-  const clubName = club ? club.name : short(meta && meta.club, 80);
-  const membership = short(labels.class_uid || (meta && meta.membership) || (LOOKUP.classes[row.class_uid] || {}).name, 80);
+  if (!Object.prototype.hasOwnProperty.call(LOOKUP.clubs, clubId)) clubId = '';
+  const cls = typeof row.class_uid === 'string' && Object.prototype.hasOwnProperty.call(LOOKUP.classes, row.class_uid) ? row.class_uid : '';
+  if (!clubId && cls) clubId = LOOKUP.classes[cls].club;
+  const club = clubId ? LOOKUP.clubs[clubId] : null;
+  const clubName = club ? club.name : '';
+  const names = (LOOKUP.class_names && (LOOKUP.class_names[lang] || LOOKUP.class_names.en)) || {};
+  const membership = cls ? names[cls] || LOOKUP.classes[cls].name : '';
   const rows = [];
   const add = (key, value) => { if (value) rows.push([key, value]); };
   if (form === 'owner_signups') {
-    add('club', clubName); add('membership', membership); add('intent', short(labels.intent || row.intent, 60));
+    add('club', clubName); add('membership', membership); add('intent', pick('intent', row.intent));
   } else if (form === 'sale_reports') {
     const sym = club ? SYMBOL[club.country] || '' : '';
     const n = Number(row.price);
     add('club', clubName); add('membership', membership);
-    add('price', Number.isFinite(n) && n > 0 ? sym + n.toLocaleString('en-US') : '');
-    add('sold_month', monthName(row.sold_month, lang)); add('includes_transfer_fee', short(labels.includes_transfer_fee || row.includes_transfer_fee, 30));
-    add('role', short(labels.role || row.role, 30));
+    add('price', Number.isFinite(n) && n >= 100 && n <= 1e10 ? sym + Math.round(n).toLocaleString('en-US') : '');
+    add('sold_month', /^\d{4}-\d{2}$/.test(row.sold_month || '') ? monthName(row.sold_month, lang) : '');
+    add('includes_transfer_fee', pick('includes_transfer_fee', row.includes_transfer_fee));
+    add('role', pick('role', row.role));
   } else if (form === 'broker_claims') {
     const clubs = Array.isArray(row.clubs) ? row.clubs : row.clubs ? [row.clubs] : [];
-    add('firm', short(row.firm, 120));
-    add('clubs', clubs.map(id => (LOOKUP.clubs[id] ? LOOKUP.clubs[id].short : '')).filter(Boolean).slice(0, 40).join(', '));
+    add('clubs', clubs.slice(0, 60).map(id => (typeof id === 'string' && Object.prototype.hasOwnProperty.call(LOOKUP.clubs, id) ? LOOKUP.clubs[id].short : '')).filter(Boolean).slice(0, 40).join(', '));
   } else if (form === 'contact_messages') {
-    add('topic', short(labels.topic || row.topic, 60)); add('message', String(row.message || '').trim().slice(0, 1500));
+    add('topic', pick('topic', row.topic));
   }
   const prefix = lang === 'en' ? '' : '/' + lang;
   const url = form === 'broker_claims' ? `${SITE}${prefix}/brokers/` : club && form !== 'contact_messages' ? `${SITE}${prefix}/clubs/${clubId}/` : `${SITE}${prefix}/`;

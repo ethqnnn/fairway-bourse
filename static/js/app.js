@@ -1,5 +1,5 @@
 {
-  const CFG = window.FI_CONFIG || {};
+  const CFG = (() => { try { return JSON.parse(document.getElementById('fi-config').textContent); } catch (e) { return {}; } })();
   const STR = CFG.i18n || {};
   // T('English text', {name: value}) returns the page language's version
   const T = (s, vars) => (STR[s] || s).replace(/\{(\w+)\}/g, (m, k) => (vars && k in vars ? vars[k] : m));
@@ -633,7 +633,7 @@
         else reply = {
           not_configured: T("The assistant isn't switched on yet. Every price and source is on the club pages in the meantime."),
           rate: T("You've asked a lot of questions in a short time. Give it a few minutes and try again."),
-        }[data.error] || T("That didn't go through. Check your connection and try again.");
+        }[data.error || (r.status === 429 ? 'rate' : '')] || T("That didn't go through. Check your connection and try again.");
         if (r.ok && data.reply) history.push({ role: 'assistant', content: reply }); else history.pop();
         save();
       } catch (e) {

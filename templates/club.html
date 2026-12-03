@@ -127,7 +127,7 @@
         <td data-l="{{ t('Membership') }}">{{ cls_name(k) }}</td>
         <td data-l="{{ t('Price') }}" class="num"><span class="price">{{ money(e.price, cur) }}</span></td>
         <td data-l="{{ t('What it is') }}">{% if e.type == 'sale' %}{{ t("Sold") }}{% if e.detail %}{{ t(", ") }}{% endif %}{% endif %}{{ detail_text(e.detail) }}</td>
-        <td data-l="{{ t('Source') }}">{% if e.source_url %}<a class="src" href="{{ e.source_url }}" rel="nofollow noopener">{{ market.sources[e.source_id].publisher }}</a>{% else %}{{ src(e.source_id) }}{% endif %}</td>
+        <td data-l="{{ t('Source') }}">{% if e.source_url | safe_url %}<a class="src" href="{{ e.source_url | safe_url }}" rel="nofollow noopener">{{ market.sources[e.source_id].publisher }}</a>{% else %}{{ src(e.source_id) }}{% endif %}</td>
       </tr>
       {% endfor %}
       </tbody>
@@ -173,7 +173,7 @@
     </div>
     <ul class="sources">
       {% for sid in club_sources %}{% set s = market.sources[sid] %}
-      <li><a href="{{ s.url }}" rel="nofollow noopener">{{ s.title }}</a><span>{% if s.published %}{{ fmt_month(s.published) }}{% else %}{{ t("Checked {month}", month=fmt_month(market.as_of)) }}{% endif %}</span></li>
+      <li><a href="{{ s.url | safe_url }}" rel="nofollow noopener">{{ s.title }}</a><span>{% if s.published %}{{ fmt_month(s.published) }}{% else %}{{ t("Checked {month}", month=fmt_month(market.as_of)) }}{% endif %}</span></li>
       {% endfor %}
     </ul>
   </div>

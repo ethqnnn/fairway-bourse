@@ -95,6 +95,14 @@ The workflow commits `data/weekly_report.md`: what moved, what was held for revi
 - **Held for review:** open `data/review.jsonl`, delete anything wrong, then run `python pipeline/approve.py`.
 - **Fee page changed:** read the club's page and update `data/registry.json`.
 
+## Security
+
+- **Keys.** The only key in the site is the Supabase publishable key, which is meant to be public. The Anthropic, Resend and Firecrawl keys live only in Vercel and GitHub Secrets, never in the repo.
+- **Database.** Run `supabase/003_hardening.sql` once. The public key can then only add rows to the four form tables: no reading, editing or deleting. Every field has a size cap, visitors can't mark their own reports as verified, and a flood brake stops each form at 40 rows in 10 minutes, 500 a day and 5 per email a day.
+- **Functions.** `/api/chat/` and `/api/notify/` only answer POSTs from this site's own pages (Origin and Sec-Fetch-Site checks), with per-visitor and overall limits. Confirmation emails only contain fixed wording from our own lookup, never text a visitor typed, and go to an address at most once a day, so the forms can't be used to spam people from our domain.
+- **Headers.** `vercel.json` sets a strict Content-Security-Policy, HSTS, no framing and a locked-down Permissions-Policy. The build fails if an inline script changes without its hash being added to the CSP.
+- **Outside the code** (set in dashboards): Vercel Firewall rate-limit rule on `/api/`, an Anthropic monthly spend limit, Supabase sign-ups switched off, a DMARC record, and two-factor sign-in on every account.
+
 ## Honest limits
 
 - Prices are **asking** prices. Sold prices reported through the site will lead the index as they arrive.

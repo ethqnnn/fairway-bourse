@@ -1,0 +1,11 @@
+# Weekly check for security updates to the GitHub Actions and Python packages this repo uses.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+  - package-ecosystem: pip
+    directory: /
+    schedule:
+      interval: weekly

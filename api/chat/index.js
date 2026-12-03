@@ -6,14 +6,17 @@
 
 const MODEL = process.env.CHAT_MODEL || 'claude-haiku-5-5';
 const SITE = (process.env.SITE_URL || 'https://www.fairwaybourse.com').replace(/\/$/, '');
-const ALLOWED_HOSTS = ['fairwaybourse.com', 'www.fairwaybourse.com', 'fairway-bourse.vercel.app', 'localhost'];
-const MAX_TURNS = 10;          // earlier turns are dropped
-const MAX_CHARS = 1200;        // per message from the visitor
-const LIMIT = 20;              // questions per visitor per window, per server instance (a light brake, not a wall)
-const WINDOW_MS = 10 * 60 * 1000;
+const { fromOurSite, isJson, clientIp, limiter, readBody, send } = require('../_guard');
+
+const MAX_TURNS = 8;           // earlier turns are dropped
+const MAX_CHARS = 800;         // per message from the visitor
+const MAX_REPLY_CHARS = 2500;  // per earlier reply sent back by the browser
+const MAX_TOTAL = 9000;        // the whole conversation sent to the model
+// 15 questions per visitor per 10 minutes and 300 for everyone together, per server instance.
+// The hard ceiling on cost is the monthly spend limit in the Anthropic Console.
+const limited = limiter({ perIp: 15, total: 300, windowMs: 10 * 60 * 1000 });
 
 let cached = { text: null, at: 0 };
-const hits = new Map();
 
 const RULES = `You are Birdie, the friendly assistant on Fairway Bourse (${SITE}), a site that tracks prices of transferable golf club memberships across Southeast Asia: Singapore, Malaysia and the Philippines, with Thailand, Indonesia and Vietnam watched. If asked who you are, say you are Birdie, Fairway Bourse's price guide.
 
@@ -37,54 +40,28 @@ async function context() {
   return cached.text;
 }
 
-function allowedOrigin(req) {
-  const o = req.headers.origin || req.headers.referer || '';
-  if (!o) return true; // same-origin fetches in some browsers send no Origin on POST; the size and rate limits still apply
-  try {
-    const host = new URL(o).hostname;
-    return ALLOWED_HOSTS.includes(host) || (host.startsWith('fairway-bourse') && host.endsWith('.vercel.app'));
-  } catch { return false; }
-}
 
-function limited(ip) {
-  const now = Date.now();
-  const list = (hits.get(ip) || []).filter(t => now - t < WINDOW_MS);
-  list.push(now);
-  hits.set(ip, list);
-  if (hits.size > 5000) hits.clear();
-  return list.length > LIMIT;
-}
 
-async function readBody(req) {
-  if (req.body && typeof req.body === 'object') return req.body;
-  if (typeof req.body === 'string') return JSON.parse(req.body || '{}');
-  let raw = '';
-  for await (const chunk of req) { raw += chunk; if (raw.length > 40000) throw new Error('too large'); }
-  return JSON.parse(raw || '{}');
-}
 
-const send = (res, status, body) => {
-  res.statusCode = status;
-  res.setHeader('Content-Type', 'application/json; charset=utf-8');
-  res.setHeader('Cache-Control', 'no-store');
-  res.end(JSON.stringify(body));
-};
 
 module.exports = async (req, res) => {
   if (req.method === 'GET') return send(res, 200, { ok: true, configured: Boolean(process.env.ANTHROPIC_API_KEY) });
   if (req.method !== 'POST') return send(res, 405, { error: 'method' });
-  if (!allowedOrigin(req)) return send(res, 403, { error: 'origin' });
+  if (!fromOurSite(req) || !isJson(req)) return send(res, 403, { error: 'origin' });
   if (!process.env.ANTHROPIC_API_KEY) return send(res, 503, { error: 'not_configured' });
 
-  const ip = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() || 'unknown';
-  if (limited(ip)) return send(res, 429, { error: 'rate' });
+  if (limited(clientIp(req))) return send(res, 429, { error: 'rate' });
 
   let body;
-  try { body = await readBody(req); } catch { return send(res, 400, { error: 'body' }); }
-  const raw = Array.isArray(body.messages) ? body.messages : [];
-  const messages = raw.slice(-MAX_TURNS)
+  try { body = await readBody(req, 30000); } catch { return send(res, 400, { error: 'body' }); }
+  const raw = Array.isArray(body.messages) ? body.messages.slice(-MAX_TURNS) : [];
+  let messages = raw
     .filter(m => m && (m.role === 'user' || m.role === 'assistant') && typeof m.content === 'string' && m.content.trim())
-    .map(m => ({ role: m.role, content: m.content.slice(0, m.role === 'user' ? MAX_CHARS : 4000) }));
+    .map(m => ({ role: m.role, content: m.content.slice(0, m.role === 'user' ? MAX_CHARS : MAX_REPLY_CHARS) }));
+  // keep the newest turns that fit the budget, and make sure turns alternate and start with the visitor
+  let total = 0;
+  messages = messages.reverse().filter(m => (total += m.content.length) <= MAX_TOTAL).reverse();
+  messages = messages.filter((m, i) => i === 0 || m.role !== messages[i - 1].role);
   while (messages.length && messages[0].role !== 'user') messages.shift();
   if (!messages.length || messages[messages.length - 1].role !== 'user') return send(res, 400, { error: 'messages' });
 
@@ -97,7 +74,7 @@ module.exports = async (req, res) => {
       headers: { 'content-type': 'application/json', 'x-api-key': process.env.ANTHROPIC_API_KEY, 'anthropic-version': '2023-06-01' },
       body: JSON.stringify({
         model: MODEL,
-        max_tokens: 700,
+        max_tokens: 600,
         system: [
           { type: 'text', text: RULES },
           { type: 'text', text: `CONTEXT\n\n${ctx}`, cache_control: { type: 'ephemeral' } },
@@ -106,7 +83,7 @@ module.exports = async (req, res) => {
       }),
     });
     const data = await r.json();
-    if (!r.ok) return send(res, 502, { error: 'upstream', status: r.status });
+    if (!r.ok) return send(res, 502, { error: 'upstream' });
     const text = (data.content || []).filter(b => b.type === 'text').map(b => b.text).join('\n').trim();
     return send(res, 200, { reply: text || "Sorry, I couldn't put an answer together. Try asking another way." });
   } catch {
