@@ -4,7 +4,7 @@
     python build.py --preview       # self-contained preview into preview/ (relative links)
     BUILD_DATE=2026-11-30 python build.py
 
-English pages live at the root, other languages under /zh/, /ja/, /ko/.
+English pages live at the root, other languages under /ms/, /id/, /th/, /vi/, /zh/, /ja/, /ko/.
 Pages are plain HTML so search engines and AI crawlers read every figure
 without running JavaScript.
 """
@@ -939,7 +939,7 @@ def write_chat_context():
           "Currencies: each club is priced in its own country's currency (S$ Singapore dollars, RM Malaysian ringgit, ₱ Philippine pesos, ฿ baht, Rp rupiah, ₫ dong). "
           "When asked to compare across countries, give each figure in its own currency and say that conversions move with exchange rates.",
           f"Contact: the contact form at {base}/contact/ (a person reads every message)" + (f", or email {SITE['contact_email']}" if SITE['contact_email'] else "") + ". Use it for enquiries about buying, selling, listing, data use, corrections, press or partnerships.",
-          "The site is also available in Chinese (/zh/), Japanese (/ja/) and Korean (/ko/), and prices can be shown in other currencies, converted at the week's exchange rate.", "",
+          "The site is also available in Malay (/ms/), Indonesian (/id/), Thai (/th/), Vietnamese (/vi/), Chinese (/zh/), Japanese (/ja/) and Korean (/ko/), and prices can be shown in other currencies, converted at the week's exchange rate.", "",
           "Key pages: " + "; ".join(f"{n}: {base}{p}" for n, p in [("Home and price board", "/"), ("Countries", "/markets/"), ("All clubs", "/clubs/"), ("Value a membership", "/value/"),
                                                                     ("Singapore lease expiry dates", "/leases/"), ("How we measure", "/method/"), ("Report a sale", "/report-a-sale/"),
                                                                     ("For brokers", "/brokers/"), ("Data requests", "/data/"), ("Contact us", "/contact/")]), "",
@@ -1065,7 +1065,7 @@ def write_seo_files(paths):
               f"- [Method]({base}/method/): how prices are measured and checked",
               f"- [Data requests]({base}/data/): price histories for press and research, on request", "",
               "## Languages", "",
-              f"Every page is also available in Chinese ({base}/zh/), Japanese ({base}/ja/) and Korean ({base}/ko/). Prices are recorded in each club's local currency."]
+              f"Every page is also available in Malay ({base}/ms/), Indonesian ({base}/id/), Thai ({base}/th/), Vietnamese ({base}/vi/), Chinese ({base}/zh/), Japanese ({base}/ja/) and Korean ({base}/ko/). Prices are recorded in each club's local currency."]
     (OUT / "llms.txt").write_text("\n".join(lines) + "\n")
 
 

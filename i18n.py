@@ -6,7 +6,7 @@ back to English, and the build lists what is missing, so adding a language is:
 copy translations/zh.json to translations/<code>.json, translate the values, add it to LANGS.
 
 Proper names (clubs, courses, brokers, the site name) are never translated.
-Prices are kept in Singapore dollars in the record; visitors can view them in
+Prices are kept in each club's own currency in the record; visitors can view them in
 another currency, converted at the week's exchange rate (see pipeline/fx.py).
 """
 from __future__ import annotations
@@ -22,11 +22,20 @@ DIR = ROOT / "translations"
 
 LANGS = {
     "en": {"name": "English", "html": "en-SG", "hreflang": "en", "prefix": "", "og": "en_SG", "intl": "en-SG", "currency": "LOCAL"},
+    "ms": {"name": "Bahasa Melayu", "html": "ms", "hreflang": "ms", "prefix": "/ms", "og": "ms_MY", "intl": "ms-MY", "currency": "MYR"},
+    "id": {"name": "Bahasa Indonesia", "html": "id", "hreflang": "id", "prefix": "/id", "og": "id_ID", "intl": "id-ID", "currency": "IDR"},
+    "th": {"name": "ไทย", "html": "th", "hreflang": "th", "prefix": "/th", "og": "th_TH", "intl": "th-TH-u-ca-gregory", "currency": "THB"},
+    "vi": {"name": "Tiếng Việt", "html": "vi", "hreflang": "vi", "prefix": "/vi", "og": "vi_VN", "intl": "vi-VN", "currency": "VND"},
     "zh": {"name": "中文", "html": "zh-Hans", "hreflang": "zh-Hans", "prefix": "/zh", "og": "zh_CN", "intl": "zh-CN", "currency": "CNY"},
     "ja": {"name": "日本語", "html": "ja", "hreflang": "ja", "prefix": "/ja", "og": "ja_JP", "intl": "ja-JP", "currency": "JPY"},
     "ko": {"name": "한국어", "html": "ko", "hreflang": "ko", "prefix": "/ko", "og": "ko_KR", "intl": "ko-KR", "currency": "KRW"},
 }
 MONTHS_EN = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
+MONTHS = {
+    "ms": "Jan Feb Mac Apr Mei Jun Jul Ogo Sep Okt Nov Dis".split(),
+    "id": "Jan Feb Mar Apr Mei Jun Jul Agu Sep Okt Nov Des".split(),
+    "th": "ม.ค. ก.พ. มี.ค. เม.ย. พ.ค. มิ.ย. ก.ค. ส.ค. ก.ย. ต.ค. พ.ย. ธ.ค.".split(),
+}
 
 
 class I18n:
@@ -63,7 +72,9 @@ class I18n:
             return f"{d.year}年{d.month}月{d.day}日"
         if self.code == "ko":
             return f"{d.year}년 {d.month}월 {d.day}일"
-        return f"{d.day} {MONTHS_EN[d.month - 1]} {d.year}"
+        if self.code == "vi":
+            return f"{d.day}/{d.month}/{d.year}"
+        return f"{d.day} {MONTHS.get(self.code, MONTHS_EN)[d.month - 1]} {d.year}"
 
     def month(self, s) -> str:
         d = date.fromisoformat(s) if isinstance(s, str) else s
@@ -71,7 +82,9 @@ class I18n:
             return f"{d.year}年{d.month}月"
         if self.code == "ko":
             return f"{d.year}년 {d.month}월"
-        return f"{MONTHS_EN[d.month - 1]} {d.year}"
+        if self.code == "vi":
+            return f"tháng {d.month}/{d.year}"
+        return f"{MONTHS.get(self.code, MONTHS_EN)[d.month - 1]} {d.year}"
 
     def missing(self) -> dict[str, list[str]]:
         out = {}

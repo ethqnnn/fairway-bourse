@@ -7,9 +7,69 @@ const SITE = 'https://www.fairwaybourse.com';
 const SYMBOL = { SG: 'S$', MY: 'RM', PH: '₱', TH: '฿', ID: 'Rp', VN: '₫' };
 const C = { bond: '#1D5446', paper: '#F3F4F0', card: '#FFFFFF', ink: '#111916', muted: '#5B6560', faint: '#8A938E', rule: '#E3E5DF', frame: '#C9CDC5', seal: '#A8321C' };
 const SERIF = "'Bodoni 72','Didot','Bodoni MT',Georgia,'Times New Roman',serif";
-const SANS = "-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,'PingFang SC','Hiragino Sans','Apple SD Gothic Neo','Microsoft YaHei','Malgun Gothic',sans-serif";
+const SANS = "-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,'Thonburi','Leelawadee UI','PingFang SC','Hiragino Sans','Apple SD Gothic Neo','Microsoft YaHei','Malgun Gothic',sans-serif";
 
 const COPY = {
+  ms: {
+    owner_signups: { subject: 'Anda kini menjejak {club}', heading: 'Anda kini menjejak keahlian anda',
+      intro: 'Kami akan menghantar e-mel apabila harga indikatif keahlian {club} anda berubah. Harga disemak setiap Isnin.', cta: 'Lihat harga {club} minggu ini' },
+    sale_reports: { subject: 'Terima kasih kerana melaporkan jualan {club} anda', heading: 'Terima kasih kerana melaporkan jualan',
+      intro: 'Kami menyemak setiap laporan dengan rekod pindah milik kelab sebelum ia dimasukkan ke dalam indeks. Ia dipaparkan sebagai harga jualan dengan bulan sahaja. Nama, e-mel dan nombor keahlian anda tidak pernah diterbitkan.', cta: 'Lihat harga {club}' },
+    broker_claims: { subject: 'Kami telah menerima tuntutan profil broker anda', heading: 'Tuntutan profil anda telah diterima',
+      intro: 'Kami akan menghantar e-mel dalam dua hari bekerja untuk mengesahkan butiran anda. Selepas itu, nama anda dipaparkan pada iklan yang anda bawa dan pertanyaan terus kepada anda.', cta: 'Lihat halaman broker' },
+    contact_messages: { subject: 'Kami telah menerima mesej anda', heading: 'Terima kasih, mesej anda telah diterima',
+      intro: 'Setiap mesej dibaca oleh manusia, dan kami biasanya membalas dalam dua hari bekerja. Berikut salinan apa yang anda hantar.', cta: 'Kembali ke harga minggu ini' },
+    details: 'Butiran anda',
+    labels: { club: 'Kelab', membership: 'Keahlian', price: 'Harga', sold_month: 'Bulan dijual', includes_transfer_fee: 'Termasuk yuran pindah milik',
+      role: 'Anda ialah', intent: 'Bercadang menjual', firm: 'Firma', clubs: 'Kelab yang anda liputi', topic: 'Tentang', message: 'Mesej' },
+    footer: 'Anda menerima e-mel ini kerana anda menggunakan borang di fairwaybourse.com. Kami hanya menggunakan e-mel anda untuk tujuan ini dan tidak pernah berkongsinya. Ada soalan? Balas sahaja e-mel ini.',
+    disclaimer: 'Fairway Bourse ialah panduan harga, bukan broker. Tidak bergabung dengan mana-mana kelab.',
+  },
+  id: {
+    owner_signups: { subject: 'Anda kini memantau {club}', heading: 'Anda kini memantau keanggotaan Anda',
+      intro: 'Kami akan mengirim email saat harga indikatif keanggotaan {club} Anda berubah. Harga diperiksa setiap Senin.', cta: 'Lihat harga {club} minggu ini' },
+    sale_reports: { subject: 'Terima kasih telah melaporkan penjualan {club} Anda', heading: 'Terima kasih telah melaporkan penjualan',
+      intro: 'Kami memeriksa setiap laporan dengan catatan pengalihan klub sebelum dimasukkan ke indeks. Laporan ditampilkan sebagai harga terjual dengan bulannya saja. Nama, email, dan nomor keanggotaan Anda tidak pernah diterbitkan.', cta: 'Lihat harga {club}' },
+    broker_claims: { subject: 'Kami telah menerima klaim profil broker Anda', heading: 'Klaim profil Anda sudah kami terima',
+      intro: 'Kami akan mengirim email dalam dua hari kerja untuk memverifikasi data Anda. Setelah itu, nama Anda tampil di iklan yang Anda bawa dan pertanyaan langsung dikirim kepada Anda.', cta: 'Lihat halaman broker' },
+    contact_messages: { subject: 'Kami telah menerima pesan Anda', heading: 'Terima kasih, pesan Anda sudah kami terima',
+      intro: 'Setiap pesan dibaca oleh manusia, dan kami biasanya membalas dalam dua hari kerja. Berikut salinan pesan yang Anda kirim.', cta: 'Kembali ke harga minggu ini' },
+    details: 'Data Anda',
+    labels: { club: 'Klub', membership: 'Keanggotaan', price: 'Harga', sold_month: 'Bulan terjual', includes_transfer_fee: 'Termasuk biaya pengalihan',
+      role: 'Anda adalah', intent: 'Berencana menjual', firm: 'Perusahaan', clubs: 'Klub yang Anda tangani', topic: 'Tentang', message: 'Pesan' },
+    footer: 'Anda menerima email ini karena menggunakan formulir di fairwaybourse.com. Kami hanya memakai email Anda untuk keperluan ini dan tidak pernah membagikannya. Ada pertanyaan? Balas saja email ini.',
+    disclaimer: 'Fairway Bourse adalah panduan harga, bukan broker. Tidak berafiliasi dengan klub mana pun.',
+  },
+  th: {
+    owner_signups: { subject: 'คุณเริ่มติดตาม {club} แล้ว', heading: 'คุณเริ่มติดตามสมาชิกภาพของคุณแล้ว',
+      intro: 'เราจะส่งอีเมลถึงคุณเมื่อราคาอ้างอิงของสมาชิกภาพ {club} ของคุณเปลี่ยน ราคาตรวจสอบทุกวันจันทร์', cta: 'ดูราคา {club} สัปดาห์นี้' },
+    sale_reports: { subject: 'ขอบคุณที่แจ้งการขาย {club} ของคุณ', heading: 'ขอบคุณที่แจ้งการขาย',
+      intro: 'เราตรวจสอบทุกรายงานกับบันทึกการโอนของสโมสรก่อนนำเข้าดัชนี จะแสดงเป็นราคาที่ขายได้โดยระบุเพียงเดือน ชื่อ อีเมล และหมายเลขสมาชิกของคุณจะไม่ถูกเผยแพร่', cta: 'ดูราคา {club}' },
+    broker_claims: { subject: 'เราได้รับคำขอโปรไฟล์นายหน้าของคุณแล้ว', heading: 'ได้รับคำขอโปรไฟล์ของคุณแล้ว',
+      intro: 'เราจะส่งอีเมลภายในสองวันทำการเพื่อยืนยันข้อมูลของคุณ เมื่อยืนยันแล้ว ชื่อของคุณจะอยู่บนประกาศที่คุณนำมา และคำถามจะส่งถึงคุณโดยตรง', cta: 'ดูหน้าสำหรับนายหน้า' },
+    contact_messages: { subject: 'เราได้รับข้อความของคุณแล้ว', heading: 'ขอบคุณ เราได้รับข้อความของคุณแล้ว',
+      intro: 'ทุกข้อความมีคนอ่าน และโดยปกติเราตอบกลับภายในสองวันทำการ นี่คือสำเนาสิ่งที่คุณส่งมา', cta: 'กลับไปที่ราคาสัปดาห์นี้' },
+    details: 'ข้อมูลที่คุณส่ง',
+    labels: { club: 'สโมสร', membership: 'สมาชิกภาพ', price: 'ราคา', sold_month: 'เดือนที่ขาย', includes_transfer_fee: 'รวมค่าธรรมเนียมการโอน',
+      role: 'คุณเป็น', intent: 'แผนการขาย', firm: 'บริษัท', clubs: 'สโมสรที่คุณดูแล', topic: 'เรื่อง', message: 'ข้อความ' },
+    footer: 'คุณได้รับอีเมลนี้เพราะคุณกรอกแบบฟอร์มบน fairwaybourse.com เราใช้อีเมลของคุณเพื่อเรื่องนี้เท่านั้นและไม่แบ่งปันให้ใคร มีคำถามไหม ตอบกลับอีเมลนี้ได้เลย',
+    disclaimer: 'Fairway Bourse เป็นแหล่งข้อมูลราคา ไม่ใช่นายหน้า ไม่มีส่วนเกี่ยวข้องกับสโมสรใด',
+  },
+  vi: {
+    owner_signups: { subject: 'Bạn đang theo dõi {club}', heading: 'Bạn đang theo dõi thẻ hội viên của mình',
+      intro: 'Chúng tôi sẽ gửi email khi giá tham khảo của thẻ hội viên {club} của bạn thay đổi. Giá được kiểm tra mỗi thứ Hai.', cta: 'Xem giá {club} tuần này' },
+    sale_reports: { subject: 'Cảm ơn bạn đã báo giao dịch {club}', heading: 'Cảm ơn bạn đã báo giao dịch',
+      intro: 'Chúng tôi đối chiếu mọi báo cáo với hồ sơ chuyển nhượng của câu lạc bộ trước khi đưa vào chỉ số. Giao dịch được hiển thị là giá đã bán, chỉ ghi tháng. Tên, email và số thẻ hội viên của bạn không bao giờ được công bố.', cta: 'Xem giá {club}' },
+    broker_claims: { subject: 'Chúng tôi đã nhận yêu cầu hồ sơ nhà môi giới của bạn', heading: 'Đã nhận yêu cầu hồ sơ của bạn',
+      intro: 'Chúng tôi sẽ gửi email trong hai ngày làm việc để xác minh thông tin của bạn. Sau đó, tên bạn sẽ hiện trên các tin rao bạn mang đến và yêu cầu liên hệ gửi thẳng cho bạn.', cta: 'Xem trang dành cho nhà môi giới' },
+    contact_messages: { subject: 'Chúng tôi đã nhận tin nhắn của bạn', heading: 'Cảm ơn, chúng tôi đã nhận tin nhắn của bạn',
+      intro: 'Mọi tin nhắn đều có người đọc, và chúng tôi thường trả lời trong hai ngày làm việc. Đây là bản sao nội dung bạn đã gửi.', cta: 'Quay lại giá tuần này' },
+    details: 'Thông tin bạn gửi',
+    labels: { club: 'Câu lạc bộ', membership: 'Thẻ hội viên', price: 'Giá', sold_month: 'Tháng bán', includes_transfer_fee: 'Đã gồm phí chuyển nhượng',
+      role: 'Bạn là', intent: 'Dự định bán', firm: 'Công ty', clubs: 'Câu lạc bộ bạn phụ trách', topic: 'Chủ đề', message: 'Tin nhắn' },
+    footer: 'Bạn nhận email này vì đã dùng một biểu mẫu trên fairwaybourse.com. Chúng tôi chỉ dùng email của bạn cho việc này và không bao giờ chia sẻ. Có câu hỏi? Chỉ cần trả lời email này.',
+    disclaimer: 'Fairway Bourse là trang tham khảo giá, không phải nhà môi giới. Không liên kết với bất kỳ câu lạc bộ nào.',
+  },
   en: {
     owner_signups: { subject: "You're tracking {club}", heading: "You're tracking your membership",
       intro: "We'll email you when the indicative price for your {club} membership moves. Prices are checked every Monday.", cta: "See this week's {club} prices" },
@@ -78,7 +138,7 @@ const short = (v, n) => String(v === undefined || v === null ? '' : v).replace(/
 
 function monthName(ym, lang) {
   if (!/^\d{4}-\d{2}$/.test(ym || '')) return short(ym, 20);
-  const loc = { en: 'en-SG', zh: 'zh-CN', ja: 'ja-JP', ko: 'ko-KR' }[lang] || 'en-SG';
+  const loc = { en: 'en-SG', zh: 'zh-CN', ja: 'ja-JP', ko: 'ko-KR', ms: 'ms-MY', id: 'id-ID', th: 'th-TH-u-ca-gregory', vi: 'vi-VN' }[lang] || 'en-SG';
   try { return new Date(ym + '-15T00:00:00Z').toLocaleDateString(loc, { year: 'numeric', month: 'long', timeZone: 'UTC' }); } catch { return ym; }
 }
 
