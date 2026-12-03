@@ -627,5 +627,18 @@
  "Try asking": "이렇게 물어보세요",
  "Birdie is checking the record": "Birdie가 기록을 확인하고 있습니다",
  "Hi, I'm Birdie. Ask me about membership prices, transfer fees, course leases or how the index works. I only answer from what Fairway Bourse has on record.": "안녕하세요, Birdie입니다. 회원권 가격, 명의개서료, 골프장 임대 기한, 지수 계산 방식에 대해 물어보세요. Fairway Bourse에 기록된 내용으로만 답합니다.",
- "We reply by email, usually within two working days, in English or in your own language.": "보통 2영업일 이내에 영어 또는 귀하의 언어로 이메일 답장을 드립니다."
+ "We reply by email, usually within two working days, in English or in your own language.": "보통 2영업일 이내에 영어 또는 귀하의 언어로 이메일 답장을 드립니다.",
+ "You're tracking it": "추적을 시작했습니다",
+ "We'll email you when the indicative price moves.": "참고 가격이 움직이면 이메일로 알려드립니다.",
+ "Thank you for reporting a sale": "거래 가격을 알려주셔서 감사합니다",
+ "We check it against the club's records before it goes into the index. Your name is never published.": "지수에 반영하기 전에 클럽 기록과 대조합니다. 이름은 공개되지 않습니다.",
+ "Profile claim received": "프로필 신청이 접수되었습니다",
+ "We'll email you within two working days to verify your details.": "2영업일 이내에 확인 이메일을 드리겠습니다.",
+ "Message sent": "메시지를 보냈습니다",
+ "A person reads every message. We usually reply within two working days.": "모든 메시지는 담당자가 읽으며, 보통 2영업일 이내에 답장드립니다.",
+ "A confirmation is on its way to {email}.": "확인 이메일을 {email}(으)로 보냈습니다.",
+ "That didn't go through": "전송되지 않았습니다",
+ "Check your connection and try again. Nothing was saved.": "연결을 확인하고 다시 시도해 주세요. 아무것도 저장되지 않았습니다.",
+ "Done": "확인",
+ "Try again": "다시 시도"
 }

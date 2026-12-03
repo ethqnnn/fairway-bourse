@@ -627,5 +627,18 @@
  "Try asking": "可以这样问",
  "Birdie is checking the record": "Birdie正在查阅记录",
  "Hi, I'm Birdie. Ask me about membership prices, transfer fees, course leases or how the index works. I only answer from what Fairway Bourse has on record.": "你好，我是Birdie。可以问我会籍价格、转让费、球场地契，或者指数是怎么计算的。我只根据Fairway Bourse的记录回答。",
- "We reply by email, usually within two working days, in English or in your own language.": "我们会通过邮件回复，通常在两个工作日内，使用英文或您的语言。"
+ "We reply by email, usually within two working days, in English or in your own language.": "我们会通过邮件回复，通常在两个工作日内，使用英文或您的语言。",
+ "You're tracking it": "已开始追踪",
+ "We'll email you when the indicative price moves.": "参考价变动时，我们会发邮件通知您。",
+ "Thank you for reporting a sale": "感谢您报告成交价",
+ "We check it against the club's records before it goes into the index. Your name is never published.": "纳入指数前，我们会与俱乐部的记录核对。您的姓名绝不公开。",
+ "Profile claim received": "已收到资料认领",
+ "We'll email you within two working days to verify your details.": "我们会在两个工作日内发邮件核实您的资料。",
+ "Message sent": "留言已发送",
+ "A person reads every message. We usually reply within two working days.": "每条留言都由真人阅读，我们通常在两个工作日内回复。",
+ "A confirmation is on its way to {email}.": "确认邮件已发送至{email}。",
+ "That didn't go through": "提交未成功",
+ "Check your connection and try again. Nothing was saved.": "请检查网络连接后重试。内容未被保存。",
+ "Done": "完成",
+ "Try again": "重试"
 }

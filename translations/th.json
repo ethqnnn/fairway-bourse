@@ -627,5 +627,18 @@
  "{price} per lease year": "{price} ต่อปีของสัญญาเช่า",
  "{price} plus fee": "{price} บวกค่าธรรมเนียม",
  "{years} years": "{years} ปี",
- "We reply by email, usually within two working days, in English or in your own language.": "เราตอบกลับทางอีเมล โดยปกติภายในสองวันทำการ เป็นภาษาอังกฤษหรือภาษาของคุณ"
+ "We reply by email, usually within two working days, in English or in your own language.": "เราตอบกลับทางอีเมล โดยปกติภายในสองวันทำการ เป็นภาษาอังกฤษหรือภาษาของคุณ",
+ "You're tracking it": "เริ่มติดตามแล้ว",
+ "We'll email you when the indicative price moves.": "เราจะส่งอีเมลถึงคุณเมื่อราคาอ้างอิงเปลี่ยน",
+ "Thank you for reporting a sale": "ขอบคุณที่แจ้งการขาย",
+ "We check it against the club's records before it goes into the index. Your name is never published.": "เราจะตรวจสอบกับบันทึกของสโมสรก่อนนำเข้าดัชนี ชื่อของคุณจะไม่ถูกเผยแพร่",
+ "Profile claim received": "ได้รับคำขอโปรไฟล์แล้ว",
+ "We'll email you within two working days to verify your details.": "เราจะส่งอีเมลภายในสองวันทำการเพื่อยืนยันข้อมูลของคุณ",
+ "Message sent": "ส่งข้อความแล้ว",
+ "A person reads every message. We usually reply within two working days.": "ทุกข้อความมีคนอ่าน โดยปกติเราตอบกลับภายในสองวันทำการ",
+ "A confirmation is on its way to {email}.": "อีเมลยืนยันกำลังส่งไปที่ {email}",
+ "That didn't go through": "ส่งไม่สำเร็จ",
+ "Check your connection and try again. Nothing was saved.": "ตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง ยังไม่มีการบันทึกข้อมูล",
+ "Done": "เสร็จสิ้น",
+ "Try again": "ลองอีกครั้ง"
 }

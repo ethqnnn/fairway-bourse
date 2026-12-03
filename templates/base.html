@@ -11,6 +11,7 @@
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
 <meta name="theme-color" content="#1D5446" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0C1412" media="(prefers-color-scheme: dark)">
+<script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/api/*"}},{"not":{"selector_matches":"[target=_blank]"}}]},"eagerness":"moderate"}]}</script>
 <script>try{var t=localStorage.getItem("fb-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
 {% if site.google_site_verification %}<meta name="google-site-verification" content="{{ site.google_site_verification }}">{% endif %}
 {% if site.bing_site_verification %}<meta name="msvalidate.01" content="{{ site.bing_site_verification }}">{% endif %}
@@ -163,7 +164,7 @@
   <div class="sheet-row"><span>{{ t("Dark mode") }}</span><button class="theme-btn sheet-switch" type="button" role="switch" aria-checked="false" aria-label="{{ t('Dark mode') }}"><span></span></button></div>
 </section>
 <script>window.FI_CONFIG={{ public_config | tojson }};</script>
-<script src="{{ u('/static/js/app.js') }}" defer></script>
+<script src="{{ u('/static/js/app.js') }}" defer blocking="render"></script>
 {% block scripts %}{% endblock %}
 </body>
 </html>

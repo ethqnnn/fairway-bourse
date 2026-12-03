@@ -627,5 +627,18 @@
  "{price} per lease year": "{price} mỗi năm thuê",
  "{price} plus fee": "{price} cộng phí",
  "{years} years": "{years} năm",
- "We reply by email, usually within two working days, in English or in your own language.": "Chúng tôi trả lời qua email, thường trong hai ngày làm việc, bằng tiếng Anh hoặc ngôn ngữ của bạn."
+ "We reply by email, usually within two working days, in English or in your own language.": "Chúng tôi trả lời qua email, thường trong hai ngày làm việc, bằng tiếng Anh hoặc ngôn ngữ của bạn.",
+ "You're tracking it": "Bạn đã bắt đầu theo dõi",
+ "We'll email you when the indicative price moves.": "Chúng tôi sẽ gửi email khi giá tham khảo thay đổi.",
+ "Thank you for reporting a sale": "Cảm ơn bạn đã báo giao dịch",
+ "We check it against the club's records before it goes into the index. Your name is never published.": "Chúng tôi đối chiếu với hồ sơ của câu lạc bộ trước khi đưa vào chỉ số. Tên của bạn không bao giờ được công bố.",
+ "Profile claim received": "Đã nhận yêu cầu hồ sơ",
+ "We'll email you within two working days to verify your details.": "Chúng tôi sẽ gửi email trong hai ngày làm việc để xác minh thông tin của bạn.",
+ "Message sent": "Đã gửi tin nhắn",
+ "A person reads every message. We usually reply within two working days.": "Mọi tin nhắn đều có người đọc. Chúng tôi thường trả lời trong hai ngày làm việc.",
+ "A confirmation is on its way to {email}.": "Email xác nhận đang được gửi tới {email}.",
+ "That didn't go through": "Gửi không thành công",
+ "Check your connection and try again. Nothing was saved.": "Hãy kiểm tra kết nối và thử lại. Chưa có gì được lưu.",
+ "Done": "Xong",
+ "Try again": "Thử lại"
 }

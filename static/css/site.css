@@ -116,7 +116,6 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.85em;ove
 .fx-note button{margin-left:6px;padding:2px 10px;border:1px solid var(--rule-strong);border-radius:999px;background:var(--panel);color:var(--ink);font:500 13px var(--sans);cursor:pointer}
 .plain-list{list-style:none;padding:0;margin:0 0 1em}
 .plain-list li{padding:12px 0;border-bottom:1px solid var(--rule)}
-@media (min-width:761px) and (max-width:1180px){.nav nav .nav-contact{display:none}}
 .nav nav a{text-decoration:none;padding:10px 0;color:var(--muted)}
 .nav nav a:hover,.nav nav a[aria-current]{color:var(--ink)}
 .nav nav a[aria-current]{box-shadow:inset 0 -1px 0 var(--ink)}
@@ -690,4 +689,64 @@ main>.mast+section,main>.page-head+section{border-top-left-radius:8px;border-top
 main>section:last-of-type:not(.mast):not(.page-head){border-bottom-left-radius:8px;border-bottom-right-radius:8px}
 @media (max-width:720px){main>section:not(.mast):not(.page-head){padding-left:16px;padding-right:16px}}
 @media print{body{background:none}main{padding:0}main>section:not(.mast):not(.page-head){width:auto}}
-@media (min-width:761px) and (max-width:1240px){.nav{gap:10px 18px}.nav nav{gap:2px 16px;font-size:14px}.nav nav .nav-wide{display:none}}
+@media (min-width:761px){
+  .nav.nav-t1{gap:10px 18px}.nav.nav-t1 nav{gap:2px 16px;font-size:14px}.nav.nav-t1 nav .nav-wide{display:none}
+  .nav.nav-t2 nav .nav-contact{display:none}
+  .nav.nav-t3 .nav-tools{order:2;margin-left:auto}
+  .nav.nav-t3 nav{order:3;flex-basis:100%;margin-left:0;justify-content:flex-end;padding-top:2px;border-top:1px solid var(--rule)}
+}
+/* form result pop-up */
+.pop{border:0;padding:0;width:min(420px,calc(100vw - 32px));border-radius:22px;background:var(--panel);color:var(--ink);overflow:hidden;box-shadow:0 40px 90px -30px rgba(6,20,16,.6)}
+.pop::backdrop{background:rgba(8,22,18,.45);backdrop-filter:blur(4px)}
+.pop-head{height:96px;background:var(--mast) url("__WAVE_URI__") center/480px 140px repeat;position:relative}
+.pop-err .pop-head{background-color:#5C2A22}
+.pop-badge{position:absolute;left:50%;bottom:-40px;transform:translateX(-50%);width:84px;height:84px;border-radius:50%;background:var(--panel);display:grid;place-items:center;box-shadow:0 8px 22px -10px rgba(0,0,0,.35)}
+.pop-badge img{width:68px;height:68px;border-radius:50%}
+.pop-badge i{position:absolute;right:-2px;bottom:2px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:#fff;background:#2F7A55;box-shadow:0 0 0 3px var(--panel)}
+.pop-err .pop-badge i{background:var(--seal)}
+.pop-badge i svg{width:17px;height:17px}
+.pop-body{padding:54px 28px 26px;text-align:center}
+.pop-body h2{font:400 28px/1.15 var(--display);margin:0 0 10px}
+.pop-body p{margin:0 auto;max-width:34ch;font-size:15.5px;line-height:1.55;color:var(--muted)}
+.pop-note{margin-top:12px!important;font-size:13.5px!important;color:var(--ink)!important;overflow-wrap:anywhere}
+.pop-btn{margin-top:22px;min-width:150px;justify-content:center}
+@media (prefers-reduced-motion:no-preference){
+  .pop[open]{animation:pop-in .32s cubic-bezier(.2,.9,.25,1.15)}
+  .pop[open]::backdrop{animation:fade-in .25s ease}
+  .pop.closing{animation:pop-out .18s ease forwards}
+  .pop[open] .pop-badge i{animation:tick .45s .18s cubic-bezier(.2,.9,.3,1.4) both}
+  @keyframes pop-in{from{opacity:0;transform:translateY(14px) scale(.96)}}
+  @keyframes pop-out{to{opacity:0;transform:translateY(8px) scale(.98)}}
+  @keyframes fade-in{from{opacity:0}}
+  @keyframes tick{from{transform:scale(0)}}
+}
+/* smooth page-to-page: the header and tab bar stay put while the page underneath fades and lifts in */
+@media (prefers-reduced-motion:no-preference){
+  html{scroll-behavior:smooth}
+  @view-transition{navigation:auto}
+  .nav{view-transition-name:site-nav}
+  .tabbar{view-transition-name:site-tabs}
+  main{view-transition-name:page}
+  .chat-launch{view-transition-name:chat-launch}
+  ::view-transition-old(root),::view-transition-new(root){animation:none}
+  ::view-transition-old(page){animation:vt-out .16s ease-in both}
+  ::view-transition-new(page){animation:vt-in .34s cubic-bezier(.2,.8,.2,1) .04s both}
+  ::view-transition-group(site-nav),::view-transition-group(site-tabs),::view-transition-group(chat-launch){animation-duration:0s}
+  @keyframes vt-out{to{opacity:0;transform:translateY(-6px)}}
+  @keyframes vt-in{from{opacity:0;transform:translateY(12px)}}
+}
+/* lease pills wrap instead of spilling out of their column */
+.b-lease .pill{white-space:normal;line-height:1.3;border-radius:12px}
+.stats dd{overflow-wrap:anywhere}
+/* phones and tablets: club on top, price on its own line, then range and lease side by side */
+@media (max-width:900px){
+  .board-head,.board-ex .board-head{display:none}
+  .board-row,.board-ex .board-row{grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;padding:16px 0}
+  .board-row>span.b-club,.board-ex .board-row>span.b-club{grid-column:1/-1}
+  .board-row>span.b-price,.board-ex .board-row>span.b-price{grid-column:1/-1;grid-row:2;text-align:left;min-width:0}
+  .board-row>span.b-range,.board-ex .board-row>span.b-range{grid-column:1;grid-row:3;text-align:left;font-size:13px;min-width:0}
+  .board-row>span.b-lease,.board-ex .board-row>span.b-lease{grid-column:2;grid-row:3;align-self:start;text-align:right;max-width:min(46vw,240px)}
+  .b-price .kind,.board-ex .b-price .kind{justify-content:flex-start}
+  .b-lease .pill{text-align:right}
+}
+@media (max-width:420px){.stats dd{font-size:16px}}

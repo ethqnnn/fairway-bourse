@@ -627,5 +627,18 @@
  "{price} per lease year": "{price} setiap tahun pajakan",
  "{price} plus fee": "{price} tambah yuran",
  "{years} years": "{years} tahun",
- "We reply by email, usually within two working days, in English or in your own language.": "Kami membalas melalui e-mel, biasanya dalam dua hari bekerja, dalam bahasa Inggeris atau bahasa anda sendiri."
+ "We reply by email, usually within two working days, in English or in your own language.": "Kami membalas melalui e-mel, biasanya dalam dua hari bekerja, dalam bahasa Inggeris atau bahasa anda sendiri.",
+ "You're tracking it": "Anda kini menjejaknya",
+ "We'll email you when the indicative price moves.": "Kami akan menghantar e-mel apabila harga indikatif berubah.",
+ "Thank you for reporting a sale": "Terima kasih kerana melaporkan jualan",
+ "We check it against the club's records before it goes into the index. Your name is never published.": "Kami menyemaknya dengan rekod kelab sebelum ia dimasukkan ke dalam indeks. Nama anda tidak pernah diterbitkan.",
+ "Profile claim received": "Tuntutan profil diterima",
+ "We'll email you within two working days to verify your details.": "Kami akan menghantar e-mel dalam dua hari bekerja untuk mengesahkan butiran anda.",
+ "Message sent": "Mesej dihantar",
+ "A person reads every message. We usually reply within two working days.": "Setiap mesej dibaca oleh manusia. Kami biasanya membalas dalam dua hari bekerja.",
+ "A confirmation is on its way to {email}.": "Pengesahan sedang dihantar ke {email}.",
+ "That didn't go through": "Tidak berjaya dihantar",
+ "Check your connection and try again. Nothing was saved.": "Semak sambungan anda dan cuba lagi. Tiada apa yang disimpan.",
+ "Done": "Selesai",
+ "Try again": "Cuba lagi"
 }

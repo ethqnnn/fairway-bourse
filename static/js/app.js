@@ -51,6 +51,19 @@
     document.addEventListener('keydown', e => { if (e.key === 'Escape' && navEl.classList.contains('open')) { setMenu(false); menuBtn.focus(); } });
     navEl.querySelectorAll('nav a').forEach(a => a.addEventListener('click', () => setMenu(false)));
   }
+  // wide screens: keep the header on one row, dropping the least used links first, then stacking it neatly
+  const fitNav = () => {
+    if (!navEl) return;
+    navEl.classList.remove('nav-t1', 'nav-t2', 'nav-t3');
+    if (innerWidth <= 760) return;
+    const oneRow = () => navEl.getBoundingClientRect().height <= 84;
+    for (const c of ['nav-t1', 'nav-t2', 'nav-t3']) { if (oneRow()) break; navEl.classList.add(c); }
+  };
+  fitNav();
+  let navRaf = 0;
+  addEventListener('resize', () => { cancelAnimationFrame(navRaf); navRaf = requestAnimationFrame(fitNav); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitNav);
+  window.fbFitNav = fitNav;
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const FX = CFG.fx || { rates: { SGD: 1 } };
@@ -64,10 +77,10 @@
   if (CUR !== LOCAL && !FX.rates[CUR]) CUR = LOCAL;
   const native = from => CUR === LOCAL || CUR === from || !FX.rates[from];
   // amount in the chosen currency, split into symbol and number so the symbol can be set small
-  const moneyParts = (n, from = 'SGD') => {
+  const moneyParts = (n, from = 'SGD', compactAt = 1e7) => {
     if (native(from)) return { cur: SYM[from] || from + ' ', amt: Math.round(n).toLocaleString('en-SG') };
     const v = n / FX.rates[from] * FX.rates[CUR];
-    const big = v >= 1e7;
+    const big = v >= compactAt;
     const nf = new Intl.NumberFormat(LOCALE, { style: 'currency', currency: CUR, currencyDisplay: 'narrowSymbol',
       notation: big ? 'compact' : 'standard', maximumFractionDigits: big ? 1 : 0, minimumFractionDigits: 0 });
     const parts = nf.formatToParts(v);
@@ -84,12 +97,23 @@
   const SKIP = 'script,style,textarea,input,select,code,svg,.money,.fx,.prefs,[data-fx-note]';
   function paintMoney(el) {
     const n = Number(el.dataset.v), from = el.dataset.c || 'SGD';
-    const p = el.dataset.k && native(from) && n >= 1e7 ? { cur: SYM[from] || from + ' ', amt: (n / 1e6).toFixed(1).replace(/\.0$/, '') + 'm' } : moneyParts(n, from);
+    const p = el.dataset.k && native(from) && n >= 1e7 ? { cur: SYM[from] || from + ' ', amt: (n / 1e6).toFixed(1).replace(/\.0$/, '') + 'm' } : moneyParts(n, from, el.dataset.k ? 1e6 : 1e7);
     const c = el.querySelector('.cur'), a = el.querySelector('.amt');
     if (c) c.textContent = (native(from) ? '' : '≈') + p.cur;
     if (a) a.textContent = p.amt;
     el.title = native(from) ? '' : orig(n, from);
+    const big = el.closest('.ask-fig,.tool-fig');
+    if (big) fitFig(big);
   }
+  // shrink a headline figure until it fits its column, so long peso or rupiah amounts never spill
+  function fitFig(el) {
+    el.style.fontSize = '';
+    if (!el.clientWidth) return;
+    let fs = parseFloat(getComputedStyle(el).fontSize);
+    while (el.scrollWidth > el.clientWidth + 1 && fs > 22) { fs -= 2; el.style.fontSize = fs + 'px'; }
+  }
+  let fitTimer;
+  window.addEventListener('resize', () => { clearTimeout(fitTimer); fitTimer = setTimeout(() => document.querySelectorAll('.ask-fig,.tool-fig').forEach(fitFig), 120); });
   function paintFx(el) {
     const n = Number(el.dataset.v), from = el.dataset.c || 'SGD';
     el.textContent = native(from) ? el.dataset.orig : fmt(n, from);
@@ -129,6 +153,7 @@
     document.querySelectorAll('.money[data-v]').forEach(paintMoney);
     document.querySelectorAll('.fx[data-v]').forEach(paintFx);
     document.querySelectorAll('[data-cur-label]').forEach(el => { el.textContent = CUR === LOCAL ? T('Local') : CUR; });
+    if (window.fbFitNav) window.fbFitNav();
     document.querySelectorAll('.prefs-curs [data-cur]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.cur === CUR)));
     const note = document.querySelector('[data-fx-note]');
     if (note) {
@@ -282,6 +307,33 @@
   const pc = $('#page-class');
   if (pc) { const v = JSON.parse(pc.textContent).class_uid; for (const h of $$('[data-bind="class_uid"]')) if (!h.value) h.value = v; }
 
+  // branded pop-up for form results
+  const popup = ({ ok, title, body, note }) => {
+    const prev = document.activeElement;
+    const d = document.createElement('dialog');
+    d.className = 'pop ' + (ok ? 'pop-ok' : 'pop-err');
+    d.setAttribute('aria-labelledby', 'pop-title');
+    const esc = x => String(x).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    d.innerHTML = `<div class="pop-head"><span class="pop-badge" aria-hidden="true"><img src="/static/img/birdie.svg" alt="" width="64" height="64"><i>${ok
+      ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12.5l4.5 4.5L19 7.5" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+      : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M12 7v6M12 17h.01" stroke-linecap="round"/></svg>'}</i></span></div>
+      <div class="pop-body"><h2 id="pop-title">${esc(title)}</h2><p>${esc(body)}</p>${note ? `<p class="pop-note">${esc(note)}</p>` : ''}
+      <button type="button" class="btn pop-btn">${esc(ok ? T('Done') : T('Try again'))}</button></div>`;
+    document.body.append(d);
+    const shut = () => { d.classList.add('closing'); setTimeout(() => { d.close(); d.remove(); if (prev && prev.focus) prev.focus(); }, 180); };
+    d.querySelector('.pop-btn').addEventListener('click', shut);
+    d.addEventListener('cancel', e => { e.preventDefault(); shut(); });
+    d.addEventListener('click', e => { if (e.target === d) shut(); });
+    if (d.showModal) d.showModal(); else d.setAttribute('open', '');
+    d.querySelector('.pop-btn').focus();
+  };
+  const DONE = {
+    owner_signups: ["You're tracking it", "We'll email you when the indicative price moves."],
+    sale_reports: ['Thank you for reporting a sale', "We check it against the club's records before it goes into the index. Your name is never published."],
+    broker_claims: ['Profile claim received', "We'll email you within two working days to verify your details."],
+    contact_messages: ['Message sent', 'A person reads every message. We usually reply within two working days.'],
+  };
+
   // forms: insert-only into Supabase when configured
   for (const form of $$('form[data-form]')) {
     form.addEventListener('submit', async ev => {
@@ -323,11 +375,12 @@
         }
         fetch('/api/notify/', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ form: form.dataset.form, row, meta }) }).catch(() => {});
         form.reset();
-        msg.textContent = T({ owner_signups: 'Done. We will email you when the price moves.', sale_reports: 'Sale price received. Thank you.', broker_claims: 'Profile claim received. We will email you to verify it.', contact_messages: "Message sent. We'll reply by email." }[form.dataset.form] || 'Sent.');
-        msg.classList.add('ok');
+        msg.textContent = '';
+        const [title, body] = DONE[form.dataset.form] || ['Message sent', ''];
+        popup({ ok: true, title: T(title), body: T(body), note: row.email ? T('A confirmation is on its way to {email}.', { email: row.email }) : '' });
       } catch (e) {
-        msg.textContent = T('That did not go through. Check your connection and try again.');
-        msg.classList.add('err');
+        msg.textContent = '';
+        popup({ ok: false, title: T("That didn't go through"), body: T('Check your connection and try again. Nothing was saved.') });
       } finally { btn.disabled = false; }
     });
   }

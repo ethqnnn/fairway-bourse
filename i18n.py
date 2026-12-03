@@ -25,6 +25,7 @@ LANGS = {
     "ms": {"name": "Bahasa Melayu", "html": "ms", "hreflang": "ms", "prefix": "/ms", "og": "ms_MY", "intl": "ms-MY", "currency": "MYR"},
     "id": {"name": "Bahasa Indonesia", "html": "id", "hreflang": "id", "prefix": "/id", "og": "id_ID", "intl": "id-ID", "currency": "IDR"},
     "th": {"name": "ไทย", "html": "th", "hreflang": "th", "prefix": "/th", "og": "th_TH", "intl": "th-TH-u-ca-gregory", "currency": "THB"},
+    "fil": {"name": "Filipino", "html": "fil", "hreflang": "fil", "prefix": "/fil", "og": "fil_PH", "intl": "fil-PH", "currency": "PHP"},
     "vi": {"name": "Tiếng Việt", "html": "vi", "hreflang": "vi", "prefix": "/vi", "og": "vi_VN", "intl": "vi-VN", "currency": "VND"},
     "zh": {"name": "中文", "html": "zh-Hans", "hreflang": "zh-Hans", "prefix": "/zh", "og": "zh_CN", "intl": "zh-CN", "currency": "CNY"},
     "ja": {"name": "日本語", "html": "ja", "hreflang": "ja", "prefix": "/ja", "og": "ja_JP", "intl": "ja-JP", "currency": "JPY"},
@@ -34,6 +35,7 @@ MONTHS_EN = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
 MONTHS = {
     "ms": "Jan Feb Mac Apr Mei Jun Jul Ogo Sep Okt Nov Dis".split(),
     "id": "Jan Feb Mar Apr Mei Jun Jul Agu Sep Okt Nov Des".split(),
+    "fil": "Ene Peb Mar Abr May Hun Hul Ago Set Okt Nob Dis".split(),
     "th": "ม.ค. ก.พ. มี.ค. เม.ย. พ.ค. มิ.ย. ก.ค. ส.ค. ก.ย. ต.ค. พ.ย. ธ.ค.".split(),
 }
 

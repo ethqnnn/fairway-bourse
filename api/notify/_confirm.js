@@ -10,6 +10,21 @@ const SERIF = "'Bodoni 72','Didot','Bodoni MT',Georgia,'Times New Roman',serif";
 const SANS = "-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,'Thonburi','Leelawadee UI','PingFang SC','Hiragino Sans','Apple SD Gothic Neo','Microsoft YaHei','Malgun Gothic',sans-serif";
 
 const COPY = {
+  fil: {
+    owner_signups: { subject: 'Sinusubaybayan mo na ang {club}', heading: 'Sinusubaybayan mo na ang iyong membership',
+      intro: 'Mag-e-email kami kapag gumalaw ang indicative price ng iyong {club} membership. Sinusuri ang mga presyo tuwing Lunes.', cta: 'Tingnan ang presyo sa {club} ngayong linggo' },
+    sale_reports: { subject: 'Salamat sa pag-ulat ng iyong benta sa {club}', heading: 'Salamat sa pag-ulat ng benta',
+      intro: 'Sinusuri namin ang bawat ulat laban sa talaan ng paglilipat ng club bago ito isama sa index. Ipapakita ito bilang sold price na buwan lang ang nakasaad. Hindi kailanman ilalathala ang iyong pangalan, email at numero ng membership.', cta: 'Tingnan ang presyo sa {club}' },
+    broker_claims: { subject: 'Natanggap namin ang iyong broker profile claim', heading: 'Natanggap ang iyong profile claim',
+      intro: 'Mag-e-email kami sa loob ng dalawang araw ng trabaho para ma-verify ang iyong detalye. Pagkatapos noon, nakapangalan sa iyo ang mga listing na dala mo at diretso sa iyo ang mga tanong.', cta: 'Tingnan ang pahina para sa broker' },
+    contact_messages: { subject: 'Natanggap namin ang iyong mensahe', heading: 'Salamat, natanggap namin ang iyong mensahe',
+      intro: 'May taong nagbabasa ng bawat mensahe, at karaniwang sumasagot kami sa loob ng dalawang araw ng trabaho. Narito ang kopya ng iyong ipinadala.', cta: 'Bumalik sa presyo ngayong linggo' },
+    details: 'Iyong detalye',
+    labels: { club: 'Club', membership: 'Membership', price: 'Presyo', sold_month: 'Buwan ng benta', includes_transfer_fee: 'Kasama ang transfer fee',
+      role: 'Ikaw ang', intent: 'Balak magbenta', firm: 'Kumpanya', clubs: 'Mga club na hawak mo', topic: 'Tungkol sa', message: 'Mensahe' },
+    footer: 'Natanggap mo ang email na ito dahil gumamit ka ng form sa fairwaybourse.com. Ginagamit lang namin ang iyong email para rito at hindi kailanman ibinabahagi. May tanong? Sumagot lang sa email na ito.',
+    disclaimer: 'Ang Fairway Bourse ay gabay sa presyo, hindi broker. Walang kaugnayan sa anumang club.',
+  },
   ms: {
     owner_signups: { subject: 'Anda kini menjejak {club}', heading: 'Anda kini menjejak keahlian anda',
       intro: 'Kami akan menghantar e-mel apabila harga indikatif keahlian {club} anda berubah. Harga disemak setiap Isnin.', cta: 'Lihat harga {club} minggu ini' },
@@ -138,7 +153,7 @@ const short = (v, n) => String(v === undefined || v === null ? '' : v).replace(/
 
 function monthName(ym, lang) {
   if (!/^\d{4}-\d{2}$/.test(ym || '')) return short(ym, 20);
-  const loc = { en: 'en-SG', zh: 'zh-CN', ja: 'ja-JP', ko: 'ko-KR', ms: 'ms-MY', id: 'id-ID', th: 'th-TH-u-ca-gregory', vi: 'vi-VN' }[lang] || 'en-SG';
+  const loc = { en: 'en-SG', zh: 'zh-CN', ja: 'ja-JP', ko: 'ko-KR', ms: 'ms-MY', id: 'id-ID', th: 'th-TH-u-ca-gregory', vi: 'vi-VN', fil: 'fil-PH' }[lang] || 'en-SG';
   try { return new Date(ym + '-15T00:00:00Z').toLocaleDateString(loc, { year: 'numeric', month: 'long', timeZone: 'UTC' }); } catch { return ym; }
 }
 
@@ -240,7 +255,7 @@ function text(t, copy, info) {
 
 // Returns {subject, html, text} for a form, or null if there's nothing to send.
 function confirmation(form, row, meta) {
-  const raw = String((meta && meta.lang) || row.lang || 'en').slice(0, 2).toLowerCase();
+  const raw = String((meta && meta.lang) || row.lang || 'en').toLowerCase().replace(/[-_].*/, '');
   const lang = COPY[raw] ? raw : 'en';
   const t = COPY[lang], copy = t[form];
   if (!copy) return null;
