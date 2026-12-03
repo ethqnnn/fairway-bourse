@@ -515,7 +515,7 @@ def dataset_ld():
         "@context": "https://schema.org", "@type": "Dataset",
         "name": t("Southeast Asia golf club membership price index"),
         "description": dataset_description(),
-        "url": SITE["url"] + lp("/data/"), "creator": {"@type": "Organization", "name": SITE["name"], "url": SITE["url"]},
+        "url": SITE["url"] + lp("/data/"), "license": SITE["url"] + lp("/data/") + "#licence", "creator": {"@type": "Organization", "name": SITE["name"], "url": SITE["url"]},
         "isAccessibleForFree": False, "spatialCoverage": [t(k["name"]) for k in MARKET["countries"]],
         "temporalCoverage": f"1990-07-01/{MARKET['as_of']}", "dateModified": MARKET["as_of"], "inLanguage": LANGS[I.code]["html"],
         "keywords": ["golf club membership", "Singapore", "Malaysia", "Philippines", "club shares", "membership price", "SICC", "Manila Golf", "KLGCC", "transfer fee", "golf course lease"],
