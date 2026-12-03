@@ -79,7 +79,7 @@
   const fmtMonth = s => new Intl.DateTimeFormat(LOCALE, { year: 'numeric', month: 'short' }).format(new Date(s + 'T00:00:00'));
 
   // ---- currency display: figures written in their local currency are repainted in the chosen one ----
-  const FIG = /(?<![A-Za-z])(S\$|RM|₱|฿|Rp|₫)\s?(\d[\d,]*(?:\.\d+)?)([km](?![a-z]))?/g;
+  const FIG = /(?<![A-Za-z])(S\$|RM|₱|฿|Rp|₫)\s?(\d(?:[\d,]*\d)?(?:\.\d+)?)([km](?![a-z]))?/g;
   const HAS_FIG = /(?<![A-Za-z])(S\$|RM|₱|฿|Rp|₫)\s?\d/;
   const SKIP = 'script,style,textarea,input,select,code,svg,.money,.fx,.prefs,[data-fx-note]';
   function paintMoney(el) {

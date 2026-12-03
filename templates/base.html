@@ -62,7 +62,7 @@
     <a href="{{ u('/markets/') }}"{% if page.section == 'markets' %} aria-current="page"{% endif %}>{{ t("Countries") }}</a>
     <a href="{{ u('/clubs/') }}"{% if page.section == 'clubs' %} aria-current="page"{% endif %}>{{ t("Clubs") }}</a>
     <a href="{{ u('/value/') }}"{% if page.section == 'value' %} aria-current="page"{% endif %}>{{ t("Value a membership") }}</a>
-    <a href="{{ u('/method/') }}"{% if page.section == 'method' %} aria-current="page"{% endif %}>{{ t("How we measure") }}</a>
+    <a class="nav-wide" href="{{ u('/method/') }}"{% if page.section == 'method' %} aria-current="page"{% endif %}>{{ t("How we measure") }}</a>
     <a class="nav-contact" href="{{ u('/contact/') }}"{% if page.section == 'contact' %} aria-current="page"{% endif %}>{{ t("Contact") }}</a>
     <a class="nav-cta" href="{{ u('/report-a-sale/') }}">{{ t("Report a sale") }}</a>
   </nav>
