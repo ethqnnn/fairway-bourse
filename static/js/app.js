@@ -509,20 +509,58 @@
       return `<p>${lines.map(l => inline(l.replace(/^#+\s*/, ''))).join('<br>')}</p>`;
     }).join('');
 
+    const AVA = '/static/img/birdie.svg';
     const add = (role, text, cls) => {
       const el = document.createElement('div');
       el.className = 'msg ' + (cls || (role === 'user' ? 'msg-user' : 'msg-bot'));
-      if (role === 'user') el.textContent = text; else el.innerHTML = render(text);
-      log.append(el); log.scrollTop = log.scrollHeight; return el;
+      if (role === 'user') { el.textContent = text; log.append(el); }
+      else {
+        if (text) el.innerHTML = render(text);
+        const row = document.createElement('div');
+        row.className = 'msg-row';
+        const img = document.createElement('img');
+        img.className = 'chat-ava'; img.src = AVA; img.alt = ''; img.width = 28; img.height = 28;
+        row.append(img, el); log.append(row);
+      }
+      log.scrollTop = log.scrollHeight; return el;
     };
-    const intro = () => add('assistant', T('Ask me about membership prices, transfer fees, course leases or how the index works. I only answer from what this site has on record.'), 'msg-bot msg-note');
+    const typing = () => {
+      const el = add('assistant', '', 'msg-bot msg-typing');
+      el.innerHTML = '<i></i><i></i><i></i><span class="sr-only">' + T('Birdie is checking the record') + '</span>';
+      return el.parentElement;
+    };
+    const intro = () => add('assistant', T("Hi, I'm Birdie. Ask me about membership prices, transfer fees, course leases or how the index works. I only answer from what Fairway Bourse has on record."), 'msg-bot msg-note');
     const paint = () => { log.textContent = ''; intro(); history.forEach(m => (window.fbWrap || (x => x))(add(m.role, m.content))); starters.hidden = history.length > 0; };
 
-    const open = () => { panel.hidden = false; launch.setAttribute('aria-expanded', 'true'); if (!log.childElementCount) paint(); input.focus(); };
-    const close = () => { panel.hidden = true; launch.setAttribute('aria-expanded', 'false'); launch.focus(); };
+    // on phones the panel fills exactly the visible screen, so the keyboard never hides the box
+    const phone = window.matchMedia('(max-width:760px)');
+    const vv = window.visualViewport;
+    const fit = () => {
+      if (panel.hidden || !phone.matches || !vv) { panel.style.height = ''; panel.style.top = ''; return; }
+      panel.style.height = vv.height + 'px';
+      panel.style.top = vv.offsetTop + 'px';
+      log.scrollTop = log.scrollHeight;
+    };
+    if (vv) { vv.addEventListener('resize', fit); vv.addEventListener('scroll', fit); }
+
+    const open = () => {
+      panel.hidden = false; launch.setAttribute('aria-expanded', 'true');
+      document.documentElement.classList.add('chat-open');
+      if (!log.childElementCount) paint();
+      fit();
+      if (!phone.matches) input.focus();
+    };
+    const close = () => {
+      panel.hidden = true; launch.setAttribute('aria-expanded', 'false');
+      document.documentElement.classList.remove('chat-open'); panel.classList.remove('typing');
+      if (!phone.matches) launch.focus();
+    };
     launch.addEventListener('click', open);
     box.querySelector('.chat-close').addEventListener('click', close);
+    box.querySelector('.chat-reset').addEventListener('click', () => { history = []; save(); paint(); input.value = ''; grow(); input.focus(); });
     panel.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+    input.addEventListener('focus', () => { panel.classList.add('typing'); setTimeout(fit, 250); });
+    input.addEventListener('blur', () => { panel.classList.remove('typing'); setTimeout(fit, 250); });
 
     const grow = () => { input.style.height = 'auto'; input.style.height = Math.min(input.scrollHeight, 140) + 'px'; };
     input.addEventListener('input', grow);
@@ -533,7 +571,7 @@
       history.push({ role: 'user', content: q }); save();
       add('user', q); starters.hidden = true; input.value = ''; grow();
       sendBtn.disabled = true;
-      const wait = add('assistant', T('Checking the record'), 'msg-bot msg-wait');
+      const wait = typing();
       let reply;
       try {
         const r = await fetch('/api/chat/', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ messages: history }) });

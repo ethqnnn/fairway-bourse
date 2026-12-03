@@ -244,6 +244,7 @@ MARK = rosette_svg("FAIRWAY-BOURSE-SEAL", "currentColor", 26, "rosette rosette-m
 
 # Words the browser script needs, sent to each page in that page's language.
 JS_KEYS = [
+    "Birdie is checking the record", "Hi, I'm Birdie. Ask me about membership prices, transfer fees, course leases or how the index works. I only answer from what Fairway Bourse has on record.",
     "Switch to light mode", "Switch to dark mode", "Menu", "Close", "Indicative price", "No listing in the last six months",
     "No recent listing", "Last seen asking {price} in {month}", "Ask the club", "Buyer pays in total", "Seller keeps", "{price} plus fee",
     "{price} less fee", "{years} years", "See every {club} listing", "Last seen asking in {month}; too old to count", "No listing recorded yet",

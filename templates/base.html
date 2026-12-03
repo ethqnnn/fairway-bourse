@@ -99,14 +99,18 @@
   <p class="foot-small">{{ t("Updated {date}.", date=fmt_date(market.as_of)) }} {{ t("Not affiliated with any club. Club names belong to their clubs.") }}{% if public_config.fx.source %} {{ t("Exchange rates:") }} <a href="https://www.exchangerate-api.com" rel="nofollow noopener">ExchangeRate-API</a>.{% endif %}</p>
 </footer>
 <div class="chat" data-chat>
-  <button class="chat-launch" type="button" aria-expanded="false" aria-controls="chat-panel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 5.5h16v10H10l-4.5 3.5v-3.5H4z" stroke-linejoin="round"/></svg><span>{{ t("Ask a question") }}</span></button>
-  <section id="chat-panel" class="chat-panel" role="dialog" aria-labelledby="chat-h" hidden>
+  <button class="chat-launch" type="button" aria-expanded="false" aria-controls="chat-panel"><img class="chat-ava" src="/static/img/birdie.svg" alt="" width="34" height="34"><span>{{ t("Ask Birdie") }}</span></button>
+  <section id="chat-panel" class="chat-panel" role="dialog" aria-modal="true" aria-labelledby="chat-h" hidden>
     <header class="chat-head">
-      <div><h2 id="chat-h">{{ t("Ask {name}", name=site.name) }}</h2><p>{{ t("Answers come only from the prices, sources and rules on this site.") }}</p></div>
-      <button class="icon-btn chat-close" type="button" aria-label="{{ t('Close the assistant') }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      <img class="chat-ava chat-ava-lg" src="/static/img/birdie.svg" alt="" width="44" height="44">
+      <div class="chat-id"><h2 id="chat-h">Birdie</h2><p>{{ t("Your price guide. Answers only from the Fairway Bourse record.") }}</p></div>
+      <button class="chat-icon chat-reset" type="button" aria-label="{{ t('Start a new chat') }}" title="{{ t('Start a new chat') }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3M4.5 4.5v3.8h3.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button class="chat-icon chat-close" type="button" aria-label="{{ t('Close the assistant') }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke-linecap="round"/></svg></button>
     </header>
     <div class="chat-log" aria-live="polite"></div>
     <div class="chat-starters">
+      <p class="chat-try">{{ t("Try asking") }}</p>
+      <div class="chat-chips">
       {% if page.club %}{% set cs = page.club.short %}
       <button type="button">{{ t("What does a {club} membership cost now?", club=cs) }}</button>
       <button type="button">{{ t("How much lease is left at {club}?", club=cs) }}</button>
@@ -116,20 +120,23 @@
       <button type="button">{{ t("How is the indicative price worked out?") }}</button>
       <button type="button">{{ t("Which club costs least per year of lease?") }}</button>
       {% endif %}
+      </div>
     </div>
     <form class="chat-form">
       <label class="sr-only" for="chat-input">{{ t("Your question") }}</label>
-      <textarea id="chat-input" rows="1" maxlength="1200" placeholder="{{ t('Ask about prices, fees or leases') }}" enterkeyhint="send"></textarea>
-      <button class="chat-send" type="submit" aria-label="{{ t('Send') }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="chat-box">
+        <textarea id="chat-input" rows="1" maxlength="1200" placeholder="{{ t('Ask about prices, fees or leases') }}" enterkeyhint="send"></textarea>
+        <button class="chat-send" type="submit" aria-label="{{ t('Send') }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 19V6M6.5 11.5L12 6l5.5 5.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+      <p class="chat-foot">{{ t("A guide, not financial advice. Check with the club or a broker before you act.") }}</p>
     </form>
-    <p class="chat-foot">{{ t("A guide, not financial advice. Check with the club or a broker before you act.") }}</p>
   </section>
 </div>
 <nav class="tabbar" aria-label="{{ t('Quick links') }}">
   <a href="{{ u('/') }}"{% if page.section == 'home' %} aria-current="page"{% endif %}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 19V9M9.3 19V5M14.7 19v-7M20 19v-11" stroke-linecap="round"/></svg><span>{{ t("Prices") }}</span></a>
   <a href="{{ u('/clubs/') }}"{% if page.section == 'clubs' %} aria-current="page"{% endif %}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 20V4l10 4-10 4" stroke-linejoin="round" stroke-linecap="round"/><path d="M4 20h10" stroke-linecap="round"/></svg><span>{{ t("Clubs") }}</span></a>
   <a href="{{ u('/value/') }}"{% if page.section == 'value' %} aria-current="page"{% endif %}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="5" y="3.5" width="14" height="17" rx="2.5"/><path d="M8.5 7.5h7M8.5 12h1.5M14 12h1.5M8.5 16h1.5M14 16h1.5" stroke-linecap="round"/></svg><span>{{ t("Value") }}</span></a>
-  <button type="button" data-open-chat><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 5.5h16v10H10l-4.5 3.5v-3.5H4z" stroke-linejoin="round"/></svg><span>{{ t("Ask") }}</span></button>
+  <button type="button" data-open-chat><img class="tab-ava" src="/static/img/birdie.svg" alt="" width="26" height="26"><span>{{ t("Ask Birdie") }}</span></button>
   <button type="button" data-open-more aria-controls="more-sheet" aria-expanded="false"{% if page.section in ['markets', 'guides', 'leases', 'method', 'report', 'brokers', 'data', 'contact'] %} data-current{% endif %}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="6" cy="12" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="18" cy="12" r="1.3" fill="currentColor"/></svg><span>{{ t("More") }}</span></button>
 </nav>
 <div class="sheet-backdrop" data-sheet-backdrop hidden></div>
