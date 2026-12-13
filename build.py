@@ -700,6 +700,7 @@ def build_language(code):
         paths += build_guides()
         paths += build_for_sale()
         paths += build_reports()
+        paths += build_privacy()
     return paths
 
 
@@ -1123,6 +1124,36 @@ def build_reports():
                                                   "jsonld": [crumbs_ld([("Index", "/"), ("Reports", "/reports/")])], "en_only": True},
                       cards=cards, index_label="Reports"))
     return out
+
+
+def build_privacy():
+    """English-only privacy notice for the forms (Singapore PDPA style: purpose, consent, access, withdrawal)."""
+    email = SITE.get("contact_email") or "support@fairwaybourse.com"
+    g = {"lede": "What we collect through the forms on this site, why, who sees it, and how to have it changed or deleted.",
+         "answer": f"We only collect what you type into a form. We use it to reply to you, send the price alerts you ask for and, only if you tick the box, introduce you to up to three membership brokers. Write to {email} to see, correct or delete your details at any time.",
+         "crumbs": [], "faqs": [],
+         "sections": [
+             {"h": "What we collect", "body": ["Only what you enter in a form: your email address, and where the form asks for them your name, phone number, firm, the club and membership you own or want to sell, a price, and your message. We also note which page the form was on and its language. The site sets no advertising or tracking cookies; your language, currency and theme choices are kept in your own browser."]},
+             {"h": "Why we use it", "steps": [
+                 "<strong>To reply to you</strong> when you send a message, claim a broker profile or report a sale.",
+                 "<strong>To send price alerts</strong> for a membership you ask us to track. Email us at any time to stop them.",
+                 "<strong>To introduce you to membership brokers</strong> when you ask for a valuation or to sell, and only if you tick the consent box. We pass your name, contact details and membership to no more than three brokers who cover your club. They may pay us a referral fee if a sale goes through; you pay us nothing.",
+                 "<strong>To check reported sale prices</strong> before they go into the index. Names and membership numbers are never published."]},
+             {"h": "Who handles it", "body": [
+                 "Form entries are stored with Supabase and emails are sent through Resend, both acting on our behalf. Brokers receive your details only as described above. We never sell your details or add you to any other list."]},
+             {"h": "How long we keep it", "body": [
+                 "As long as we need it for the reason you gave it, and no longer than two years after our last contact with you, unless you ask us to delete it sooner."]},
+             {"h": "Your choices", "body": [
+                 f"You can ask to see the details we hold about you, correct them, withdraw your consent to broker introductions, or have them deleted. Email <a href=\"mailto:{email}\">{email}</a> and we will act within 30 days. If you withdraw consent after an introduction, we will ask the brokers to stop contacting you."]},
+             {"h": "Contact", "body": [
+                 f"Questions about this notice or your data go to our data protection contact at <a href=\"mailto:{email}\">{email}</a>."]},
+         ],
+         "related": [("/contact/", "Contact us"), ("/method/", "How we measure")]}
+    path = "/privacy/"
+    return [render("guide.html", path, {"title": "Privacy notice | " + SITE["name"], "description": g["answer"], "section": "privacy", "kind": "guide",
+                                        "h1": "Privacy notice", "lede": g["lede"], "en_only": True,
+                                        "jsonld": [crumbs_ld([("Index", "/"), ("Privacy notice", path)])]},
+                   guide={**g, "as_of": "2026-12-13", "no_meta": True}, guides=[], slug="privacy")]
 
 def write_email_lookup():
     """Club and membership names for the confirmation emails (api/notify/_clubs.json)."""

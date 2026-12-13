@@ -213,6 +213,7 @@
   <label class="consent" for="{{ id_prefix }}-consent"><input id="{{ id_prefix }}-consent" type="checkbox" name="consent" value="yes" required data-name="{{ t('the consent box') }}">
     <span>{{ t("I agree that Fairway Bourse may share my name, contact details and membership with up to three membership brokers, so they can contact me about selling it.") }}</span></label>
   <button class="btn" type="submit">{{ t("Get my membership valued") }}</button>
+  <p class="fineprint"><a href="{{ u('/privacy/', 'en') }}">{{ t("How we handle your details") }}</a></p>
   <p class="form-msg" role="status"></p>
 </form>
 {% endmacro %}

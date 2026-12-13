@@ -3,14 +3,14 @@
 {% block main %}
 <section class="page-head">
   <div class="wrap narrow">
-    <nav class="crumbs" aria-label="Breadcrumb"><a href="{{ u('/') }}">{{ t("Register") }}</a> / {% if page.kind == 'guide' %}{% for label, p in (guide.crumbs or [('Guides', '/guides/')]) %}<a href="{{ u(p, 'en') }}">{{ label }}</a> / {% endfor %}<span>{{ page.h1 }}</span>{% else %}<span>{{ index_label or 'Guides' }}</span>{% endif %}</nav>
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="{{ u('/') }}">{{ t("Register") }}</a> / {% if page.kind == 'guide' %}{% for label, p in (guide.crumbs if guide.crumbs is not none else [('Guides', '/guides/')]) %}<a href="{{ u(p, 'en') }}">{{ label }}</a> / {% endfor %}<span>{{ page.h1 }}</span>{% else %}<span>{{ index_label or 'Guides' }}</span>{% endif %}</nav>
     <h1>{{ page.h1 }}</h1>
     <p class="lede">{{ page.lede }}</p>
     {% if page.kind == 'guide' %}
     <div class="guide-answer">
-      <p class="guide-answer-label">The short answer</p>
+      <p class="guide-answer-label">{{ 'In short' if guide.no_meta else 'The short answer' }}</p>
       <p>{{ guide.answer }}</p>
-      <p class="guide-meta">Updated {{ fmt_date(guide.as_of or market.as_of) }} from {{ 'that month' if guide.as_of and guide.as_of != market.as_of else 'this week' }}'s prices. Every figure links to its source.</p>
+      {% if not guide.no_meta %}<p class="guide-meta">Updated {{ fmt_date(guide.as_of or market.as_of) }} from {{ 'that month' if guide.as_of and guide.as_of != market.as_of else 'this week' }}'s prices. Every figure links to its source.</p>{% endif %}
     </div>
     {% endif %}
   </div>
@@ -48,7 +48,7 @@
     <ul>{% for p, label in guide.related %}<li><a href="{{ u(p, 'en') }}">{{ label }}</a></li>{% endfor %}
     {% for sl, title in guides if sl != slug %}<li><a href="{{ u('/guides/' ~ sl ~ '/', 'en') }}">{{ title }}</a></li>{% endfor %}</ul>
   </div>
-  <p class="fineprint">A guide, not financial or legal advice. Clubs approve every transfer and set their own fees; confirm the details with the club before you pay.</p>
+  {% if not guide.no_meta %}<p class="fineprint">A guide, not financial or legal advice. Clubs approve every transfer and set their own fees; confirm the details with the club before you pay.</p>{% endif %}
 </div></article>
 {% endif %}
 {% endblock %}
