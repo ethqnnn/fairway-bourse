@@ -31,7 +31,9 @@ jobs:
         run: |
           git config user.name "fairway-bourse-bot"
           git config user.email "bot@users.noreply.github.com"
-          git add data/
+          # the build also refreshes these tracked files; save them too so the pull below never trips on them
+          git add data/ translations/missing.json api/notify/_clubs.json
+          git checkout -- . 2>/dev/null || true
           git diff --cached --quiet && exit 0
           git commit -m "Daily prices $(date -u +%F)" -m "$(cat data/daily_report.md)"
           git pull --rebase
