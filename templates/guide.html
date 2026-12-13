@@ -1,15 +1,16 @@
 {% extends "base.html" %}
+{% from "macros.html" import sell_form with context %}
 {% block main %}
 <section class="page-head">
   <div class="wrap narrow">
-    <nav class="crumbs" aria-label="Breadcrumb"><a href="{{ u('/') }}">{{ t("Register") }}</a> / {% if page.kind == 'guide' %}<a href="{{ u('/guides/', 'en') }}">Guides</a> / <span>{{ page.h1 }}</span>{% else %}<span>Guides</span>{% endif %}</nav>
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="{{ u('/') }}">{{ t("Register") }}</a> / {% if page.kind == 'guide' %}{% for label, p in (guide.crumbs or [('Guides', '/guides/')]) %}<a href="{{ u(p, 'en') }}">{{ label }}</a> / {% endfor %}<span>{{ page.h1 }}</span>{% else %}<span>{{ index_label or 'Guides' }}</span>{% endif %}</nav>
     <h1>{{ page.h1 }}</h1>
     <p class="lede">{{ page.lede }}</p>
     {% if page.kind == 'guide' %}
     <div class="guide-answer">
       <p class="guide-answer-label">The short answer</p>
       <p>{{ guide.answer }}</p>
-      <p class="guide-meta">Updated {{ fmt_date(market.as_of) }} from this week's prices. Every figure links to its source.</p>
+      <p class="guide-meta">Updated {{ fmt_date(guide.as_of or market.as_of) }} from {{ 'that month' if guide.as_of and guide.as_of != market.as_of else 'this week' }}'s prices. Every figure links to its source.</p>
     </div>
     {% endif %}
   </div>
@@ -19,7 +20,7 @@
 <section class="band"><div class="wrap narrow">
   <ul class="guide-list">
     {% for g in cards %}
-    <li><a href="{{ u('/guides/' ~ g.slug ~ '/', 'en') }}"><strong>{{ g.title }}</strong><span>{{ g.answer }}</span></a></li>
+    <li><a href="{{ u(g.path or ('/guides/' ~ g.slug ~ '/'), 'en') }}"><strong>{{ g.title }}</strong><span>{{ g.answer }}</span></a></li>
     {% endfor %}
   </ul>
 </div></section>
@@ -36,14 +37,15 @@
   {% endif %}
   {% for p in s.after or [] %}<p>{{ p | safe }}</p>{% endfor %}
   {% if s.steps %}<ol class="guide-steps">{% for st in s.steps %}<li>{{ st | safe }}</li>{% endfor %}</ol>{% endif %}
+  {% if s.sell %}<div class="guide-sell">{{ sell_form('sf', clubs=guide.sell_clubs) }}</div>{% endif %}
   {% endfor %}
 
-  <h2>Questions</h2>
+  {% if guide.faqs %}<h2>Questions</h2>{% endif %}
   {% for q in guide.faqs %}<details class="faq"{% if loop.first %} open{% endif %}><summary>{{ q.q }}</summary><p>{{ q.a }}</p></details>{% endfor %}
 
   <div class="guide-related">
     <p>Keep going</p>
-    <ul>{% for p, label in guide.related %}<li><a href="{{ p }}">{{ label }}</a></li>{% endfor %}
+    <ul>{% for p, label in guide.related %}<li><a href="{{ u(p, 'en') }}">{{ label }}</a></li>{% endfor %}
     {% for sl, title in guides if sl != slug %}<li><a href="{{ u('/guides/' ~ sl ~ '/', 'en') }}">{{ title }}</a></li>{% endfor %}</ul>
   </div>
   <p class="fineprint">A guide, not financial or legal advice. Clubs approve every transfer and set their own fees; confirm the details with the club before you pay.</p>

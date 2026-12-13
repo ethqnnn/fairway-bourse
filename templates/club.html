@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% from "macros.html" import sgd, money, src, track_form, lease_pill with context %}
+{% from "macros.html" import sgd, money, src, track_form, lease_pill, sell_form with context %}
 {% block main %}
 {% set h = club.headline or club.reference or club.classes[0] %}{% set cur = club.currency %}{% set ref = h.reference if not h.indicative else none %}
 <section class="page-head page-head-club">
@@ -178,6 +178,21 @@
     </ul>
   </div>
   </details>
+</section>
+
+<section class="band band-rule" id="sell" aria-labelledby="sell-h">
+  <div class="wrap two">
+    <div class="prose">
+      <h2 id="sell-h">{{ t("Sell your {club} membership", club=club.short) }}</h2>
+      <p>{{ t("Most memberships change hands through brokers, and a broker who already has buyers waiting can sell faster and for more. We'll check your membership against this week's prices and introduce you to brokers who cover {club}.", club=club.short) }}</p>
+      <ul class="plain-list">
+        <li>{{ t("A free valuation based on this week's listings and broker prices.") }}</li>
+        <li>{{ t("No fee from you to us. Brokers charge their usual commission only if they sell it.") }}</li>
+        <li>{{ t("Your details go only to the brokers you agree to, never onto the site.") }}</li>
+      </ul>
+    </div>
+    {{ sell_form('sf', club=club) }}
+  </div>
 </section>
 
 <section class="band band-rule">

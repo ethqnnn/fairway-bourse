@@ -7,6 +7,7 @@
     <h1>{{ page.h1 }}</h1>
     <p class="lede">{{ page.lede }}</p>
     <p class="answer-line">{{ summary }}</p>
+    {% if country.code in ('SG', 'MY', 'PH') %}<p class="head-link"><a href="{{ u('/for-sale/' ~ country.slug ~ '/', 'en') }}">{{ t("See every membership for sale in {country}", country=country_name(country.code)) }}</a></p>{% endif %}
     <dl class="stats country-stats">
       <div><dt>{{ t("Clubs with prices") }}</dt><dd>{{ priced_clubs | selectattr('sort_value') | list | length }}</dd></div>
       <div><dt>{{ t("Live listings") }}</dt><dd>{{ country.ask_count }}</dd></div>

@@ -16,6 +16,7 @@ import json
 import os
 import posixpath
 import re
+from html import escape as html_escape
 import shutil
 import sys
 from datetime import date, timedelta
@@ -573,7 +574,7 @@ def build_language(code):
     home_q = home_faqs()
     open_markets = [k for k in MARKET["countries"] if k["tier"] != "thin"]
     paths.append(render("home.html", "/", {
-        "title": t("Golf club membership prices in Singapore and Southeast Asia this week") + " | " + SITE["name"],
+        "title": t("Golf membership prices in Singapore and Southeast Asia, updated weekly") + " | " + SITE["name"],
         "description": t("What golf memberships and club shares are asking this week in Singapore, Malaysia and the Philippines: SICC, Sentosa, Manila Golf, Wack Wack, Saujana, Tropicana and more, with transfer fees and sources. Updated every Monday."),
         "section": "home", "jsonld": [org_ld(), site_ld(), dataset_ld(), faq_ld(home_q)],
     }, faqs=home_q, priced_clubs=len(priced), week_of=week_of.isoformat(), open_markets=open_markets,
@@ -646,6 +647,10 @@ def build_language(code):
         r = c["reference"]
         if h:
             desc = t("{club} membership is {price} ({cls}) as of {date}.", club=c["name"], price=cash(h["indicative"], cur), cls=cls_name(h), date=fmt_date(MARKET["as_of"])) + " "
+            if h.get("transfer_fee"):
+                desc += t("Transfer fee {fee}.", fee=cash(h["transfer_fee"], cur)) + " "
+            if c["ask_count"]:
+                desc += t("{n} for sale now.", n=c["ask_count"]) + " "
         elif r:
             desc = t("{club} last reported price: {price} ({cls}), {month}.", club=c["name"], price=cash(r["reference"]["price"], cur), cls=cls_name(r), month=fmt_month(r["reference"]["posted"])) + " "
         else:
@@ -653,8 +658,13 @@ def build_language(code):
         desc += t("Every listing, broker price, transfer fee, monthly fee and lease date, with sources.") if c["has_lease"] else t("Every listing, reported price and source, updated every Monday.")
         headline_price = cash(h["indicative"], cur) if h else cash(r["reference"]["price"], cur) if r else t("latest listings")
         word = t("share price") if c["country"] == "PH" else t("membership price")
+        # searchers type the full club name ("keppel club", "alabang country club"), so use it when it fits
+        tname = c["name"] if len(c["name"]) <= 26 else c["short"]
+        title = t("{club} {word} {when}: {price}", club=tname, word=word, when=when, price=headline_price)
+        if c["ask_count"] and len(title) < 58:
+            title += t(", {n} for sale", n=c["ask_count"])
         paths.append(render("club.html", f"/clubs/{c['id']}/", {
-            "title": t("{club} {word} {when}: {price}", club=c["short"], word=word, when=when, price=headline_price) + " | " + SITE["name"],
+            "title": title + " | " + SITE["name"],
             "description": desc, "section": "clubs", "club": c, "jsonld": ld,
         }, club=c, country=country_of(c), buying=t(COUNTRY_TEXT[c["country"]]["buying"]), summary=club_summary(c), all_listings=listings, history_series=series, history_title=htitle, faqs=faqs, class_rosettes=class_rosettes, club_data=club_data, club_sources=club_sources))
 
@@ -666,7 +676,7 @@ def build_language(code):
         ("value", "/value/", t("Value a golf club membership"), t("The going price, what the transfer fee adds, and the years of golf the lease still covers."),
          t("Golf membership valuation tool"), t("Estimate what a golf club membership in Singapore, Malaysia or the Philippines is worth: going price, transfer fee and, in Singapore, lease left and price per lease year.")),
         ("leases", "/leases/", t("Singapore golf course lease expiry dates"), t("Which courses close, when, and what happens to the land."),
-         t("Singapore golf course closures and lease dates"), t("Lease end dates for every Singapore golf course: Warren and Orchid close in 2030, Keppel Sime and SICC Bukit become public, Tanah Merah Garden ends 2035.")),
+         t("When Singapore golf courses close: Keppel, Orchid, Warren and SICC Bukit"), t("Keppel Club, Orchid, Warren and SICC's Bukit course close at the end of 2030, Tanah Merah's Garden course in 2035. Every Singapore golf lease date, and what it does to membership prices.")),
         ("method", "/method/", t("How we measure membership prices"), t("Plain rules, applied the same way every week."),
          t("How the {name} is calculated", name=SITE["name"]), t("Sources, the indicative price method and the checks behind every figure.")),
         ("report", "/report-a-sale/", t("Report a sale price"), t("Tell us what a membership actually sold for. Names are never published."),
@@ -688,12 +698,14 @@ def build_language(code):
                                                   "section": kind, "jsonld": ld}))
     if I.code == "en":
         paths += build_guides()
+        paths += build_for_sale()
+        paths += build_reports()
     return paths
 
 
 # ---------- guides (English only): long-form answers built from this week's data ----------
 GUIDE_LIST = [
-    ("how-to-buy-a-golf-membership-in-singapore", "How to buy a golf club membership in Singapore"),
+    ("how-to-buy-a-golf-membership-in-singapore", "Golf membership in Singapore: prices and how to buy"),
     ("philippine-golf-club-shares-explained", "Philippine golf club shares explained"),
     ("golf-membership-costs-southeast-asia", "Golf membership costs across Southeast Asia compared"),
 ]
@@ -759,7 +771,7 @@ def guide_singapore():
             {"q": "Can a foreigner buy a golf club membership in Singapore?",
              "a": "Yes, at clubs that offer foreign memberships. These are a separate class with their own price and transfer fee, and the club must still approve you."},
         ],
-        "related": [("/clubs/", "All club prices"), ("/value/", "Value a membership"), ("/leases/", "Singapore lease dates")],
+        "related": [("/for-sale/singapore/", "Memberships for sale in Singapore"), ("/clubs/", "All club prices"), ("/value/", "Value a membership"), ("/leases/", "Singapore lease dates")],
     }
 
 
@@ -889,6 +901,229 @@ def build_guides():
     return out
 
 
+
+# ---------- memberships for sale (English only): every live advert and broker price, by country ----------
+FOR_SALE = [("SG", "singapore", "Golf memberships for sale in Singapore"),
+            ("MY", "malaysia", "Golf memberships for sale in Malaysia"),
+            ("PH", "philippines", "Golf club shares for sale in the Philippines")]
+
+
+def _e(x):
+    return html_escape(str(x), quote=True)
+
+
+def _live(e):
+    return (AS_OF - date.fromisoformat(e["posted"])).days <= MARKET["window_days"]
+
+
+def for_sale_page(code, slug, h1):
+    cur = next(k["currency"] for k in MARKET["countries"] if k["code"] == code)
+    clubs = [c for c in MARKET["clubs"] if c["country"] == code and c["has_page"]]
+    ads, boards, refs = [], [], []
+    for c in clubs:
+        for k in c["classes"]:
+            for e in k["listings"]:
+                if _live(e):
+                    ads.append((c, k, e))
+            for e in k["quotes"]:
+                if e["type"] == "quote" and not e.get("stale"):
+                    boards.append((c, k, e))
+        r = c["headline"] or c["reference"]
+        if r:
+            refs.append((c, r))
+    ads.sort(key=lambda x: (x[0]["name"], -x[2]["price"]))
+    boards.sort(key=lambda x: (x[0]["name"], -x[2]["price"]))
+    word = "share" if code == "PH" else "membership"
+    club_link = lambda c: _link(f"/clubs/{c['id']}/", _e(c["name"]))
+    sections = []
+    prices = [e["price"] for _, _, e in ads] + [e["price"] for _, _, e in boards]
+    n_clubs = len({c["id"] for c, _, _ in ads} | {c["id"] for c, _, _ in boards})
+    where = "the Philippines" if code == "PH" else country_name(code)
+    rng = country_range(code)
+    if prices:
+        answer = (f"As of {fmt_date(MARKET['as_of'])}, {len(ads)} {word}s are advertised for sale"
+                  + (f" and {len({e['source_id'] for _, _, e in boards})} brokers publish prices" if boards else "")
+                  + f" across {n_clubs} clubs in {where}."
+                  + (f" Going prices run from {cash(rng[0][1], cur)} at {rng[0][0]['name']} to {cash(rng[1][1], cur)} at {rng[1][0]['name']}, before the club's transfer fee." if rng else ""))
+    else:
+        priced = [(c, r) for c, r in refs]
+        lo = min(priced, key=lambda x: (x[1].get("indicative") or x[1]["reference"]["price"]))
+        hi = max(priced, key=lambda x: (x[1].get("indicative") or x[1]["reference"]["price"]))
+        pv = lambda r: r.get("indicative") or r["reference"]["price"]
+        answer = (f"No {word}s are advertised publicly in {where} this week; they change hands through licensed club share brokers. "
+                  f"The latest reported prices run from {cash(pv(lo[1]), cur)} at {lo[0]['name']} to {cash(pv(hi[1]), cur)} at {hi[0]['name']}.")
+    if ads:
+        rows = [[club_link(c), _e(cls_name(k)) if k else "Not stated", cash(e["price"], cur), fmt_date(e["posted"]),
+                 f'<a href="{_e(e["source_url"])}" rel="nofollow noopener">{_e(MARKET["sources"][e["source_id"]]["publisher"])}</a>'
+                 if re.match(r"https?://", e.get("source_url") or "") else _e(MARKET["sources"][e["source_id"]]["publisher"])]
+                for c, k, e in ads]
+        sections.append({"h": f"Every {word} advertised for sale", "body": [
+            f"Public adverts from the last six months, highest asking price first for each club. Asking prices are where a negotiation starts; "
+            f"each club page shows the indicative price, the range and the last completed sales."],
+            "table": {"head": ["Club", "Membership", "Asking", "Posted", "Advert"], "rows": rows}})
+    if boards:
+        rows = [[club_link(c), _e(cls_name(k)), cash(e["price"], cur), fmt_date(e["posted"]),
+                 _src_link(e["source_id"]) + (" (seller asking)" if "Seller asking" in (e.get("detail") or "") else "")] for c, k, e in boards]
+        sections.append({"h": "Brokers' prices this week", "body": [
+            "Membership brokers publish the price they would sell at, or a seller's asking price they hold. Each broker counts once in the indicative price."],
+            "table": {"head": ["Club", "Membership", "Broker price", "Board date", "Broker"], "rows": rows}})
+    if not ads and not boards and refs:
+        rows = []
+        for c, r in refs:
+            if r.get("indicative"):
+                rows.append([club_link(c), _e(cls_name(r)), cash(r["indicative"], cur), "Indicative price this week"])
+            else:
+                rows.append([club_link(c), _e(cls_name(r)), cash(r["reference"]["price"], cur), _e(reference_text(r))])
+        sections.append({"h": f"Latest {word} prices by club", "body": [
+            "Philippine club shares trade through licensed brokers, who rarely advertise in public. These are the latest prices reported by brokers, the press and the clubs' own filings."],
+            "table": {"head": ["Club", "Share", "Price", "What it is"], "rows": rows}})
+    if code == "SG":
+        steps = [
+            "<strong>Check the lease.</strong> Keppel, Orchid, Warren and SICC's Bukit course close at the end of 2030. A cheap membership at a closing course can cost more per year of golf. " + _link("/leases/", "See every lease date") + ".",
+            "<strong>Compare the advert with the indicative price</strong> on the club page, and with brokers' last completed sales.",
+            "<strong>Agree who pays the transfer fee</strong> and put it in writing. Clubs leave it to buyer and seller.",
+            "<strong>Apply to the club.</strong> Every transfer needs the club's approval before you pay in full.",
+            _link("/guides/how-to-buy-a-golf-membership-in-singapore/", "The full guide to buying in Singapore") + "."]
+    elif code == "MY":
+        steps = ["<strong>Read the advert closely.</strong> Malaysian adverts often leave out whether the transfer fee is included, and family and single memberships are priced differently.",
+                 "<strong>Ask the club for its transfer fee and rules</strong> before you agree a price. The club approves every buyer.",
+                 "<strong>Compare with the indicative price</strong> on the club page and the range of recent adverts.",
+                 "<strong>Pay only once the club has approved the transfer.</strong>"]
+    else:
+        steps = ["<strong>Use a licensed club share broker.</strong> Shares change hands through brokers, who check the share's papers and handle the transfer.",
+                 "<strong>Budget for transfer fees and taxes</strong> on top of the share price.",
+                 "<strong>Remember the club must still accept you.</strong> Owning a share gives you the right to apply for membership.",
+                 _link("/guides/philippine-golf-club-shares-explained/", "Philippine club shares explained") + "."]
+    sections.append({"h": "Before you buy", "steps": steps})
+    sections.append({"h": f"Selling a {word}?", "body": [
+        "Tell us what you have and we'll tell you what it could sell for this week, then introduce you to brokers who cover your club. It costs you nothing to ask."], "sell": True})
+    faqs = [
+        {"q": f"Where can I buy a golf {word} in {where}?",
+         "a": (f"From an existing owner, through a public advert or a membership broker. This page lists every advert and broker price we have on record this week." if code != "PH"
+               else "From an existing shareholder, usually through a licensed club share broker. The club must then accept you as a member.")},
+        {"q": "Are asking prices negotiable?",
+         "a": "Usually. Asking prices are where a negotiation starts, and completed sales are often lower. Compare an advert with the indicative price and the last completed sales on the club page."},
+        {"q": "Who pays the transfer fee?",
+         "a": "Buyer and seller agree it between them, and an advert may or may not include it. Put it in writing before you pay a deposit."},
+    ]
+    title = f"{h1} ({fmt_month(AS_OF)})"
+    if ads:
+        title += f": {len(ads)} listed"
+    return {"lede": f"Every {word} advertised for sale and every broker price we have on record this week, with links to the original adverts. Updated every Monday.",
+            "answer": answer, "sections": sections, "faqs": faqs, "title": title,
+            "crumbs": [("For sale", "/for-sale/")], "sell_clubs": clubs,
+            "related": [(f"/markets/{slug}/", f"{country_name(code)} prices by club"), ("/value/", "Value a membership")] + [(f"/for-sale/{s2}/", h2) for c2, s2, h2 in FOR_SALE if c2 != code]}
+
+
+def _page_ld(title, desc, path, faqs, crumbs):
+    article = {"@context": "https://schema.org", "@type": "Article", "headline": title, "description": desc,
+               "dateModified": MARKET["as_of"], "author": {"@type": "Organization", "name": SITE["name"], "url": SITE["url"] + "/"},
+               "publisher": {"@type": "Organization", "name": SITE["name"], "url": SITE["url"] + "/"}, "mainEntityOfPage": SITE["url"] + path}
+    return [article, crumbs_ld(crumbs), faq_ld(faqs)]
+
+
+def build_for_sale():
+    out, cards = [], []
+    for code, slug, h1 in FOR_SALE:
+        g = for_sale_page(code, slug, h1)
+        path = f"/for-sale/{slug}/"
+        out.append(render("guide.html", path, {"title": g["title"] + " | " + SITE["name"], "description": g["answer"], "section": "for-sale",
+                                              "kind": "guide", "h1": h1, "lede": g["lede"], "en_only": True,
+                                              "jsonld": _page_ld(h1, g["answer"], path, g["faqs"], [("Index", "/"), ("For sale", "/for-sale/"), (h1, path)])},
+                          guide=g, guides=[], slug=slug))
+        cards.append({"path": path, "title": h1, "answer": g["answer"]})
+    out.append(render("guide.html", "/for-sale/", {"title": "Golf memberships and club shares for sale in Southeast Asia | " + SITE["name"],
+                                                   "description": "Every golf membership and club share advertised for sale in Singapore, Malaysia and the Philippines, with brokers' prices, updated every Monday.",
+                                                   "section": "for-sale", "kind": "index", "h1": "Memberships for sale",
+                                                   "lede": "Every advert and broker price we have on record this week, by country.",
+                                                   "jsonld": [crumbs_ld([("Index", "/"), ("For sale", "/for-sale/")])], "en_only": True},
+                      cards=cards, index_label="For sale"))
+    return out
+
+
+# ---------- monthly market report (English only). Each month's report is kept once the month is over ----------
+REPORTS = ROOT / "data" / "reports"
+
+
+def report_now():
+    month = AS_OF.strftime("%Y-%m")
+    label = AS_OF.strftime("%B %Y")
+    rows_by_country, movers, closing = {}, [], []
+    total_ads = 0
+    for k in MARKET["countries"]:
+        code, cur = k["code"], k["currency"]
+        cc = [c for c in MARKET["clubs"] if c["country"] == code and c["has_page"]]
+        rows = []
+        for c in cc:
+            h = c["headline"]
+            if h:
+                vp = h.get("vs_prior")
+                rows.append([_link(f"/clubs/{c['id']}/", _e(c["name"])), _e(cls_name(h)), cash(h["indicative"], cur),
+                             (f"{vp['pct']:+.1f}% vs last sale" if vp else "–"), str(c["ask_count"])])
+                if vp:
+                    movers.append((vp["pct"], c, h, cur))
+            elif c["reference"]:
+                r = c["reference"]
+                rows.append([_link(f"/clubs/{c['id']}/", _e(c["name"])), _e(cls_name(r)), cash(r["reference"]["price"], cur),
+                             f"Last reported {fmt_month(r['reference']['posted'])}", str(c["ask_count"])])
+            total_ads += c["ask_count"]
+            for co in c["closing_courses"]:
+                closing.append(f"{_e(c['name'])}: {_e(co['name'])} course, {fmt_date(co['lease_end'])}")
+        if rows:
+            rows_by_country[k["name"]] = rows
+    up = sorted([m for m in movers if m[0] > 0], key=lambda m: -m[0])[:3]
+    down = sorted([m for m in movers if m[0] < 0], key=lambda m: m[0])[:3]
+    sicc = CLUBS["sicc"]["headline"]
+    sg_rng = country_range("SG")
+    answer = (f"In {label}, {MARKET['ask_count']} adverts and {MARKET['broker_count']} brokers' price boards fed the index across {sum(len(r) for r in rows_by_country.values())} clubs. "
+              + (f"Singapore ran from {cash(sg_rng[0][1], 'SGD')} at {sg_rng[0][0]['name']} to {cash(sg_rng[1][1], 'SGD')} at {sg_rng[1][0]['name']}" if sg_rng else "")
+              + (f", with SICC's local ordinary membership at {cash(sicc['indicative'], 'SGD')}." if sicc else "."))
+    sections = []
+    def mv(m):
+        pct, c, h, cur = m
+        link = _link("/clubs/" + c["id"] + "/", _e(c["name"]))
+        return f"{link} {_e(cls_name(h))}: {cash(h['indicative'], cur)}, {pct:+.1f}% against its last completed sale"
+    if up or down:
+        sections.append({"h": "Where prices stand against the last completed sale", "body": [
+            "The indicative price is the middle of current asking prices and broker boards. Comparing it with the club's last completed sale shows which way sellers are leaning."]
+            + (["<strong>Asking above the last sale:</strong> " + "; ".join(mv(m) for m in up) + "."] if up else [])
+            + (["<strong>Asking below the last sale:</strong> " + "; ".join(mv(m) for m in down) + "."] if down else [])})
+    for country, rows in rows_by_country.items():
+        sections.append({"h": f"{country}", "table": {"head": ["Club", "Membership", "Price", "Against last sale", "Adverts"], "rows": rows}})
+    if closing:
+        sections.append({"h": "Lease watch", "body": ["Courses whose land lease ends soon, which weighs on what their memberships are worth: " + "; ".join(closing) + ". " + _link("/leases/", "Every lease date") + "."]})
+    sections.append({"h": "Using these figures", "body": [
+        f"Journalists and researchers are welcome to quote any figure with credit to Fairway Bourse and a link to this report. "
+        f"Every number links to a club page, where each price shows its source and date. For a price history or a custom cut of the data, {_link('/data/', 'ask us')}."]})
+    return {"month": month, "label": label, "as_of": MARKET["as_of"],
+            "title": f"Golf membership market report, {label}",
+            "lede": f"What golf memberships and club shares were asking across Southeast Asia in {label}, from the Fairway Bourse index. Figures as of {fmt_date(MARKET['as_of'])}.",
+            "answer": answer, "sections": sections, "faqs": [], "related": [("/for-sale/", "Memberships for sale"), ("/clubs/", "Every club's prices"), ("/data/", "Data requests")]}
+
+
+def build_reports():
+    REPORTS.mkdir(parents=True, exist_ok=True)
+    now = report_now()
+    (REPORTS / f"{now['month']}.json").write_text(json.dumps(now, ensure_ascii=False, indent=1) + "\n")
+    out, cards = [], []
+    for f in sorted(REPORTS.glob("*.json"), reverse=True):
+        g = json.loads(f.read_text())
+        path = f"/reports/{g['month']}/"
+        crumbs = [("Index", "/"), ("Reports", "/reports/"), (g["label"], path)]
+        g["crumbs"] = [("Reports", "/reports/")]
+        out.append(render("guide.html", path, {"title": g["title"] + " | " + SITE["name"], "description": g["answer"], "section": "reports", "kind": "guide",
+                                              "h1": g["title"], "lede": g["lede"], "en_only": True, "og_type": "article",
+                                              "jsonld": _page_ld(g["title"], g["answer"], path, [], crumbs)[:2]},
+                          guide=g, guides=[], slug=g["month"]))
+        cards.append({"path": path, "title": g["title"], "answer": g["answer"]})
+    out.append(render("guide.html", "/reports/", {"title": "Monthly golf membership market reports | " + SITE["name"],
+                                                  "description": "Monthly reports on golf membership and club share prices in Singapore, Malaysia and the Philippines, from the Fairway Bourse index.",
+                                                  "section": "reports", "kind": "index", "h1": "Market reports",
+                                                  "lede": "A monthly snapshot of the index, free to quote with credit.",
+                                                  "jsonld": [crumbs_ld([("Index", "/"), ("Reports", "/reports/")])], "en_only": True},
+                      cards=cards, index_label="Reports"))
+    return out
+
 def write_email_lookup():
     """Club and membership names for the confirmation emails (api/notify/_clubs.json)."""
     reg = json.loads((ROOT / "data" / "registry.json").read_text())
@@ -975,7 +1210,9 @@ def write_chat_context():
           "The site is also available in Malay (/ms/), Indonesian (/id/), Thai (/th/), Vietnamese (/vi/), Chinese (/zh/), Japanese (/ja/) and Korean (/ko/), and prices can be shown in other currencies, converted at the week's exchange rate.", "",
           "Key pages: " + "; ".join(f"{n}: {base}{p}" for n, p in [("Home and price board", "/"), ("Countries", "/markets/"), ("All clubs", "/clubs/"), ("Value a membership", "/value/"),
                                                                     ("Singapore lease expiry dates", "/leases/"), ("How we measure", "/method/"), ("Report a sale", "/report-a-sale/"),
-                                                                    ("For brokers", "/brokers/"), ("Data requests", "/data/"), ("Contact us", "/contact/")]), "",
+                                                                    ("For brokers", "/brokers/"), ("Data requests", "/data/"), ("Contact us", "/contact/"),
+                                                                    ("Memberships for sale", "/for-sale/"), ("Sell your membership (free valuation and broker introductions, on every club page)", "/clubs/"),
+                                                                    ("Monthly market report", "/reports/")]), "",
           "## Glossary", "",
           "- Indicative price: the median (middle value) of asking prices from individual listings in the last six months plus each broker's current board price (each broker counts once). Not a sold price.",
           "- Last reported price: for a club with no live listing, the most recent price reported by a broker, the press or the club's own filing in the last 18 months. Not an indicative price; always say who reported it and when.",
@@ -1053,7 +1290,9 @@ def write_chat_context():
         L += ["", f"### {c['short']} questions", ""] + [f"Q: {f['q']}\nA: {f['a']}" for f in club_faqs(c)] + [""]
     L += ["## General questions", ""] + [f"Q: {f['q']}\nA: {f['a']}" for f in home_faqs()] + [""]
     for name, path in [("How we measure", "/method/"), ("Singapore lease expiry dates", "/leases/"), ("Report a sale", "/report-a-sale/"),
-                       ("For brokers", "/brokers/"), ("Data requests", "/data/"), ("Value a membership", "/value/"), ("Contact us", "/contact/")]:
+                       ("For brokers", "/brokers/"), ("Data requests", "/data/"), ("Value a membership", "/value/"), ("Contact us", "/contact/"),
+                       ("Memberships for sale in Singapore", "/for-sale/singapore/"), ("Memberships for sale in Malaysia", "/for-sale/malaysia/"),
+                       ("Club shares for sale in the Philippines", "/for-sale/philippines/")]:
         L += [f"## Page: {name} ({base}{path})", "", _page_text(path), ""]
     L += ["## Sources", ""] + [f"- {s['title']}: {s['url']}" for s in MARKET["sources"].values()]
     (OUT / "chat-context.md").write_text("\n".join(L) + "\n")

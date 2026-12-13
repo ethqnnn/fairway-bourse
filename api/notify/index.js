@@ -26,8 +26,9 @@ const TO = {
 const FORMS = {
   contact_messages: row => {
     const topic = clean(row.topic, 40) || 'general';
-    const to = topic === 'data' ? TO.data : topic === 'broker' ? TO.brokers : TO.support;
-    return { to, subject: `Contact form (${topic}): ${clean(row.name, 60) || 'no name'}` };
+    const to = topic === 'data' ? TO.data : topic === 'broker' || topic === 'selling' ? TO.brokers : TO.support;
+    const lead = topic === 'selling' && /^Seller lead/.test(String(row.message || ''));
+    return { to, subject: lead ? `Seller lead: ${clean(row.name, 60) || 'no name'}` : `Contact form (${topic}): ${clean(row.name, 60) || 'no name'}` };
   },
   sale_reports: row => ({ to: TO.prices, subject: `Sale reported: ${clean(row.club_id, 40) || 'club not given'}, ${clean(row.price, 20) || 'no price'}` }),
   broker_claims: row => ({ to: TO.brokers, subject: `Broker profile claim: ${clean(row.firm, 80) || clean(row.name, 60) || 'no name'}` }),

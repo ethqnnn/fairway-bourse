@@ -684,11 +684,11 @@ html.chat-open,html.chat-open body{overflow:hidden}
 body{background:var(--mast) url("__WAVE_URI__") center top/480px 140px repeat}
 main{padding-bottom:clamp(14px,4vw,56px)}
 .foot{background:transparent}
-main>section:not(.mast):not(.page-head){background:var(--paper);width:min(1320px,calc(100% - 2 * clamp(10px,2.6vw,40px)));margin-inline:auto;box-sizing:border-box}
-main>.mast+section,main>.page-head+section{border-top-left-radius:8px;border-top-right-radius:8px}
-main>section:last-of-type:not(.mast):not(.page-head){border-bottom-left-radius:8px;border-bottom-right-radius:8px}
-@media (max-width:720px){main>section:not(.mast):not(.page-head){padding-left:16px;padding-right:16px}}
-@media print{body{background:none}main{padding:0}main>section:not(.mast):not(.page-head){width:auto}}
+main>:is(section,article):not(.mast):not(.page-head){background:var(--paper);width:min(1320px,calc(100% - 2 * clamp(10px,2.6vw,40px)));margin-inline:auto;box-sizing:border-box}
+main>.mast+:is(section,article),main>.page-head+:is(section,article){border-top-left-radius:8px;border-top-right-radius:8px}
+main>:is(section,article):last-child:not(.mast):not(.page-head){border-bottom-left-radius:8px;border-bottom-right-radius:8px}
+@media (max-width:720px){main>:is(section,article):not(.mast):not(.page-head){padding-left:16px;padding-right:16px}}
+@media print{body{background:none}main{padding:0}main>:is(section,article):not(.mast):not(.page-head){width:auto}}
 @media (min-width:761px){
   .nav.nav-t1{gap:10px 18px}.nav.nav-t1 nav{gap:2px 16px;font-size:14px}.nav.nav-t1 nav .nav-wide{display:none}
   .nav.nav-t2 nav .nav-contact{display:none}
@@ -750,3 +750,11 @@ main>section:last-of-type:not(.mast):not(.page-head){border-bottom-left-radius:8
   .b-lease .pill{text-align:right}
 }
 @media (max-width:420px){.stats dd{font-size:16px}}
+
+/* seller form consent */
+.form .consent{display:flex;align-items:flex-start;gap:10px;font-weight:400;font-size:14px;line-height:1.45;margin:14px 0 4px;cursor:pointer}
+.form .consent input{flex:0 0 auto;width:18px;height:18px;min-height:18px;margin:2px 0 0;accent-color:var(--bond)}
+.page-head .head-link{margin:10px 0 0;font-size:15px}
+.page-head .head-link a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.guide-sell{margin:18px 0 8px}
+.guide-sell .form{max-width:560px}

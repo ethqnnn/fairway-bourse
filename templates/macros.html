@@ -178,3 +178,41 @@
   <p class="form-msg" role="status"></p>
 </form>
 {% endmacro %}
+
+{% macro sell_form(id_prefix, clubs=None, club=None) %}
+<form class="form panel panel-pad sell-form" id="{{ id_prefix }}" data-form="contact_messages" data-compose="sell"
+      data-done-title="{{ t('Thanks, we have your details') }}" data-done-body="{{ t('We will reply within two working days with what your membership could sell for and how to sell it.') }}" novalidate>
+  <h3>{{ t("Selling your membership?") }}</h3>
+  <p>{{ t("Tell us what you have. We'll tell you what it could sell for and put you in touch with membership brokers who can sell it. Asking costs you nothing.") }}</p>
+  <input type="hidden" name="topic" value="selling">
+  <input type="hidden" name="lang" value="{{ I.code }}">
+  {% if club %}
+  <input type="hidden" name="sell_club" value="{{ club.name }}">
+  <label for="{{ id_prefix }}-class">{{ t("Membership") }}</label>
+  <select id="{{ id_prefix }}-class" name="sell_class">{% for k in club.classes %}<option value="{{ k.name }} ({{ k.uid }})">{{ cls_name(k) }}</option>{% endfor %}</select>
+  {% else %}
+  <label for="{{ id_prefix }}-club">{{ t("Club") }}</label>
+  <select id="{{ id_prefix }}-club" name="sell_club" required>{% for c in clubs %}<option value="{{ c.name }}">{{ c.name }}</option>{% endfor %}</select>
+  <label for="{{ id_prefix }}-class">{{ t("Membership type (optional)") }}</label>
+  <input id="{{ id_prefix }}-class" name="sell_class" maxlength="80">
+  {% endif %}
+  <label for="{{ id_prefix }}-price">{{ t("Price you have in mind (optional)") }}</label>
+  <input id="{{ id_prefix }}-price" name="sell_price" inputmode="numeric" maxlength="20">
+  <label for="{{ id_prefix }}-when">{{ t("When do you want to sell?") }}</label>
+  <select id="{{ id_prefix }}-when" name="sell_when">
+    <option value="within three months">{{ t("Within three months") }}</option>
+    <option value="within a year">{{ t("Within a year") }}</option>
+    <option value="valuation only">{{ t("I only want a valuation") }}</option>
+  </select>
+  <label for="{{ id_prefix }}-name">{{ t("Your name") }}</label>
+  <input id="{{ id_prefix }}-name" name="name" required autocomplete="name" maxlength="120">
+  <label for="{{ id_prefix }}-email">{{ t("Email") }}</label>
+  <input id="{{ id_prefix }}-email" name="email" type="email" required autocomplete="email" maxlength="200">
+  <label for="{{ id_prefix }}-phone">{{ t("Phone or WhatsApp (optional)") }}</label>
+  <input id="{{ id_prefix }}-phone" name="phone" type="tel" autocomplete="tel" maxlength="40">
+  <label class="consent" for="{{ id_prefix }}-consent"><input id="{{ id_prefix }}-consent" type="checkbox" name="consent" value="yes" required data-name="{{ t('the consent box') }}">
+    <span>{{ t("I agree that Fairway Bourse may share my name, contact details and membership with up to three membership brokers, so they can contact me about selling it.") }}</span></label>
+  <button class="btn" type="submit">{{ t("Get my membership valued") }}</button>
+  <p class="form-msg" role="status"></p>
+</form>
+{% endmacro %}

@@ -341,7 +341,7 @@
       const msg = $('.form-msg', form);
       msg.className = 'form-msg';
       const invalid = [...form.elements].find(el => el.willValidate && !el.checkValidity());
-      if (invalid) { msg.textContent = T('Please complete: {field}.', { field: ((form.querySelector(`label[for="${invalid.id}"]`) || {}).textContent || invalid.name) }); msg.classList.add('err'); invalid.focus(); return; }
+      if (invalid) { msg.textContent = T('Please complete: {field}.', { field: invalid.dataset.name || ((form.querySelector(`label[for="${invalid.id}"]`) || {}).textContent || invalid.name).trim() }); msg.classList.add('err'); invalid.focus(); return; }
       const row = {};
       const fd = new FormData(form);
       for (const [k, v] of fd.entries()) {
@@ -349,6 +349,13 @@
         else row[k] = v;
       }
       if (row.price) row.price = Number(row.price);
+      if (form.dataset.compose === 'sell') {
+        // the seller form saves as a contact message: fold its extra fields into the message text
+        row.message = ['Seller lead', `Club: ${row.sell_club || ''}`, `Membership: ${row.sell_class || 'not given'}`,
+          `Price in mind: ${row.sell_price || 'not given'}`, `Timing: ${row.sell_when || ''}`,
+          `Agreed to be introduced to up to three brokers: ${row.consent === 'yes' ? 'yes' : 'no'}`].join('\n');
+        for (const k of ['sell_club', 'sell_class', 'sell_price', 'sell_when', 'consent']) delete row[k];
+      }
       row.page = location.pathname;
       if (!CFG.supabase_url || !CFG.supabase_anon_key) {
         msg.textContent = T('This preview is not connected to a database yet, so nothing was sent.');
@@ -376,8 +383,8 @@
         fetch('/api/notify/', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ form: form.dataset.form, row, meta }) }).catch(() => {});
         form.reset();
         msg.textContent = '';
-        const [title, body] = DONE[form.dataset.form] || ['Message sent', ''];
-        popup({ ok: true, title: T(title), body: T(body), note: row.email ? T('A confirmation is on its way to {email}.', { email: row.email }) : '' });
+        const [title, body] = form.dataset.doneTitle ? [form.dataset.doneTitle, form.dataset.doneBody || ''] : DONE[form.dataset.form] || ['Message sent', ''];
+        popup({ ok: true, title: form.dataset.doneTitle ? title : T(title), body: form.dataset.doneTitle ? body : T(body), note: row.email ? T('A confirmation is on its way to {email}.', { email: row.email }) : '' });
       } catch (e) {
         msg.textContent = '';
         popup({ ok: false, title: T("That didn't go through"), body: T('Check your connection and try again. Nothing was saved.') });
