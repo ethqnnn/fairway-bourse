@@ -20,7 +20,7 @@
       "headers": [
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; script-src 'self' 'sha256-FLgGNGtr+dWx0Wf5RkRfJU/rjL+sFhafSKscyfDbOF4=' 'sha256-BF7bDRWM73dbAq4T+7wzv57Cc8MY/X/TNzpMdyIQdcU=' 'inline-speculation-rules'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://sbkmuxplavksdlidknxd.supabase.co; frame-src 'none'; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; manifest-src 'self'; worker-src 'self'; upgrade-insecure-requests"
+          "value": "default-src 'self'; script-src 'self' 'sha256-xJy0xqaU6O+kVPQ1tfFwlII3C0wzVYhumuvEEmtno0o=' 'sha256-BF7bDRWM73dbAq4T+7wzv57Cc8MY/X/TNzpMdyIQdcU=' 'inline-speculation-rules'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://sbkmuxplavksdlidknxd.supabase.co; frame-src 'none'; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; manifest-src 'self'; worker-src 'self'; upgrade-insecure-requests"
         },
         {
           "key": "Strict-Transport-Security",
