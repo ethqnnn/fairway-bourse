@@ -121,7 +121,7 @@
    "kind": "listing"
   },
   "news-watch": {
-   "title": "Prices reported in the press, found by our monthly news check",
+   "title": "Prices reported in the press, found by our weekly news check",
    "url": "https://www.fairwaybourse.com/method/",
    "published": null,
    "publisher": "Press report",
@@ -233,6 +233,13 @@
    "url": "https://www.fairwaybourse.com/method/",
    "published": "2026-12-02",
    "publisher": "Public advert (recorded by hand)"
+  },
+  "countryclub-ph": {
+   "title": "countryclub.ph: Philippine country club share market board",
+   "url": "https://countryclub.ph/",
+   "published": null,
+   "publisher": "countryclub.ph",
+   "kind": "broker"
   }
  },
  "clubs": [

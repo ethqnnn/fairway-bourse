@@ -272,53 +272,49 @@ COUNTRY_TEXT = {
         "h1": "Singapore golf membership prices",
         "lede": "Transferable memberships at Singapore's private clubs, priced every week from public listings and three brokers' price boards. Most courses sit on state land leases, so the years left on the lease matter as much as the price.",
         "resale": "Yes. Most private clubs in Singapore have transferable memberships that owners sell through adverts and membership brokers. The club must approve the buyer and charges a transfer fee; buyer and seller agree who pays it.",
-        "sources": "Public adverts recorded by hand, the price boards of Singolf Services, Tee Up Marketing and Active Golf Services, Tee Up's yearly prices back to 1990, the clubs' own fees and transfer records, and the Ministry of Law's lease announcements.",
+        "sources": ["Singolf Services", "Tee Up Marketing, with yearly prices back to 1990", "Active Golf Services", "The clubs' own fees and transfer records", "Ministry of Law lease announcements", "Public adverts", "Sale prices reported to us by owners"],
         "buying": "A transferable membership: the right to use the club, which the club must approve you for. It lasts as long as the club holds its land lease.",
-        "how": ["Public adverts recorded by hand, including Carousell Singapore", "Price boards of three membership brokers, every Monday",
-                "Yearly prices back to 1990 from Tee Up Marketing", "Club fee pages and SICC's monthly transfer approvals", "Sale prices reported to us by owners"],
+        "how": ["Singolf Services", "Tee Up Marketing, with yearly prices back to 1990", "Active Golf Services", "The clubs' own fees and transfer records", "Ministry of Law lease announcements", "Public adverts", "Sale prices reported to us by owners"],
     },
     "MY": {
         "h1": "Malaysia golf membership prices",
         "lede": "Malaysian clubs sell transferable memberships, and owners resell them through adverts and membership brokers. Prices here are asking prices in ringgit. The club approves every buyer and charges a transfer fee on every sale.",
         "resale": "Yes. Most proprietary golf clubs in Malaysia allow members to sell their membership. You agree a price with the seller, the club approves you, and the club's transfer fee is paid on top unless the advert says it is included.",
-        "sources": "Adverts we record by hand, because Carousell Malaysia and Mudah.my do not allow automated collection, price feeds from brokers who agree to share them, and prices reported in the press.",
+        "sources": ["Active Golf Services", "Public adverts", "Prices reported in the press", "Sale prices reported to us by owners"],
         "buying": "A transferable membership: the right to use the club, which the club must approve you for. Most Malaysian golf clubs also charge a transfer fee and a monthly subscription. Family and single memberships are priced separately.",
-        "how": ["Adverts recorded by hand from Carousell Malaysia", "Adverts recorded by hand from Mudah.my, which does not allow automated collection",
-                "Price feeds from brokers who agree to share them", "Prices reported in the Malaysian press, checked monthly", "Sale prices reported to us by owners"],
+        "how": ["Active Golf Services", "Public adverts", "Prices reported in the press", "Sale prices reported to us by owners"],
     },
     "PH": {
         "h1": "Philippine golf club share prices",
         "lede": "Philippine golf clubs are owned by their members through proprietary shares. The shares are registered with the SEC and change hands through licensed club share brokers. Owning a share does not make you a member: the club still has to accept you. Prices here are in pesos.",
         "resale": "Yes, by buying a share from an existing shareholder, usually through a licensed club share broker. The club must then approve you as a member, and transfer fees and taxes apply on top of the share price.",
-        "sources": "Prices reported by club share brokers and Leechiu Property Consultants in the press, the high and low bid prices that each club lists in its annual report to the SEC, and public adverts recorded by hand.",
+        "sources": ["countryclub.ph", "Philippine clubs' annual reports to the SEC", "Prices reported in the press, including club share brokers and Leechiu Property Consultants", "Public adverts", "Sale prices reported to us by owners"],
         "buying": "A proprietary share in the club, registered with the SEC. The share gives you the right to apply for membership; the club must still accept you. Some clubs also lease shares out to non-owners for a yearly fee.",
-        "how": ["Prices reported by club share brokers and Leechiu Property Consultants in the press, checked monthly",
-                "Quarterly high and low bid prices from the clubs' annual reports to the SEC, checked monthly",
-                "Adverts recorded by hand from Carousell Philippines", "Sale prices reported to us by owners"],
+        "how": ["countryclub.ph", "Philippine clubs' annual reports to the SEC", "Prices reported in the press, including club share brokers and Leechiu Property Consultants", "Public adverts", "Sale prices reported to us by owners"],
     },
     "TH": {
         "h1": "Thailand golf membership prices",
         "lede": "Most Thai clubs sell memberships themselves, often as lifetime or long-term memberships, and many cannot be transferred. Resale prices are rarely published. We watch the main clubs and add a price as soon as one is reported.",
         "resale": "Sometimes. Some Thai clubs allow a membership to be transferred for a fee, and some memberships come bundled with property on the course. Many cannot be resold at all, so ask the club before you agree anything.",
-        "sources": "Prices reported in the Thai and regional press, checked monthly, and sale prices reported to us by owners.",
+        "sources": ["Prices reported in the press", "Sale prices reported to us by owners"],
         "buying": "Usually a lifetime or long-term membership sold by the club. Whether it can be transferred depends on the club's rules.",
-        "how": ["Prices reported in the press, checked monthly", "Sale prices reported to us by owners"],
+        "how": ["Prices reported in the press", "Sale prices reported to us by owners"],
     },
     "ID": {
         "h1": "Indonesia golf membership prices",
         "lede": "Indonesian clubs mostly sell memberships themselves, and resale happens privately. We watch the main Jakarta clubs and add a price as soon as one is reported.",
         "resale": "At some clubs, yes, through private sales that the club approves. Resale prices are rarely published, so ask the club about its transfer rules first.",
-        "sources": "Prices reported in the Indonesian press, checked monthly, and sale prices reported to us by owners.",
+        "sources": ["Prices reported in the press", "Sale prices reported to us by owners"],
         "buying": "A membership sold by the club or, at some clubs, transferred from an existing member with the club's approval.",
-        "how": ["Prices reported in the press, checked monthly", "Sale prices reported to us by owners"],
+        "how": ["Prices reported in the press", "Sale prices reported to us by owners"],
     },
     "VN": {
         "h1": "Vietnam golf membership prices",
         "lede": "Vietnamese clubs sell long-term member cards. Some can be transferred for a fee: Vinpearl Golf, for example, charges 10% of its current card price on cards of 10 years or more. Resale prices are rarely published, so we watch the main clubs and add a price as soon as one is reported.",
         "resale": "At some clubs, yes. Long-term member cards can often be transferred for a fee set by the club. Short-term cards usually cannot.",
-        "sources": "Prices reported in the Vietnamese press, checked monthly, the clubs' own published card prices, and sale prices reported to us by owners.",
+        "sources": ["Prices reported in the press", "Clubs' own published card prices", "Sale prices reported to us by owners"],
         "buying": "A member card for a fixed term, sold by the club. Long-term cards can often be transferred for a fee.",
-        "how": ["Prices reported in the press, checked monthly", "Clubs' own published card prices", "Sale prices reported to us by owners"],
+        "how": ["Prices reported in the press", "Clubs' own published card prices", "Sale prices reported to us by owners"],
     },
 }
 
@@ -402,10 +398,7 @@ def home_faqs():
         {"q": t("How often are prices updated?"),
          "a": t("Every Monday. Each club page shows the date of every listing and broker price counted.")},
         {"q": t("Where does the data come from?"),
-         "a": t("In Singapore: public adverts recorded by hand, the price boards of three membership brokers (Singolf Services, Tee Up Marketing and Active Golf Services), "
-                "Tee Up's yearly price history back to 1990, the clubs' own published fees and transfer records, and government lease announcements. "
-                "In Malaysia and the Philippines: public adverts, prices reported by brokers and the press, and Philippine clubs' annual reports to the SEC. "
-                "Every figure links to its source.")},
+         "a": t("All prices come from credible sources. In Singapore: the price boards of three membership brokers (Singolf Services, Tee Up Marketing and Active Golf Services), Tee Up's yearly prices back to 1990, the clubs' own fees and transfer records, public adverts and government lease announcements. Elsewhere: broker boards, the press, Philippine clubs' annual reports to the SEC and public adverts. Every figure links to its source.")},
     ]
 
 
@@ -426,7 +419,9 @@ def country_faqs(code):
                     "a": t("We have not recorded a resale price in {country} yet. Clubs here mostly sell memberships themselves, so ask the club for its current price. "
                            "If you have bought or sold one, reporting the price helps everyone.", country=name)})
     out.append({"q": t("Can I buy a membership from another member in {country}?", country=name), "a": t(COUNTRY_TEXT[code]["resale"])})
-    out.append({"q": t("Where do the {country} prices come from?", country=country_name(code)), "a": t(COUNTRY_TEXT[code]["sources"])})
+    out.append({"q": t("Where do the {country} prices come from?", country=country_name(code)),
+                "a": t("All {country} prices come from credible sources: {list}. Every figure links to its source.", country=name,
+                       list=t("; ").join(t(x) for x in COUNTRY_TEXT[code]["sources"]))})
     return out
 
 

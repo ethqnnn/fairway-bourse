@@ -677,5 +677,19 @@
  "How we handle your details": "我们如何处理您的资料",
  "Privacy": "隐私",
  "Outside Singapore the same rules apply. In Malaysia we record adverts by hand from sites that do not allow automated collection, such as Carousell Malaysia and Mudah.my. In the Philippines, where clubs are owned through shares, we read the high and low bid prices each club reports to the SEC in its annual report, and prices that club share brokers and Leechiu Property Consultants give the press.": "新加坡以外采用同样规则。在马来西亚，我们人工记录Carousell Malaysia和Mudah.my等不允许自动采集网站上的广告。在以股份形式拥有俱乐部的菲律宾，我们读取各俱乐部在提交给SEC的年报中列出的最高和最低出价，以及俱乐部股份经纪和Leechiu Property Consultants向媒体提供的价格。",
- "Before any page is read, our program checks two things that same day: that the site is on our source register with a decision that allows it, and that the site's robots.txt file allows the page. If either says no, or the file cannot be read, the page is skipped. Sites whose terms forbid automated collection, or that sit behind a bot check, are never read by a program.": "在读取任何网页之前，我们的程序会在当天检查两件事：该网站已列入我们的来源登记表，且登记的决定允许读取；该网站的robots.txt文件允许读取该网页。只要其中一项不允许，或无法读取该文件，就跳过该网页。条款禁止自动采集或设有机器人验证的网站，程序一律不读取。"
+ "Before any page is read, our program checks two things that same day: that the site is on our source register with a decision that allows it, and that the site's robots.txt file allows the page. If either says no, or the file cannot be read, the page is skipped. Sites whose terms forbid automated collection, or that sit behind a bot check, are never read by a program.": "在读取任何网页之前，我们的程序会在当天检查两件事：该网站已列入我们的来源登记表，且登记的决定允许读取；该网站的robots.txt文件允许读取该网页。只要其中一项不允许，或无法读取该文件，就跳过该网页。条款禁止自动采集或设有机器人验证的网站，程序一律不读取。",
+ "All prices come from credible sources, listed below. Every figure on the site links to the one it came from.": "所有价格均来自可靠来源，列于下方。网站上的每个数字都链接到其出处。",
+ "References": "参考资料",
+ "Public adverts": "公开广告",
+ "The clubs' own fees and transfer records": "俱乐部自行公布的费用和转让记录",
+ "Philippine clubs' annual reports to the SEC": "菲律宾俱乐部提交给SEC的年报",
+ "Prices reported in the press": "媒体报道的价格",
+ "Tee Up Marketing, with yearly prices back to 1990": "Tee Up Marketing，含1990年以来的历年价格",
+ "Ministry of Law lease announcements": "新加坡律政部关于地契的公告",
+ "Prices reported in the press, including club share brokers and Leechiu Property Consultants": "媒体报道的价格，包括俱乐部股份经纪和Leechiu Property Consultants提供的价格",
+ "All {country} prices come from credible sources: {list}. Every figure links to its source.": "{country}的所有价格均来自可靠来源：{list}。每个数字都链接到其出处。",
+ "All prices come from credible sources. In Singapore: the price boards of three membership brokers (Singolf Services, Tee Up Marketing and Active Golf Services), Tee Up's yearly prices back to 1990, the clubs' own fees and transfer records, public adverts and government lease announcements. Elsewhere: broker boards, the press, Philippine clubs' annual reports to the SEC and public adverts. Every figure links to its source.": "所有价格均来自可靠来源。在新加坡：三家会籍经纪的价格板（Singolf Services、Tee Up Marketing和Active Golf Services）、Tee Up自1990年以来的历年价格、俱乐部自行公布的费用和转让记录、公开广告以及政府的地契公告。在其他国家：经纪价格板、媒体报道、菲律宾俱乐部提交给SEC的年报以及公开广告。每个数字都链接到其出处。",
+ "Singolf Services": "Singolf Services",
+ "Active Golf Services": "Active Golf Services",
+ "countryclub.ph": "countryclub.ph"
 }

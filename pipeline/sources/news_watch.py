@@ -1,6 +1,6 @@
-"""Monthly press check: finds membership and club share prices reported in the news.
+"""Weekly press check: finds membership and club share prices reported in the news.
 
-Runs on the first Monday of each month. For each country it searches the web,
+Runs every Monday with the weekly job. For each country it searches the web,
 reads the few most relevant articles, and pulls out any club price an article
 states, with the date it applies to. Only the club, the price, the date, what
 kind of price it is and the article link are kept.
@@ -18,11 +18,12 @@ from pathlib import Path
 from urllib.parse import urlparse
 
 from classify import club_currency, club_of, plausible_price
+from sources import gate
 from sources.firecrawl import scrape_json, search
 
 ROOT = Path(__file__).resolve().parents[2]
 STATE = ROOT / "data" / "state_news_seen.json"
-PER_COUNTRY = 2  # articles read per country per month, to keep the scraping bill small
+PER_COUNTRY = 2  # new articles read per country per weekly run, to keep the scraping bill small
 
 QUERIES = {
     "SG": ["Singapore golf club membership price"],
@@ -71,8 +72,12 @@ def _domain(url: str) -> str:
 
 
 def _trusted(url: str) -> bool:
+    """A known news site whose terms allow automated reading (data/source_register.json says 'automatic')."""
     d = _domain(url)
-    return any(d == t or d.endswith("." + t) for t in TRUSTED)
+    if not any(d == t or d.endswith("." + t) for t in TRUSTED):
+        return False
+    _, entry = gate.entry_for(d)
+    return bool(entry) and entry.get("decision") == "automatic"
 
 
 def _iso(s: str | None, fallback: str) -> str:
@@ -127,7 +132,7 @@ def fetch(seen: date, current: dict[str, int]) -> tuple[list[dict], list[dict], 
                 if not url or url in done or read >= PER_COUNTRY:
                     continue
                 if not _trusted(url):
-                    continue  # unknown sites are skipped, not just held: too much noise
+                    continue  # unknown sites, and sites whose terms forbid automated reading, are skipped
                 try:
                     data = scrape_json(url, SCHEMA, PROMPT)
                 except Exception as e:

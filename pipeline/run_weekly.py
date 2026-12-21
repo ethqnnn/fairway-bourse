@@ -1,8 +1,8 @@
 """The weekly job. Run by GitHub Actions every Monday morning (Singapore time).
 
 1. Collect asking prices, broker board prices and transfer counts from each enabled source,
-   in Singapore, Malaysia and the Philippines. On the first Monday of the month also
-   check the press and Philippine clubs' SEC filings across all six countries.
+   in Singapore, Malaysia and the Philippines, and prices reported in the press across
+   all six countries. On the first Monday of the month also read Philippine clubs' SEC filings.
 2. Hold anything suspicious for review; append the rest to the hash-chained ledger.
 3. Check club fee pages for changes.
 4. Write data/weekly_report.md, a plain summary of what moved.
@@ -43,7 +43,7 @@ def main():
         got, issues = partner_feeds.fetch(today)
         collected += got
         problems += issues
-    if monthly and CONFIG.get("news_watch", {}).get("enabled"):
+    if CONFIG.get("news_watch", {}).get("enabled"):
         from sources import news_watch
         current = {c["id"]: (c["headline"]["indicative"] if c["headline"] else c["reference"]["reference"]["price"] if c["reference"] else None)
                    for c in market_now["clubs"]}
@@ -62,6 +62,14 @@ def main():
         got, issues = brokers.fetch(today)
         collected += got
         problems += [f"Broker board {i}" for i in issues]
+    if CONFIG.get("countryclub_ph", {}).get("enabled"):
+        from sources import countryclub_ph
+        try:
+            got, issues = countryclub_ph.fetch(today)
+            collected += got
+            problems += issues
+        except Exception as e:
+            problems.append(f"countryclub.ph board: {e}")
     if CONFIG.get("sicc_transfers", {}).get("enabled"):
         from sources import sicc_transfers
         try:

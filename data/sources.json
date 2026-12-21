@@ -24,8 +24,8 @@
     "note": "Switched off 2 Dec 2026: Carousell's Terms of Service (section 2) forbid scrapers, bots or other automated means to access, copy or monitor the Services. Adverts may still be recorded by hand in the weekly hand-check sheet."
   },
   "news_watch": {
-    "enabled": false,
-    "note": "Paused 21 Dec 2026 until each news site's terms are read and recorded in data/source_register.json (all marked 'review'). Once a site is marked 'automatic' there, switch this back on; the source check still blocks any site that is not."
+    "enabled": true,
+    "note": "Weekly (every Monday): prices reported on known news sites across the six countries. Each site passes the source check (data/source_register.json plus a fresh robots.txt). Odd figures are held for review."
   },
   "ph_filings": {
     "enabled": true,
@@ -37,6 +37,10 @@
   },
   "not_collected": {
     "enabled": false,
-    "note": "Never scraped because their terms or robots.txt forbid it, or a bot check stands in front: ClubMarket SG, Mudah.my, Carousell (SG, MY, PH), JT Memberships, Keppel Club, the Philippine SEC site. countryclub.ph needs written permission first. Full reasons in data/source_register.json."
+    "note": "Never scraped because their terms or robots.txt forbid it, or a bot check stands in front: ClubMarket SG, Mudah.my, Carousell (SG, MY, PH), Keppel Club, the Philippine SEC site. Full reasons in data/source_register.json."
+  },
+  "countryclub_ph": {
+    "enabled": true,
+    "note": "Weekly: the public market board on countryclub.ph (Philippine club share buying and selling prices). Owner agreed, Dec 2026."
   }
 }

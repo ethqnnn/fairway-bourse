@@ -677,5 +677,19 @@
  "How we handle your details": "個人情報の取り扱いについて",
  "Privacy": "プライバシー",
  "Outside Singapore the same rules apply. In Malaysia we record adverts by hand from sites that do not allow automated collection, such as Carousell Malaysia and Mudah.my. In the Philippines, where clubs are owned through shares, we read the high and low bid prices each club reports to the SEC in its annual report, and prices that club share brokers and Leechiu Property Consultants give the press.": "シンガポール以外でも同じルールです。マレーシアでは、Carousell MalaysiaやMudah.myなど自動収集を認めないサイトの広告を手作業で記録します。クラブが株式で所有されるフィリピンでは、各クラブがSECへの年次報告書に記載する最高・最低の買い気配と、クラブ株仲介業者やLeechiu Property Consultantsが報道機関に示す価格を読み込みます。",
- "Before any page is read, our program checks two things that same day: that the site is on our source register with a decision that allows it, and that the site's robots.txt file allows the page. If either says no, or the file cannot be read, the page is skipped. Sites whose terms forbid automated collection, or that sit behind a bot check, are never read by a program.": "どのページも読み込む前に、プログラムが当日に2点を確認します。サイトが当社の情報源登録簿に載っていて読み込みを認める判断になっていること、そしてサイトのrobots.txtがそのページを許可していることです。どちらかが許可しない場合や、ファイルを読めない場合、そのページは読み飛ばします。規約で自動収集を禁じているサイトや、ボット確認画面があるサイトは、プログラムでは一切読み込みません。"
+ "Before any page is read, our program checks two things that same day: that the site is on our source register with a decision that allows it, and that the site's robots.txt file allows the page. If either says no, or the file cannot be read, the page is skipped. Sites whose terms forbid automated collection, or that sit behind a bot check, are never read by a program.": "どのページも読み込む前に、プログラムが当日に2点を確認します。サイトが当社の情報源登録簿に載っていて読み込みを認める判断になっていること、そしてサイトのrobots.txtがそのページを許可していることです。どちらかが許可しない場合や、ファイルを読めない場合、そのページは読み飛ばします。規約で自動収集を禁じているサイトや、ボット確認画面があるサイトは、プログラムでは一切読み込みません。",
+ "All prices come from credible sources, listed below. Every figure on the site links to the one it came from.": "すべての価格は信頼できる情報源に基づいており、下に一覧を示します。サイト上の数字はすべて出典にリンクしています。",
+ "References": "参考資料",
+ "Public adverts": "公開されている売り広告",
+ "The clubs' own fees and transfer records": "クラブ自身が公表する料金と譲渡記録",
+ "Philippine clubs' annual reports to the SEC": "フィリピンのクラブがSECに提出する年次報告書",
+ "Prices reported in the press": "報道された価格",
+ "Tee Up Marketing, with yearly prices back to 1990": "Tee Up Marketing（1990年以降の年次価格を含む）",
+ "Ministry of Law lease announcements": "シンガポール法務省の借地に関する発表",
+ "Prices reported in the press, including club share brokers and Leechiu Property Consultants": "報道された価格（クラブ株仲介業者やLeechiu Property Consultantsによるものを含む）",
+ "All {country} prices come from credible sources: {list}. Every figure links to its source.": "{country}のすべての価格は信頼できる情報源に基づいています：{list}。数字はすべて出典にリンクしています。",
+ "All prices come from credible sources. In Singapore: the price boards of three membership brokers (Singolf Services, Tee Up Marketing and Active Golf Services), Tee Up's yearly prices back to 1990, the clubs' own fees and transfer records, public adverts and government lease announcements. Elsewhere: broker boards, the press, Philippine clubs' annual reports to the SEC and public adverts. Every figure links to its source.": "すべての価格は信頼できる情報源に基づいています。シンガポールでは、会員権仲介業者3社（Singolf Services、Tee Up Marketing、Active Golf Services）の価格表、1990年以降のTee Upの年次価格、クラブ自身が公表する料金と譲渡記録、公開されている売り広告、政府の借地に関する発表。その他の国では、仲介業者の価格表、報道、フィリピンのクラブがSECに提出する年次報告書、公開されている売り広告。数字はすべて出典にリンクしています。",
+ "Singolf Services": "Singolf Services",
+ "Active Golf Services": "Active Golf Services",
+ "countryclub.ph": "countryclub.ph"
 }

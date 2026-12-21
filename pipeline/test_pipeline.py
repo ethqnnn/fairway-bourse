@@ -135,14 +135,26 @@ assert not blocked("https://singolf.com/prices", fetch=robots("User-agent: *\nCo
 def boom(base): raise TimeoutError()
 assert blocked("https://singolf.com/prices", fetch=boom)
 assert blocked("https://www.carousell.sg/search/golf")           # hand only
-assert blocked("https://jtmemberships.my/klgcc-golf-club/")       # terms forbid automated tools
-assert blocked("https://countryclub.ph/")                         # needs written permission
-assert blocked("https://www.straitstimes.com/x")                  # terms not yet reviewed
+assert blocked("https://jtmemberships.my/klgcc-golf-club/")       # no prices published: not a source
+assert not blocked("https://countryclub.ph/", fetch=robots("User-agent: *\nAllow: /"))  # owner agreed
+assert blocked("https://www.straitstimes.com/x")                  # terms forbid bots
+assert not blocked("https://www.philstar.com/business/x", fetch=robots("User-agent: *\nAllow: /"))  # no clause against it
+from sources.news_watch import _trusted
+assert _trusted("https://www.philstar.com/x") and _trusted("https://www.inquirer.net/x")
+assert not _trusted("https://www.straitstimes.com/x") and not _trusted("https://www.thestar.com.my/x") and not _trusted("https://example.com/x")
 assert blocked("https://unknown-broker.example/prices")           # not in the register
 assert blocked("https://www.sentosagolf.com/membership/")         # watch only, not for prices
 assert not blocked("https://www.sentosagolf.com/membership/", "watch")
 assert not blocked("https://manilasouthwoods.com/annual-report.pdf", "filing")
 assert blocked("https://manilasouthwoods.com/members", "filing")
 assert blocked("http://singolf.com/prices")
+# countryclub.ph board: a selling price counts as the board's price, a buying price alone is history; other share classes are skipped
+from sources.countryclub_ph import to_events as ph_events
+ph = ph_events({"rows": [
+    {"club": "Alabang Country Club", "details": "Country Club - Muntinlupa - Class A", "buying_php": 15000000, "selling_php": 16000000},
+    {"club": "Wack Wack Golf & Country Club", "details": "Golf Club - Mandaluyong", "buying_php": 85000000, "selling_php": 0},
+    {"club": "Sta. Elena Golf Club", "details": "Golf Club - Santa Rosa - Class B", "buying_php": 20000000, "selling_php": 22000000},
+    {"club": "Manila Polo Club", "details": "Polo Club", "buying_php": 50000000, "selling_php": 0}]}, SEEN)
+assert [(e["club_id"], e["type"], e["price"]) for e in ph] == [("alabang", "quote", 16000000), ("wackwack", "reported", 85000000)], ph
 gate._robots.clear(); gate.SKIPPED.clear()
 print("all pipeline tests passed")

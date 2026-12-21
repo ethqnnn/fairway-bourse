@@ -64,12 +64,13 @@ Weekly (every Monday):
 - SICC committee transfer counts, club fee pages, exchange rates.
 
 Monthly (first Monday):
-- News check (`pipeline/sources/news_watch.py`): searches known news sites in all six countries for reported prices. Paused on 21 Dec 2026 until each news site's terms are read and recorded in the source register.
+- News check (`pipeline/sources/news_watch.py`): every Monday, searches known news sites in all six countries for reported prices. Only sites marked `automatic` in the source register are read (22 of 33 on 21 Dec 2026; the other 11 forbid bots, AI processing or charge programs to read).
+- countryclub.ph board (`pipeline/sources/countryclub_ph.py`): Philippine club share buying and selling prices, weekly. A selling price counts as the board's current price; a buying price alone goes in the history.
 - Philippine SEC filings (`pipeline/sources/ph_filings.py`): reads the quarterly high and low bid table from each club's annual report.
 
 Loaded once: Tee Up's yearly price history 1990 to 2025 (`pipeline/backfill_teeup_history.py`).
 
-Never scraped: ClubMarket SG and JT Memberships (terms forbid it), Mudah.my (robots.txt forbids automated access), Keppel Club and the Philippine SEC site (bot checks), Facebook groups. countryclub.ph needs written permission first. Ask them for a partner feed instead.
+Never scraped: ClubMarket SG (terms forbid it), Mudah.my (robots.txt forbids automated access), Keppel Club and the Philippine SEC site (bot checks), Facebook groups. JT Memberships agreed but publishes no prices (pricing on request); ask them for a price sheet as a partner feed.
 
 ### The source check (`data/source_register.json`, `pipeline/sources/gate.py`)
 
