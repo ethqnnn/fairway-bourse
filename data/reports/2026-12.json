@@ -4,13 +4,13 @@
  "as_of": "2026-12-21",
  "title": "Golf membership market report, December 2026",
  "lede": "What golf memberships and club shares were asking across Southeast Asia in December 2026, from the Fairway Bourse index. Figures as of 21 Dec 2026.",
- "answer": "In December 2026, 42 adverts and 3 brokers' price boards fed the index across 26 clubs. Singapore ran from S$7,200 at Changi Golf Club to S$647,500 at Sentosa Golf Club, with SICC's local ordinary membership at S$358,000.",
+ "answer": "In December 2026, 42 adverts and 4 brokers' price boards fed the index across 28 clubs. Singapore ran from S$7,200 at Changi Golf Club to S$647,500 at Sentosa Golf Club, with SICC's local ordinary membership at S$358,000.",
  "sections": [
   {
    "h": "Where prices stand against the last completed sale",
    "body": [
     "The indicative price is the middle of current asking prices and broker boards. Comparing it with the club's last completed sale shows which way sellers are leaning.",
-    "<strong>Asking above the last sale:</strong> <a href=\"/clubs/seletar/\">Seletar Country Club</a> Ordinary, local: S$78,500, +9.0% against its last completed sale; <a href=\"/clubs/sentosa/\">Sentosa Golf Club</a> Ordinary, local: S$647,500, +1.2% against its last completed sale; <a href=\"/clubs/sicc/\">Singapore Island Country Club</a> Ordinary, local: S$358,000, +1.1% against its last completed sale.",
+    "<strong>Asking above the last sale:</strong> <a href=\"/clubs/seletar/\">Seletar Country Club</a> Ordinary, local: S$78,500, +9.0% against its last completed sale; <a href=\"/clubs/riviera/\">Riviera Golf Club</a> Share: ₱1,800,000, +5.9% against its last completed sale; <a href=\"/clubs/baguiocc/\">Baguio Country Club</a> Share: ₱6,500,000, +4.0% against its last completed sale.",
     "<strong>Asking below the last sale:</strong> <a href=\"/clubs/changi/\">Changi Golf Club</a> Full golfing: S$7,200, -24.2% against its last completed sale; <a href=\"/clubs/orchid/\">Orchid Country Club</a> Individual golfing (gold): S$17,000, -22.7% against its last completed sale; <a href=\"/clubs/warren/\">Warren Golf &amp; Country Club</a> Golfing: S$12,500, -16.7% against its last completed sale."
    ]
   },
@@ -147,15 +147,15 @@
      [
       "<a href=\"/clubs/manilagolf/\">Manila Golf &amp; Country Club</a>",
       "Proprietary share",
-      "₱202,500,000",
-      "Last reported May 2026",
+      "₱170,000,000",
+      "-16.0% vs last sale",
       "0"
      ],
      [
       "<a href=\"/clubs/wackwack/\">Wack Wack Golf &amp; Country Club</a>",
       "Proprietary share",
-      "₱90,000,000",
-      "Last reported May 2026",
+      "₱85,000,000",
+      "Last reported Dec 2026",
       "0"
      ],
      [
@@ -168,43 +168,43 @@
      [
       "<a href=\"/clubs/alabang/\">Alabang Country Club</a>",
       "Proprietary share",
-      "₱19,000,000",
-      "Last reported Jul 2025",
+      "₱16,000,000",
+      "-15.8% vs last sale",
       "0"
      ],
      [
       "<a href=\"/clubs/canlubang/\">Canlubang Golf &amp; Country Club</a>",
       "Share",
-      "₱8,400,000",
-      "Last reported May 2026",
+      "₱7,500,000",
+      "-10.7% vs last sale",
       "0"
      ],
      [
       "<a href=\"/clubs/baguiocc/\">Baguio Country Club</a>",
       "Share",
-      "₱6,250,000",
-      "Last reported Jul 2025",
+      "₱6,500,000",
+      "+4.0% vs last sale",
       "0"
      ],
      [
       "<a href=\"/clubs/southwoods/\">Manila Southwoods Golf &amp; Country Club</a>",
       "Share",
-      "₱6,000,000",
-      "Last reported Jul 2025",
+      "₱5,000,000",
+      "-16.7% vs last sale",
       "0"
      ],
      [
       "<a href=\"/clubs/valleygolf/\">Valley Golf &amp; Country Club</a>",
       "Proprietary share",
       "₱4,500,000",
-      "Last reported May 2026",
+      "Last reported Dec 2026",
       "0"
      ],
      [
       "<a href=\"/clubs/orchardph/\">The Orchard Golf &amp; Country Club</a>",
       "Share",
       "₱4,500,000",
-      "Last reported May 2026",
+      "+0.0% vs last sale",
       "0"
      ],
      [
@@ -224,8 +224,22 @@
      [
       "<a href=\"/clubs/riviera/\">Riviera Golf Club</a>",
       "Share",
-      "₱1,700,000",
-      "Last reported May 2026",
+      "₱1,800,000",
+      "+5.9% vs last sale",
+      "0"
+     ],
+     [
+      "<a href=\"/clubs/malarayat/\">Mt. Malarayat Golf &amp; Country Club</a>",
+      "Share",
+      "₱1,600,000",
+      "Last reported Dec 2026",
+      "0"
+     ],
+     [
+      "<a href=\"/clubs/sherwood/\">Sherwood Hills Golf Club</a>",
+      "Share",
+      "₱800,000",
+      "–",
       "0"
      ],
      [
