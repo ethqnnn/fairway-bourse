@@ -7,8 +7,9 @@ A page is read only if:
    our own user agent and Firecrawl's, and carries no Content-Signal
    ai-input=no when prices are to be pulled out by a language model.
 
-If robots.txt cannot be read properly the site is skipped for this run: we fail
-closed, never open. Every skip is kept in SKIPPED for the weekly report.
+If robots.txt cannot be read, or answers with a bot check, the site is skipped for
+this run: we fail closed, never open. A plain web page in place of robots.txt
+(a 'Not Found' page sent with status 200) holds no rules, as RFC 9309 reads it. Every skip is kept in SKIPPED for the weekly report.
 """
 from __future__ import annotations
 
@@ -70,8 +71,16 @@ def _fetch_robots(scheme_host: str) -> tuple[int, str, str]:
         return e.code, "", ""
 
 
+BOT_CHECK = re.compile(r"just a moment|verif(y|ied|ying|ication)|captcha|challenge|checking your browser|cf-chl|attention required|access denied", re.I)
+
+
 def _looks_like_html(ctype: str, body: str) -> bool:
     return "html" in ctype.lower() or bool(re.search(r"<\s*(!doctype|html|head|body|script)\b", body[:5000], re.I))
+
+
+def _title(body: str) -> str:
+    m = re.search(r"<title[^>]*>(.*?)</title>", body, re.I | re.S)
+    return " ".join((m.group(1) if m else body[:80]).split())[:80]
 
 
 def _content_signal(body: str) -> dict[str, str]:
@@ -110,8 +119,13 @@ def robots_for(url: str, fetch=_fetch_robots) -> tuple[RobotFileParser | None, s
             result = (None, f"robots.txt refused ({status})", "")
         elif status != 200:
             result = (None, f"robots.txt returned {status}", "")
+        elif _looks_like_html(ctype, body) and BOT_CHECK.search(body):
+            result = (None, f"robots.txt answered with a bot check ('{_title(body)}')", "")
         elif _looks_like_html(ctype, body):
-            result = (None, "robots.txt is a web page, not a rules file (likely a bot check)", "")
+            # an ordinary web page (often a 'Not Found' page sent with status 200) holds no rules;
+            # RFC 9309 reads it as allowing everything, as Google does
+            rp.parse([])
+            result = (rp, "", "")
         else:
             rp.parse(body.splitlines())
             result = (rp, "", body)

@@ -12,7 +12,7 @@
   },
   "runtime_rules": [
     "robots.txt is fetched fresh on every run for every host before any page is read, and the page must be allowed for both the 'FairwayBourse' and 'FirecrawlAgent' user agents.",
-    "If robots.txt cannot be read (time-out, server error, a bot-check page instead of a text file), the site is skipped for that run. A missing robots.txt (404) means no rules.",
+    "If robots.txt cannot be read (time-out, server error) or answers with a bot check, the site is skipped for that run. A missing robots.txt (404, or an ordinary Not Found page) means no rules, as RFC 9309 says.",
     "If robots.txt carries a Content-Signal with ai-input=no, price pages are not read, because prices are pulled from the page by a language model.",
     "A host that is not in this register is never read, except a public_filing PDF.",
     "Every skip is listed in the weekly report under 'Skipped by the source check'."
@@ -27,7 +27,7 @@
     "teeup-golf.com": {
       "name": "Tee Up Marketing (broker)", "country": "SG", "decision": "automatic", "used_by": "brokers",
       "urls": ["https://www.teeup-golf.com/how%20to%20eng.htm"],
-      "robots": "None (404), so no rules.", "terms": "No terms page. Footer: 'All Rights Reserved' only.",
+      "robots": "None: a Not Found page, so no rules. On 21 Dec 2026 our program got a web page back instead of a rules file and skipped the board; treated as Not Found from then on.", "terms": "No terms page. Footer: 'All Rights Reserved' only.",
       "checked": "2026-12-21"
     },
     "activegolf.com.sg": {
