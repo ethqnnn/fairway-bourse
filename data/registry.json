@@ -477,9 +477,9 @@
      "residency": "local",
      "holder": "individual",
      "transferable": true,
-     "transfer_fee": 21600,
+     "transfer_fee": 21800,
      "transfer_fee_source": "singsaver-2025",
-     "subscription": 172.8,
+     "subscription": 196.2,
      "subscription_source": "singsaver-2025"
     },
     {
@@ -488,10 +488,10 @@
      "residency": "foreign",
      "holder": "individual",
      "transferable": true,
-     "transfer_fee": 32400,
+     "transfer_fee": 32700,
      "transfer_fee_source": "singsaver-2025",
      "transfer_fee_note": "Plus an S$81,000 entrance fee for foreign members",
-     "subscription": 172.8,
+     "subscription": 196.2,
      "subscription_source": "singsaver-2025"
     }
    ],
