@@ -1,17 +1,20 @@
 # Weekly run, 2026-12-21
 
-New entries added to the record: 15. Held for review: 0.
+New entries added to the record: 2. Held for review: 0.
 
 ## Price moves
 
-- Sentosa ordinary, local: S$650,000 to S$647,500 (-0.4%)
+- No indicative price changed.
 
 ## Fee pages to check
 
-- sentosa: fee page changed; check fees in registry.json (https://www.sentosagolf.com/membership/)
-- orchid: fee page changed; check fees in registry.json (https://www.orchidclub.com/membership)
-- keppel: fee page changed; check fees in registry.json (https://www.keppelclub.com.sg/?p=2909)
 - seletar: fee page changed; check fees in registry.json (https://www.seletarclub.org.sg/type-of-memberships/)
 
-Chain head: `c58f3203d57067874fbe5aba0b8d7cdd4df385c846a1d89a2bf4a97fa78403b4`
-Combined fingerprint (Merkle root): `d2ff5351b14cd785d24aa0bbcd29f8e4ba642cde24a6fba22d80cb489c8bbd79`
+## Skipped by the source check
+
+These pages were not read, because data/source_register.json or the site's robots.txt (read today) did not allow it.
+
+- teeup-golf.com: robots.txt is a web page, not a rules file (likely a bot check)
+
+Chain head: `28c506146652b421213f2c94dd4df8c3ac595eb539027ac753ee57f475a4f6f3`
+Combined fingerprint (Merkle root): `55b47e1d62cd02ac6b946d8465204cead33de75d19675770bf3d0e15324dc836`
