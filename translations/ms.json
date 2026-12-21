@@ -136,7 +136,6 @@
  "Every club, price and source, updated every Monday.": "Setiap kelab, harga dan sumber, dikemas kini setiap Isnin.",
  "Every course and its lease": "Setiap padang dan pajakannya",
  "Every course and lease date": "Setiap padang dan tarikh pajakan",
- "Every figure keeps its source and date. Sites whose terms or robots rules forbid automated collection are never scraped; brokers and marketplaces can share a price feed with us instead.": "Setiap angka menyimpan sumber dan tarikhnya. Laman yang syarat atau peraturan robotnya melarang pengumpulan automatik tidak pernah dikikis; broker dan pasaran boleh berkongsi suapan harga dengan kami.",
  "Every figure on this page comes from a named source with a date. Nothing is estimated by hand.": "Setiap angka di halaman ini datang daripada sumber bernama yang bertarikh. Tiada yang dianggar secara manual.",
  "Every listing, broker price, transfer fee, monthly fee and lease date, with sources.": "Setiap iklan, harga broker, yuran pindah milik, yuran bulanan dan tarikh pajakan, dengan sumber.",
  "Every listing, reported price and source, updated every Monday.": "Setiap iklan, harga dilaporkan dan sumber, dikemas kini setiap Isnin.",
@@ -691,5 +690,6 @@
  "All prices come from credible sources. In Singapore: the price boards of three membership brokers (Singolf Services, Tee Up Marketing and Active Golf Services), Tee Up's yearly prices back to 1990, the clubs' own fees and transfer records, public adverts and government lease announcements. Elsewhere: broker boards, the press, Philippine clubs' annual reports to the SEC and public adverts. Every figure links to its source.": "Semua harga datang daripada sumber yang boleh dipercayai. Di Singapura: papan harga tiga broker keahlian (Singolf Services, Tee Up Marketing dan Active Golf Services), harga tahunan Tee Up sejak 1990, yuran dan rekod pindahan kelab itu sendiri, iklan awam dan pengumuman pajakan kerajaan. Di tempat lain: papan harga broker, akhbar, laporan tahunan kelab Filipina kepada SEC dan iklan awam. Setiap angka dipautkan kepada sumbernya.",
  "Singolf Services": "Singolf Services",
  "Active Golf Services": "Active Golf Services",
- "countryclub.ph": "countryclub.ph"
+ "countryclub.ph": "countryclub.ph",
+ "Every figure keeps its source and date. Brokers and marketplaces can share a price feed with us.": "Setiap angka menyimpan sumber dan tarikhnya. Broker dan pasaran boleh berkongsi suapan harga dengan kami."
 }

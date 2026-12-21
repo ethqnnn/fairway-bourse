@@ -136,7 +136,6 @@
  "Every club, price and source, updated every Monday.": "Mọi câu lạc bộ, giá và nguồn, cập nhật mỗi thứ Hai.",
  "Every course and its lease": "Mọi sân và hợp đồng thuê đất",
  "Every course and lease date": "Mọi sân và ngày hết hạn thuê đất",
- "Every figure keeps its source and date. Sites whose terms or robots rules forbid automated collection are never scraped; brokers and marketplaces can share a price feed with us instead.": "Mọi con số đều lưu nguồn và ngày. Các trang có điều khoản hoặc quy tắc robot cấm thu thập tự động không bao giờ bị cào dữ liệu; nhà môi giới và sàn giao dịch có thể chia sẻ dữ liệu giá với chúng tôi.",
  "Every figure on this page comes from a named source with a date. Nothing is estimated by hand.": "Mọi con số trên trang này đến từ một nguồn có tên và có ngày. Không có gì được ước tính thủ công.",
  "Every listing, broker price, transfer fee, monthly fee and lease date, with sources.": "Mọi tin rao, giá nhà môi giới, phí chuyển nhượng, phí hằng tháng và ngày thuê đất, kèm nguồn.",
  "Every listing, reported price and source, updated every Monday.": "Mọi tin rao, giá được đưa tin và nguồn, cập nhật mỗi thứ Hai.",
@@ -691,5 +690,6 @@
  "All prices come from credible sources. In Singapore: the price boards of three membership brokers (Singolf Services, Tee Up Marketing and Active Golf Services), Tee Up's yearly prices back to 1990, the clubs' own fees and transfer records, public adverts and government lease announcements. Elsewhere: broker boards, the press, Philippine clubs' annual reports to the SEC and public adverts. Every figure links to its source.": "Mọi mức giá đều lấy từ các nguồn đáng tin cậy. Tại Singapore: bảng giá của ba nhà môi giới hội viên (Singolf Services, Tee Up Marketing và Active Golf Services), giá hằng năm của Tee Up từ năm 1990, phí và hồ sơ chuyển nhượng do chính câu lạc bộ công bố, tin rao bán công khai và thông báo thuê đất của chính phủ. Ở các nước khác: bảng giá của nhà môi giới, báo chí, báo cáo thường niên của các câu lạc bộ Philippines gửi SEC và tin rao bán công khai. Mỗi con số đều dẫn liên kết tới nguồn.",
  "Singolf Services": "Singolf Services",
  "Active Golf Services": "Active Golf Services",
- "countryclub.ph": "countryclub.ph"
+ "countryclub.ph": "countryclub.ph",
+ "Every figure keeps its source and date. Brokers and marketplaces can share a price feed with us.": "Mỗi con số đều giữ nguồn và ngày. Nhà môi giới và sàn giao dịch có thể chia sẻ dữ liệu giá với chúng tôi."
 }

@@ -395,7 +395,6 @@
  "Estimate what a golf club membership in Singapore, Malaysia or the Philippines is worth: going price, transfer fee and, in Singapore, lease left and price per lease year.": "シンガポール、マレーシア、フィリピンのゴルフ会員権の価値を試算：相場、名義書換料、シンガポールではリース残りとリース1年あたりの価格。",
  "Every club we track, by country, highest price first.": "追跡中の全クラブを国別に、価格の高い順に表示。",
  "Every club, price and source, updated every Monday.": "すべてのクラブ、価格、出典を毎週月曜日に更新。",
- "Every figure keeps its source and date. Sites whose terms or robots rules forbid automated collection are never scraped; brokers and marketplaces can share a price feed with us instead.": "すべての数字に出典と日付を残します。利用規約やrobotsルールで自動収集を禁じるサイトは一切収集しません。仲介業者やマーケットプレイスは代わりに価格フィードを共有できます。",
  "Every listing, reported price and source, updated every Monday.": "すべての掲載、報道価格、出典を毎週月曜日に更新。",
  "Family golf": "ファミリー・ゴルフ",
  "Family golf membership; buyer pays the club's transfer fee": "ファミリー・ゴルフ会員権。クラブの名義書換料は買い手負担",
@@ -691,5 +690,6 @@
  "All prices come from credible sources. In Singapore: the price boards of three membership brokers (Singolf Services, Tee Up Marketing and Active Golf Services), Tee Up's yearly prices back to 1990, the clubs' own fees and transfer records, public adverts and government lease announcements. Elsewhere: broker boards, the press, Philippine clubs' annual reports to the SEC and public adverts. Every figure links to its source.": "すべての価格は信頼できる情報源に基づいています。シンガポールでは、会員権仲介業者3社（Singolf Services、Tee Up Marketing、Active Golf Services）の価格表、1990年以降のTee Upの年次価格、クラブ自身が公表する料金と譲渡記録、公開されている売り広告、政府の借地に関する発表。その他の国では、仲介業者の価格表、報道、フィリピンのクラブがSECに提出する年次報告書、公開されている売り広告。数字はすべて出典にリンクしています。",
  "Singolf Services": "Singolf Services",
  "Active Golf Services": "Active Golf Services",
- "countryclub.ph": "countryclub.ph"
+ "countryclub.ph": "countryclub.ph",
+ "Every figure keeps its source and date. Brokers and marketplaces can share a price feed with us.": "すべての数字に出典と日付を残しています。仲介業者やマーケットプレイスは価格データを共有できます。"
 }

@@ -395,7 +395,6 @@
  "Estimate what a golf club membership in Singapore, Malaysia or the Philippines is worth: going price, transfer fee and, in Singapore, lease left and price per lease year.": "估算新加坡、马来西亚或菲律宾高尔夫俱乐部会籍的价值：市场价格、转让费，以及新加坡的剩余地契和每地契年价格。",
  "Every club we track, by country, highest price first.": "我们追踪的所有俱乐部，按国家分列，价格由高到低。",
  "Every club, price and source, updated every Monday.": "所有俱乐部、价格与来源，每周一更新。",
- "Every figure keeps its source and date. Sites whose terms or robots rules forbid automated collection are never scraped; brokers and marketplaces can share a price feed with us instead.": "每个数字都保留来源和日期。条款或robots规则禁止自动采集的网站，我们一律不抓取；经纪和交易平台可以改为与我们共享价格数据。",
  "Every listing, reported price and source, updated every Monday.": "所有挂牌、公开报道的价格与来源，每周一更新。",
  "Family golf": "家庭高尔夫",
  "Family golf membership; buyer pays the club's transfer fee": "家庭高尔夫会籍；买方支付俱乐部转让费",
@@ -691,5 +690,6 @@
  "All prices come from credible sources. In Singapore: the price boards of three membership brokers (Singolf Services, Tee Up Marketing and Active Golf Services), Tee Up's yearly prices back to 1990, the clubs' own fees and transfer records, public adverts and government lease announcements. Elsewhere: broker boards, the press, Philippine clubs' annual reports to the SEC and public adverts. Every figure links to its source.": "所有价格均来自可靠来源。在新加坡：三家会籍经纪的价格板（Singolf Services、Tee Up Marketing和Active Golf Services）、Tee Up自1990年以来的历年价格、俱乐部自行公布的费用和转让记录、公开广告以及政府的地契公告。在其他国家：经纪价格板、媒体报道、菲律宾俱乐部提交给SEC的年报以及公开广告。每个数字都链接到其出处。",
  "Singolf Services": "Singolf Services",
  "Active Golf Services": "Active Golf Services",
- "countryclub.ph": "countryclub.ph"
+ "countryclub.ph": "countryclub.ph",
+ "Every figure keeps its source and date. Brokers and marketplaces can share a price feed with us.": "每个数字都保留来源和日期。经纪和交易平台可以与我们共享价格数据。"
 }

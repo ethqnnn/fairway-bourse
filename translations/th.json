@@ -136,7 +136,6 @@
  "Every club, price and source, updated every Monday.": "ทุกสโมสร ราคา และแหล่งที่มา อัปเดตทุกวันจันทร์",
  "Every course and its lease": "ทุกสนามและสัญญาเช่า",
  "Every course and lease date": "ทุกสนามและวันสิ้นสุดสัญญาเช่า",
- "Every figure keeps its source and date. Sites whose terms or robots rules forbid automated collection are never scraped; brokers and marketplaces can share a price feed with us instead.": "ตัวเลขทุกตัวมีแหล่งที่มาและวันที่ เว็บไซต์ที่ข้อกำหนดหรือกฎสำหรับบอตห้ามเก็บข้อมูลอัตโนมัติจะไม่ถูกดึงข้อมูล นายหน้าและตลาดออนไลน์สามารถแบ่งปันข้อมูลราคากับเราแทนได้",
  "Every figure on this page comes from a named source with a date. Nothing is estimated by hand.": "ตัวเลขทุกตัวในหน้านี้มาจากแหล่งที่ระบุชื่อพร้อมวันที่ ไม่มีการประมาณด้วยมือ",
  "Every listing, broker price, transfer fee, monthly fee and lease date, with sources.": "ทุกประกาศ ราคานายหน้า ค่าธรรมเนียมการโอน ค่าบำรุงรายเดือน และวันสิ้นสุดสัญญาเช่า พร้อมแหล่งที่มา",
  "Every listing, reported price and source, updated every Monday.": "ทุกประกาศ ราคาที่รายงาน และแหล่งที่มา อัปเดตทุกวันจันทร์",
@@ -691,5 +690,6 @@
  "All prices come from credible sources. In Singapore: the price boards of three membership brokers (Singolf Services, Tee Up Marketing and Active Golf Services), Tee Up's yearly prices back to 1990, the clubs' own fees and transfer records, public adverts and government lease announcements. Elsewhere: broker boards, the press, Philippine clubs' annual reports to the SEC and public adverts. Every figure links to its source.": "ราคาทั้งหมดมาจากแหล่งข้อมูลที่น่าเชื่อถือ ในสิงคโปร์ ได้แก่ กระดานราคาของนายหน้าสมาชิกภาพสามราย (Singolf Services, Tee Up Marketing และ Active Golf Services) ราคารายปีของ Tee Up ย้อนหลังถึงปี 1990 ค่าธรรมเนียมและบันทึกการโอนของสโมสรเอง ประกาศขายสาธารณะ และประกาศเรื่องสัญญาเช่าที่ดินของรัฐบาล ในประเทศอื่น ได้แก่ กระดานราคาของนายหน้า สื่อ รายงานประจำปีของสโมสรฟิลิปปินส์ที่ยื่นต่อ SEC และประกาศขายสาธารณะ ตัวเลขทุกตัวมีลิงก์ไปยังแหล่งที่มา",
  "Singolf Services": "Singolf Services",
  "Active Golf Services": "Active Golf Services",
- "countryclub.ph": "countryclub.ph"
+ "countryclub.ph": "countryclub.ph",
+ "Every figure keeps its source and date. Brokers and marketplaces can share a price feed with us.": "ตัวเลขทุกตัวเก็บแหล่งที่มาและวันที่ไว้ นายหน้าและตลาดซื้อขายสามารถแบ่งปันข้อมูลราคากับเราได้"
 }

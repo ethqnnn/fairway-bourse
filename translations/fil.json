@@ -127,7 +127,6 @@
  "Every club, price and source, updated every Monday.": "Bawat club, presyo at pinagmulan, ina-update tuwing Lunes.",
  "Every course and its lease": "Bawat course at ang lease nito",
  "Every course and lease date": "Bawat course at petsa ng lease",
- "Every figure keeps its source and date. Sites whose terms or robots rules forbid automated collection are never scraped; brokers and marketplaces can share a price feed with us instead.": "May pinagmulan at petsa ang bawat numero. Hindi kailanman sina-scrape ang mga site na nagbabawal ng awtomatikong pagkolekta sa kanilang mga tuntunin o patakaran para sa robot; puwedeng magbahagi sa amin ng price feed ang mga broker at marketplace.",
  "Every figure on this page comes from a named source with a date. Nothing is estimated by hand.": "Ang bawat numero sa pahinang ito ay galing sa isang pinangalanang pinagmulan na may petsa. Walang tinantiya nang mano-mano.",
  "Every listing, broker price, transfer fee, monthly fee and lease date, with sources.": "Bawat listing, presyo ng broker, transfer fee, buwanang bayad at petsa ng lease, kasama ang mga pinagmulan.",
  "Every listing, reported price and source, updated every Monday.": "Bawat listing, iniulat na presyo at pinagmulan, ina-update tuwing Lunes.",
@@ -627,5 +626,6 @@
  "All prices come from credible sources. In Singapore: the price boards of three membership brokers (Singolf Services, Tee Up Marketing and Active Golf Services), Tee Up's yearly prices back to 1990, the clubs' own fees and transfer records, public adverts and government lease announcements. Elsewhere: broker boards, the press, Philippine clubs' annual reports to the SEC and public adverts. Every figure links to its source.": "Lahat ng presyo ay galing sa mga mapagkakatiwalaang source. Sa Singapore: ang mga price board ng tatlong membership broker (Singolf Services, Tee Up Marketing at Active Golf Services), ang taunang presyo ng Tee Up mula 1990, sariling mga bayarin at talaan ng transfer ng mga club, mga pampublikong anunsyo at mga anunsyo ng gobyerno tungkol sa lease. Sa ibang bansa: mga price board ng broker, ang media, mga taunang ulat ng mga club sa Pilipinas sa SEC at mga pampublikong anunsyo. Bawat numero ay naka-link sa pinagmulan nito.",
  "Singolf Services": "Singolf Services",
  "Active Golf Services": "Active Golf Services",
- "countryclub.ph": "countryclub.ph"
+ "countryclub.ph": "countryclub.ph",
+ "Every figure keeps its source and date. Brokers and marketplaces can share a price feed with us.": "Bawat numero ay may kasamang source at petsa. Puwedeng magbahagi ng price feed sa amin ang mga broker at marketplace."
 }

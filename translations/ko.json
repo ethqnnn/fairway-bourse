@@ -395,7 +395,6 @@
  "Estimate what a golf club membership in Singapore, Malaysia or the Philippines is worth: going price, transfer fee and, in Singapore, lease left and price per lease year.": "싱가포르, 말레이시아, 필리핀 골프 회원권의 가치 추정: 시세, 명의개서료, 그리고 싱가포르는 잔여 임대 기간과 임대 1년당 가격.",
  "Every club we track, by country, highest price first.": "추적 중인 모든 클럽을 국가별로, 높은 가격순으로.",
  "Every club, price and source, updated every Monday.": "모든 클럽, 가격, 출처를 매주 월요일에 업데이트합니다.",
- "Every figure keeps its source and date. Sites whose terms or robots rules forbid automated collection are never scraped; brokers and marketplaces can share a price feed with us instead.": "모든 숫자에는 출처와 날짜가 붙습니다. 약관이나 robots 규칙으로 자동 수집을 금지하는 사이트는 절대 수집하지 않으며, 중개업체와 거래 플랫폼은 대신 가격 피드를 공유할 수 있습니다.",
  "Every listing, reported price and source, updated every Monday.": "모든 매물, 보도 가격, 출처를 매주 월요일에 업데이트합니다.",
  "Family golf": "가족 골프",
  "Family golf membership; buyer pays the club's transfer fee": "가족 골프 회원권, 클럽 명의개서료는 구매자 부담",
@@ -691,5 +690,6 @@
  "All prices come from credible sources. In Singapore: the price boards of three membership brokers (Singolf Services, Tee Up Marketing and Active Golf Services), Tee Up's yearly prices back to 1990, the clubs' own fees and transfer records, public adverts and government lease announcements. Elsewhere: broker boards, the press, Philippine clubs' annual reports to the SEC and public adverts. Every figure links to its source.": "모든 가격은 신뢰할 수 있는 출처에서 나옵니다. 싱가포르: 회원권 중개업체 세 곳(Singolf Services, Tee Up Marketing, Active Golf Services)의 가격표, 1990년 이후 Tee Up의 연도별 가격, 클럽이 직접 공개한 요금과 양도 기록, 공개 매물 광고, 정부의 토지 임대 발표. 그 밖의 국가: 중개업체 가격표, 언론 보도, 필리핀 클럽이 SEC에 제출한 연차보고서, 공개 매물 광고. 모든 수치는 출처로 연결됩니다.",
  "Singolf Services": "Singolf Services",
  "Active Golf Services": "Active Golf Services",
- "countryclub.ph": "countryclub.ph"
+ "countryclub.ph": "countryclub.ph",
+ "Every figure keeps its source and date. Brokers and marketplaces can share a price feed with us.": "모든 수치에는 출처와 날짜가 남아 있습니다. 중개업체와 거래 플랫폼은 가격 데이터를 공유할 수 있습니다."
 }
