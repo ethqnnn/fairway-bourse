@@ -322,7 +322,6 @@
  "Ordinary, foreign": "สามัญ ชาวต่างชาติ",
  "Ordinary, local": "สามัญ คนท้องถิ่น",
  "Other currencies": "สกุลเงินอื่น",
- "Outside Singapore the same rules apply. In Malaysia we record adverts by hand from sites that do not allow automated collection, such as Carousell Malaysia and Mudah.my. In the Philippines, where clubs are owned through shares, we read the high and low bid prices each club reports to the SEC in its annual report, and prices that club share brokers and Leechiu Property Consultants give the press. Once a month we also check known news sites in all six countries for reported prices.": "นอกสิงคโปร์ใช้กฎเดียวกัน ในมาเลเซียเราบันทึกประกาศด้วยมือจากเว็บไซต์ที่ไม่อนุญาตให้เก็บข้อมูลอัตโนมัติ เช่น Carousell Malaysia และ Mudah.my ในฟิลิปปินส์ ซึ่งสโมสรถือครองผ่านหุ้น เราอ่านราคาเสนอซื้อสูงสุดและต่ำสุดที่แต่ละสโมสรรายงานต่อ SEC ในรายงานประจำปี และราคาที่นายหน้าหุ้นสโมสรและ Leechiu Property Consultants ให้ข้อมูลแก่สื่อ เดือนละครั้งเรายังตรวจเว็บไซต์ข่าวที่เชื่อถือได้ในทั้งหกประเทศเพื่อหาราคาที่มีการรายงาน",
  "Over {price}": "มากกว่า {price}",
  "Partnership or investment": "ความร่วมมือหรือการลงทุน",
  "Per lease year": "ต่อปีของสัญญาเช่า",
@@ -676,5 +675,7 @@
  "{n} for sale now.": "ขายอยู่ตอนนี้ {n} รายการ",
  "the consent box": "ช่องยินยอม",
  "How we handle your details": "วิธีที่เราดูแลข้อมูลของคุณ",
- "Privacy": "ความเป็นส่วนตัว"
+ "Privacy": "ความเป็นส่วนตัว",
+ "Outside Singapore the same rules apply. In Malaysia we record adverts by hand from sites that do not allow automated collection, such as Carousell Malaysia and Mudah.my. In the Philippines, where clubs are owned through shares, we read the high and low bid prices each club reports to the SEC in its annual report, and prices that club share brokers and Leechiu Property Consultants give the press.": "นอกสิงคโปร์ใช้กฎเดียวกัน ในมาเลเซียเราบันทึกประกาศด้วยมือจากเว็บไซต์ที่ไม่อนุญาตให้เก็บข้อมูลอัตโนมัติ เช่น Carousell Malaysia และ Mudah.my ในฟิลิปปินส์ ซึ่งสโมสรถือครองผ่านหุ้น เราอ่านราคาเสนอซื้อสูงสุดและต่ำสุดที่แต่ละสโมสรรายงานต่อ SEC ในรายงานประจำปี และราคาที่นายหน้าหุ้นสโมสรและ Leechiu Property Consultants ให้ข้อมูลแก่สื่อ",
+ "Before any page is read, our program checks two things that same day: that the site is on our source register with a decision that allows it, and that the site's robots.txt file allows the page. If either says no, or the file cannot be read, the page is skipped. Sites whose terms forbid automated collection, or that sit behind a bot check, are never read by a program.": "ก่อนอ่านหน้าใดก็ตาม โปรแกรมของเราจะตรวจสองอย่างในวันนั้น คือ เว็บไซต์นั้นอยู่ในทะเบียนแหล่งข้อมูลของเราพร้อมการตัดสินที่อนุญาต และไฟล์ robots.txt ของเว็บไซต์อนุญาตให้อ่านหน้านั้น หากข้อใดข้อหนึ่งไม่อนุญาต หรืออ่านไฟล์ไม่ได้ เราจะข้ามหน้านั้น เว็บไซต์ที่ข้อกำหนดห้ามการเก็บข้อมูลอัตโนมัติ หรือมีระบบตรวจบอตขวางอยู่ จะไม่ถูกอ่านด้วยโปรแกรมเลย"
 }

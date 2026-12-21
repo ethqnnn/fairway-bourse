@@ -1,7 +1,8 @@
 """Thin Firecrawl client. Needs FIRECRAWL_API_KEY in the environment.
 
 Firecrawl renders pages that block simple requests and can return structured
-JSON from a schema, which keeps the source adapters short.
+JSON from a schema, which keeps the source adapters short. Every page goes
+through gate.check first (source register + robots.txt, read fresh each run).
 """
 from __future__ import annotations
 
@@ -9,6 +10,8 @@ import json
 import os
 import time
 import urllib.request
+
+from sources import gate
 
 API = "https://api.firecrawl.dev/v2"
 
@@ -30,13 +33,15 @@ def _post(path: str, body: dict, retries: int = 2) -> dict:
     return {}
 
 
-def scrape_json(url: str, schema: dict, prompt: str) -> dict:
+def scrape_json(url: str, schema: dict, prompt: str, purpose: str = "prices") -> dict:
+    gate.check(url, purpose)  # raises gate.Blocked if the register or robots.txt says no
     res = _post("/scrape", {"url": url, "maxAge": 0, "onlyMainContent": True,
                             "formats": [{"type": "json", "schema": schema, "prompt": prompt}]})
     return (res.get("data") or {}).get("json") or {}
 
 
-def scrape_markdown(url: str, pdf: bool = False) -> str:
+def scrape_markdown(url: str, pdf: bool = False, purpose: str = "prices") -> str:
+    gate.check(url, purpose)
     body = {"url": url, "maxAge": 0, "formats": ["markdown"]}
     if pdf:
         body["parsers"] = ["pdf"]

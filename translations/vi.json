@@ -322,7 +322,6 @@
  "Ordinary, foreign": "Thường, người nước ngoài",
  "Ordinary, local": "Thường, người địa phương",
  "Other currencies": "Tiền tệ khác",
- "Outside Singapore the same rules apply. In Malaysia we record adverts by hand from sites that do not allow automated collection, such as Carousell Malaysia and Mudah.my. In the Philippines, where clubs are owned through shares, we read the high and low bid prices each club reports to the SEC in its annual report, and prices that club share brokers and Leechiu Property Consultants give the press. Once a month we also check known news sites in all six countries for reported prices.": "Bên ngoài Singapore áp dụng cùng quy tắc. Ở Malaysia chúng tôi ghi chép thủ công tin rao từ các trang không cho phép thu thập tự động, như Carousell Malaysia và Mudah.my. Ở Philippines, nơi câu lạc bộ được sở hữu qua cổ phần, chúng tôi đọc giá trả mua cao nhất và thấp nhất mà mỗi câu lạc bộ báo cáo cho SEC trong báo cáo thường niên, cùng giá các nhà môi giới cổ phần câu lạc bộ và Leechiu Property Consultants cung cấp cho báo chí. Mỗi tháng một lần chúng tôi cũng kiểm tra các trang tin uy tín ở cả sáu nước để tìm giá được đưa tin.",
  "Over {price}": "Trên {price}",
  "Partnership or investment": "Hợp tác hoặc đầu tư",
  "Per lease year": "Mỗi năm thuê",
@@ -676,5 +675,7 @@
  "{n} for sale now.": "Hiện có {n} đang rao bán.",
  "the consent box": "ô đồng ý",
  "How we handle your details": "Cách chúng tôi xử lý thông tin của bạn",
- "Privacy": "Quyền riêng tư"
+ "Privacy": "Quyền riêng tư",
+ "Outside Singapore the same rules apply. In Malaysia we record adverts by hand from sites that do not allow automated collection, such as Carousell Malaysia and Mudah.my. In the Philippines, where clubs are owned through shares, we read the high and low bid prices each club reports to the SEC in its annual report, and prices that club share brokers and Leechiu Property Consultants give the press.": "Bên ngoài Singapore áp dụng cùng quy tắc. Ở Malaysia chúng tôi ghi chép thủ công tin rao từ các trang không cho phép thu thập tự động, như Carousell Malaysia và Mudah.my. Ở Philippines, nơi câu lạc bộ được sở hữu qua cổ phần, chúng tôi đọc giá trả mua cao nhất và thấp nhất mà mỗi câu lạc bộ báo cáo cho SEC trong báo cáo thường niên, cùng giá các nhà môi giới cổ phần câu lạc bộ và Leechiu Property Consultants cung cấp cho báo chí.",
+ "Before any page is read, our program checks two things that same day: that the site is on our source register with a decision that allows it, and that the site's robots.txt file allows the page. If either says no, or the file cannot be read, the page is skipped. Sites whose terms forbid automated collection, or that sit behind a bot check, are never read by a program.": "Trước khi đọc bất kỳ trang nào, chương trình của chúng tôi kiểm tra hai điều ngay trong ngày: trang web có trong danh sách nguồn của chúng tôi với quyết định cho phép, và tệp robots.txt của trang web cho phép đọc trang đó. Nếu một trong hai không cho phép, hoặc không đọc được tệp, trang đó sẽ bị bỏ qua. Những trang web có điều khoản cấm thu thập tự động, hoặc được chặn bằng bước kiểm tra bot, không bao giờ được chương trình đọc."
 }

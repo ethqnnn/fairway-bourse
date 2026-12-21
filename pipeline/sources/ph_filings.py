@@ -109,7 +109,7 @@ def fetch(seen: date, clubs: list[dict]) -> tuple[list[dict], list[dict], list[s
         if url in done or club_id not in by_id:
             continue
         try:
-            data = scrape_json(url, SCHEMA, PROMPT)
+            data = scrape_json(url, SCHEMA, PROMPT, purpose="filing")
         except Exception as e:
             problems.append(f"Filing {url}: {e}")
             continue

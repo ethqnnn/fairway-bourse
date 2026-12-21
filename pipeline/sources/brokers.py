@@ -7,19 +7,21 @@ their current prices openly:
   where shown, the price an available seller is asking.
 - Tee Up Marketing: one current price per club, local individual, including
   the transfer fee.
-- Active Golf Services: a current price for each club and membership type.
+- Active Golf Services: a current price for each club and membership type,
+  plus a few Johor clubs priced in S$ (converted to ringgit when recorded).
 
 A broker's current price counts toward the indicative price as one voice per
 broker (see market.py). A "last done" price is kept as a sold price and shown
 in the price history. ClubMarket SG is deliberately not collected: its terms
-forbid scraping.
+forbid scraping. Each board passes the source check (gate.py) before it is read.
 """
 from __future__ import annotations
 
 import re
 from datetime import date
 
-from classify import club_of
+from classify import _registry, club_currency, club_of
+from fx import convert
 from sources.firecrawl import scrape_json
 
 BOARDS = {
@@ -42,10 +44,13 @@ BOARDS = {
     },
     "activegolf": {
         "url": "https://activegolf.com.sg/club-info-with-the-membership-price/",
-        "extra_urls": ["https://activegolf.com.sg/"],  # the home page table carries Sentosa, which the club list leaves out
-        "prompt": ("This page lists Singapore club memberships with their current prices. For every Singapore golf club entry give the "
-                   "club name, the membership type (empty if none is shown, e.g. 'Local Individual') and the current price as price_kind "
-                   "'indicative'. Skip social clubs, Malaysian clubs and entries whose price is N.A. Leave page_updated empty."),
+        "extra_urls": ["https://activegolf.com.sg/"],  # the home page table carries Sentosa and the Malaysia tab, which the club list leaves out
+        "abroad_url": "https://activegolf.com.sg/",
+        "prompt": ("This page lists club memberships with their current prices in Singapore dollars. For every golf club entry in the "
+                   "Singapore golf club list AND in the Malaysia golf club list (a tab or section headed 'Malaysia Golf Club') give the "
+                   "club name, the membership type (empty if none is shown, e.g. 'Local Individual'), the current price in S$ as a plain "
+                   "number (S$4k = 4000, S$1.15 million = 1150000) as price_kind 'indicative', and country 'SG' or 'MY' by the list it "
+                   "came from. Skip social and recreational clubs and entries whose price is N.A. Leave page_updated empty."),
         "includes_transfer_fee": False,
     },
 }
@@ -59,6 +64,7 @@ SCHEMA = {
             "membership": {"type": "string"},
             "price_sgd": {"type": "number"},
             "price_kind": {"type": "string", "enum": ["last_sale", "asking", "indicative"]},
+            "country": {"type": "string", "description": "SG or MY: which country's list the row is in"},
         }, "required": ["club", "price_sgd", "price_kind"]}},
     },
     "required": ["rows"],
@@ -97,6 +103,15 @@ def class_for(club: str, membership: str) -> str | None:
             "changi": "FB-SG-CHANGI-FULL", "keppel": "FB-SG-KEPPEL-GOLF"}.get(club)
 
 
+def default_class(club: str) -> str | None:
+    """A non-Singapore club's default class (these boards give no membership type for them)."""
+    c = next((c for c in _registry()["clubs"] if c["id"] == club), None)
+    if not c:
+        return None
+    k = next((k for k in c["classes"] if k.get("default")), None) or (c["classes"][0] if c["classes"] else None)
+    return k["uid"] if k else None
+
+
 def _board_date(s: str | None, seen: date) -> str:
     try:
         d = date.fromisoformat((s or "").strip())
@@ -111,16 +126,26 @@ def to_events(source_id: str, data: dict, seen: date) -> list[dict]:
     out, taken = [], set()
     for row in data.get("rows") or []:
         name = (row.get("club") or "").strip()
-        club = club_of(name) or ("laguna" if LAGUNA.search(name) else None)
+        abroad = (row.get("country") or "SG").upper() == "MY"
+        club = club_of(name, "MY") if abroad else (club_of(name) or ("laguna" if LAGUNA.search(name) else None))
         try:
             price = int(round(float(row.get("price_sgd"))))
         except (TypeError, ValueError):
             continue
         if not club or not 1_000 <= price <= 3_000_000:
             continue
-        uid = class_for(club, row.get("membership") or "")
+        cur = club_currency(club)
+        if (cur != "SGD") != abroad:  # a Johor club only counts from a board's own Malaysia list
+            continue
+        uid = default_class(club) if cur != "SGD" else class_for(club, row.get("membership") or "")
         if not uid:
             continue
+        original = None
+        if cur != "SGD":  # e.g. a Johor club priced in S$ on a Singapore broker's board
+            original = {"price": price, "currency": "SGD"}
+            price = convert(price, "SGD", cur)
+            if not price:
+                continue
         kind = row.get("price_kind")
         sale = kind == "last_sale"
         key = (uid, sale)
@@ -129,13 +154,16 @@ def to_events(source_id: str, data: dict, seen: date) -> list[dict]:
         taken.add(key)
         label = (row.get("membership") or "").strip()
         out.append({
-            "type": "sale" if sale else "quote", "club_id": club, "class_uid": uid, "price": price, "currency": "SGD",
-            "posted": posted, "observed": seen.isoformat(), "source_id": source_id, "source_url": cfg["url"],
+            "type": "sale" if sale else "quote", "club_id": club, "class_uid": uid, "price": price, "currency": cur,
+            "posted": posted, "observed": seen.isoformat(), "source_id": source_id,
+            "source_url": cfg.get("abroad_url", cfg["url"]) if original else cfg["url"],
             "listing_id": f"{source_id}:{uid}:{'last' if sale else 'board'}",
             "includes_transfer_fee": cfg["includes_transfer_fee"],
             "detail": ("Last completed sale on the broker's board" if sale else
                        ("Seller asking, via broker" if kind == "asking" else "Broker's current price"))
-                      + (f" ({label})" if label else ""),
+                      + (f" ({label})" if label else "")
+                      + (f", S${original['price']:,} on the board" if original else ""),
+            **({"original": original} if original else {}),
         })
     return out
 

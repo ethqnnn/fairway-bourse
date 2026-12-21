@@ -108,6 +108,12 @@ def main():
         lines += ["## Held for review", ""] + [f"- {e['club_id']} {e.get('class_uid')} ({e['type']}, {e['source_id']}): {money(e['price'], e.get('currency', 'SGD'))} posted {e['posted']} ({e.get('source_url')})" for e in hold] + [""]
     if fee_changes:
         lines += ["## Fee pages to check", ""] + [f"- {f['club_id']}: {f['issue']} ({f['url']})" for f in fee_changes] + [""]
+    from sources import gate
+    problems = [p for p in problems if not any(s in p for s in gate.SKIPPED)]  # skips are listed once, below
+    if gate.SKIPPED:
+        lines += ["## Skipped by the source check", "",
+                  "These pages were not read, because data/source_register.json or the site's robots.txt (read today) did not allow it.", ""]
+        lines += [f"- {s}" for s in gate.SKIPPED] + [""]
     if problems:
         lines += ["## Problems", ""] + [f"- {p}" for p in problems] + [""]
     lines += [f"Chain head: `{after_market['chain_head']}`", f"Combined fingerprint (Merkle root): `{after_market['merkle_root']}`"]

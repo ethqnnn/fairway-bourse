@@ -105,3 +105,42 @@ hev, hissues = feed_parse(hand_csv, {"id": "hand-check", "name": "Hand", "hand":
 assert [(e["club_id"], e["type"], e["posted"], e["source_id"]) for e in hev] == [
     ("saujana", "ask", "2026-11-14", "hand-carousell"), ("warren", "sale", "2026-11-15", "hand-other")] and not hissues, hev
 print("southeast asia tests passed")
+# a Johor club on a Singapore broker's board (Active Golf's Malaysia tab) is kept in ringgit with its S$ price
+my = board_events("activegolf", {"rows": [{"club": "Palm Resort Berhad", "membership": "", "price_sgd": 4000, "price_kind": "indicative", "country": "MY"},
+                                          {"club": "Starhill", "membership": "", "price_sgd": 3300, "price_kind": "indicative", "country": "MY"}]}, SEEN)
+assert len(my) == 1 and my[0]["club_id"] == "palmresort" and my[0]["class_uid"] == "FB-MY-PALM-GOLF", my
+assert my[0]["currency"] == "MYR" and my[0]["original"] == {"price": 4000, "currency": "SGD"} and 9_000 < my[0]["price"] < 20_000
+assert my[0]["source_url"] == "https://activegolf.com.sg/"
+# the source check: register decision first, then robots.txt read fresh, failing closed
+from sources import gate
+def robots(body, status=200, ctype="text/plain"):
+    return lambda base: (status, ctype, body)
+def blocked(url, purpose="prices", fetch=robots("")):
+    gate._robots.clear()
+    try:
+        gate.check(url, purpose, fetch)
+        return False
+    except gate.Blocked:
+        return True
+assert not blocked("https://singolf.com/prices", fetch=robots("Sitemap: https://singolf.com/sitemap.xml"))
+assert not blocked("https://www.teeup-golf.com/how%20to%20eng.htm", fetch=robots("", 404))
+assert blocked("https://singolf.com/prices", fetch=robots("User-agent: *\nDisallow: /prices"))
+assert blocked("https://singolf.com/prices", fetch=robots("User-agent: FirecrawlAgent\nDisallow: /"))
+assert blocked("https://singolf.com/prices", fetch=robots("<!DOCTYPE html><title>One moment</title>", 200, "text/html"))
+assert blocked("https://singolf.com/prices", fetch=robots("", 503))
+assert blocked("https://singolf.com/prices", fetch=robots("User-agent: *\nContent-Signal: ai-input=no\nAllow: /"))
+assert not blocked("https://singolf.com/prices", fetch=robots("User-agent: *\nContent-Signal: search=yes,ai-train=no\nAllow: /\nUser-agent: ClaudeBot\nDisallow: /"))
+def boom(base): raise TimeoutError()
+assert blocked("https://singolf.com/prices", fetch=boom)
+assert blocked("https://www.carousell.sg/search/golf")           # hand only
+assert blocked("https://jtmemberships.my/klgcc-golf-club/")       # terms forbid automated tools
+assert blocked("https://countryclub.ph/")                         # needs written permission
+assert blocked("https://www.straitstimes.com/x")                  # terms not yet reviewed
+assert blocked("https://unknown-broker.example/prices")           # not in the register
+assert blocked("https://www.sentosagolf.com/membership/")         # watch only, not for prices
+assert not blocked("https://www.sentosagolf.com/membership/", "watch")
+assert not blocked("https://manilasouthwoods.com/annual-report.pdf", "filing")
+assert blocked("https://manilasouthwoods.com/members", "filing")
+assert blocked("http://singolf.com/prices")
+gate._robots.clear(); gate.SKIPPED.clear()
+print("all pipeline tests passed")

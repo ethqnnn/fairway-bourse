@@ -1,6 +1,7 @@
 """Watches the clubs' own fee pages and flags any change for review.
 
-Fees are not updated automatically: a changed page goes to the review queue,
+Pages are only fingerprinted, never stored or republished ("watch_only" in
+data/source_register.json). Fees are not updated automatically: a changed page goes to the review queue,
 and a person (or Claude, in the weekly check) reads it and updates registry.json.
 """
 from __future__ import annotations
@@ -16,8 +17,8 @@ PAGES = {
     "sentosa": "https://www.sentosagolf.com/membership/",
     "orchid": "https://www.orchidclub.com/membership",
     "tmcc": "https://www.tmcc.org.sg/membership",
-    "keppel": "https://www.keppelclub.com.sg/?p=2909",
     "seletar": "https://www.seletarclub.org.sg/type-of-memberships/",
+    # Keppel Club is not watched: its site sits behind a bot check (see data/source_register.json). Check by hand.
 }
 
 
@@ -26,7 +27,7 @@ def check() -> list[dict]:
     new, changes = {}, []
     for club, url in PAGES.items():
         try:
-            text = scrape_markdown(url)
+            text = scrape_markdown(url, purpose="watch")
         except Exception as e:  # keep going; report the failure
             changes.append({"club_id": club, "url": url, "issue": f"could not fetch: {e}"})
             continue

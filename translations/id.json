@@ -322,7 +322,6 @@
  "Ordinary, foreign": "Biasa, asing",
  "Ordinary, local": "Biasa, lokal",
  "Other currencies": "Mata uang lain",
- "Outside Singapore the same rules apply. In Malaysia we record adverts by hand from sites that do not allow automated collection, such as Carousell Malaysia and Mudah.my. In the Philippines, where clubs are owned through shares, we read the high and low bid prices each club reports to the SEC in its annual report, and prices that club share brokers and Leechiu Property Consultants give the press. Once a month we also check known news sites in all six countries for reported prices.": "Di luar Singapura berlaku aturan yang sama. Di Malaysia kami mencatat iklan secara manual dari situs yang tidak mengizinkan pengumpulan otomatis, seperti Carousell Malaysia dan Mudah.my. Di Filipina, tempat klub dimiliki melalui saham, kami membaca harga penawaran tertinggi dan terendah yang dilaporkan setiap klub kepada SEC dalam laporan tahunannya, serta harga yang diberikan broker saham klub dan Leechiu Property Consultants kepada media. Sebulan sekali kami juga memeriksa situs berita terpercaya di keenam negara untuk harga yang dilaporkan.",
  "Over {price}": "Di atas {price}",
  "Partnership or investment": "Kemitraan atau investasi",
  "Per lease year": "Per tahun sewa",
@@ -676,5 +675,7 @@
  "{n} for sale now.": "{n} dijual saat ini.",
  "the consent box": "kotak persetujuan",
  "How we handle your details": "Cara kami menangani data Anda",
- "Privacy": "Privasi"
+ "Privacy": "Privasi",
+ "Outside Singapore the same rules apply. In Malaysia we record adverts by hand from sites that do not allow automated collection, such as Carousell Malaysia and Mudah.my. In the Philippines, where clubs are owned through shares, we read the high and low bid prices each club reports to the SEC in its annual report, and prices that club share brokers and Leechiu Property Consultants give the press.": "Di luar Singapura berlaku aturan yang sama. Di Malaysia kami mencatat iklan secara manual dari situs yang tidak mengizinkan pengumpulan otomatis, seperti Carousell Malaysia dan Mudah.my. Di Filipina, tempat klub dimiliki melalui saham, kami membaca harga penawaran tertinggi dan terendah yang dilaporkan setiap klub kepada SEC dalam laporan tahunannya, serta harga yang diberikan broker saham klub dan Leechiu Property Consultants kepada media.",
+ "Before any page is read, our program checks two things that same day: that the site is on our source register with a decision that allows it, and that the site's robots.txt file allows the page. If either says no, or the file cannot be read, the page is skipped. Sites whose terms forbid automated collection, or that sit behind a bot check, are never read by a program.": "Sebelum halaman apa pun dibaca, program kami memeriksa dua hal pada hari yang sama: situs tersebut ada di daftar sumber kami dengan keputusan yang mengizinkannya, dan file robots.txt situs itu mengizinkan halaman tersebut. Jika salah satunya tidak mengizinkan, atau file itu tidak dapat dibaca, halaman itu dilewati. Situs yang ketentuannya melarang pengumpulan otomatis, atau yang dilindungi pemeriksaan bot, tidak pernah dibaca oleh program."
 }

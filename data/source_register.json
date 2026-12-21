@@ -1,0 +1,157 @@
+{
+  "about": "Every website Fairway Bourse reads, or decided not to read, and why. The weekly and daily jobs only fetch a page whose site is listed here with a decision that allows it, and only after that site's robots.txt has been read again on the day and allows the page. Change a decision only after reading the site's current terms and robots.txt, and update 'checked'.",
+  "decisions": {
+    "automatic": "Read by the weekly job. Terms checked: no clause against automated access or collecting prices. robots.txt allows it.",
+    "watch_only": "Fetched only to notice that a page changed (a fingerprint of the page is stored, never its text). A person then reads the page. Used where the terms limit reuse of content.",
+    "public_filing": "A statutory filing (for example a Philippine club's SEC annual report) on the issuer's own site. Read once, only the quarterly bid figures are kept. robots.txt still checked on the day.",
+    "hand_only": "Never fetched by a program. Prices may be recorded by a person in the hand-check sheet.",
+    "permission_needed": "Not fetched until the site's owner agrees in writing. Then it moves to a partner feed or to automatic.",
+    "excluded": "Never fetched: the terms or robots.txt forbid automated access, or the site sits behind a bot check.",
+    "review": "Not fetched until someone reads the site's terms and records a decision.",
+    "not_a_source": "Checked, but there are no prices to read."
+  },
+  "runtime_rules": [
+    "robots.txt is fetched fresh on every run for every host before any page is read, and the page must be allowed for both the 'FairwayBourse' and 'FirecrawlAgent' user agents.",
+    "If robots.txt cannot be read (time-out, server error, a bot-check page instead of a text file), the site is skipped for that run. A missing robots.txt (404) means no rules.",
+    "If robots.txt carries a Content-Signal with ai-input=no, price pages are not read, because prices are pulled from the page by a language model.",
+    "A host that is not in this register is never read, except a public_filing PDF.",
+    "Every skip is listed in the weekly report under 'Skipped by the source check'."
+  ],
+  "sites": {
+    "singolf.com": {
+      "name": "Singolf Services (broker)", "country": "SG", "decision": "automatic", "used_by": "brokers",
+      "urls": ["https://singolf.com/prices"],
+      "robots": "Only a Sitemap line, no rules.", "terms": "No terms page. Footer: registered trademark notice only.",
+      "checked": "2026-12-21"
+    },
+    "teeup-golf.com": {
+      "name": "Tee Up Marketing (broker)", "country": "SG", "decision": "automatic", "used_by": "brokers",
+      "urls": ["https://www.teeup-golf.com/how%20to%20eng.htm"],
+      "robots": "None (404), so no rules.", "terms": "No terms page. Footer: 'All Rights Reserved' only.",
+      "checked": "2026-12-21"
+    },
+    "activegolf.com.sg": {
+      "name": "Active Golf Services (broker)", "country": "SG", "decision": "automatic", "used_by": "brokers",
+      "urls": ["https://activegolf.com.sg/club-info-with-the-membership-price/", "https://activegolf.com.sg/"],
+      "robots": "User-agent: * Disallow /wp-admin/ only.", "terms": "No terms page.",
+      "note": "Its home page also has a Malaysia tab (Palm Resort, Starhill, Tanjong Puteri, in S$). Palm Resort is read from 21 Dec 2026.",
+      "checked": "2026-12-21"
+    },
+    "sicc.org.sg": {
+      "name": "Singapore Island Country Club", "country": "SG", "decision": "automatic", "used_by": "sicc_transfers",
+      "robots": "User-agent: * Disallow /wp-admin/ only.",
+      "terms": "Bans bots that interfere with the site and bans reproducing its content. We read one public PDF a month and keep only a count (a fact), never the text.",
+      "checked": "2026-12-21"
+    },
+    "sentosagolf.com": {
+      "name": "Sentosa Golf Club fee page", "country": "SG", "decision": "watch_only", "used_by": "fee_watch",
+      "robots": "Allows all.", "terms": "Sentosa's legal notice forbids reusing site content for commercial purposes without permission, so the page is only fingerprinted for changes.",
+      "checked": "2026-12-21"
+    },
+    "orchidclub.com": {
+      "name": "Orchid Country Club fee page", "country": "SG", "decision": "watch_only", "used_by": "fee_watch",
+      "robots": "No rules.", "terms": "No clause on automated access; forbids reproducing the design and material.",
+      "checked": "2026-12-21"
+    },
+    "tmcc.org.sg": {
+      "name": "Tanah Merah Country Club fee page", "country": "SG", "decision": "watch_only", "used_by": "fee_watch",
+      "robots": "Allows all except form uploads.", "terms": "No website terms page.", "checked": "2026-12-21"
+    },
+    "seletarclub.org.sg": {
+      "name": "Seletar Country Club fee page", "country": "SG", "decision": "watch_only", "used_by": "fee_watch",
+      "robots": "Allows the membership page.", "terms": "No website terms page.", "checked": "2026-12-21"
+    },
+    "keppelclub.com.sg": {
+      "name": "Keppel Club fee page", "country": "SG", "decision": "excluded", "used_by": "fee_watch",
+      "robots": "Behind a 'please wait while your request is being verified' bot check, even for robots.txt.",
+      "terms": "Not reached.", "note": "We do not get past bot checks. Check its fees by hand.", "checked": "2026-12-21"
+    },
+    "clubmarket.sg": {
+      "name": "ClubMarket SG", "country": "SG", "decision": "excluded",
+      "terms": "Terms forbid scraping. Used for cross-checking by hand only.", "checked": "2026-12-01"
+    },
+    "carousell.sg": {
+      "name": "Carousell Singapore", "country": "SG", "decision": "hand_only",
+      "terms": "Terms of Service section 2 forbid scrapers, bots or other automated means.", "checked": "2026-12-02"
+    },
+    "carousell.com.my": {
+      "name": "Carousell Malaysia", "country": "MY", "decision": "hand_only",
+      "terms": "Same Carousell terms.", "checked": "2026-12-02"
+    },
+    "carousell.ph": {
+      "name": "Carousell Philippines", "country": "PH", "decision": "hand_only",
+      "terms": "Same Carousell terms.", "checked": "2026-12-02"
+    },
+    "mudah.my": {
+      "name": "Mudah.my", "country": "MY", "decision": "excluded",
+      "terms": "Terms and robots.txt forbid automated collection.", "checked": "2026-12-01"
+    },
+    "jtmemberships.my": {
+      "name": "JT Memberships (Malaysian broker)", "country": "MY", "decision": "excluded",
+      "robots": "Allows all, Content-Signal search=yes, ai-train=no, use=reference.",
+      "terms": "Terms section 6: you agree not to 'use automated tools to scrape, crawl, or harvest data from this website without our written consent'. Its board also shows 'price on request' rather than figures.",
+      "note": "Could become a partner feed if they agree in writing.", "checked": "2026-12-21"
+    },
+    "countryclub.ph": {
+      "name": "countryclub.ph (Philippine listing and matching platform)", "country": "PH", "decision": "permission_needed",
+      "robots": "User-agent: * Allow: /", "terms": "Terms of Use say nothing on automated access, but its data page says reuse needs a licence: contact the Research Desk before republishing or creating a derivative dataset.",
+      "note": "Has a public bid/ask board for about 33 Philippine clubs. Worth asking for a partner feed.", "checked": "2026-12-21"
+    },
+    "pgaclubshares.com": {
+      "name": "PGA Club Shares (Philippines)", "country": "PH", "decision": "not_a_source",
+      "robots": "Allows all.", "terms": "None. The site is a 'Launching Soon' page with no prices.", "checked": "2026-12-21"
+    },
+    "sec.gov.ph": {
+      "name": "Philippine SEC", "country": "PH", "decision": "excluded",
+      "robots": "Behind a Cloudflare bot check.", "note": "Filings hosted on the clubs' own sites are read instead (public_filing).", "checked": "2026-12-21"
+    },
+    "edge.pse.com.ph": {
+      "name": "PSE EDGE disclosures", "country": "PH", "decision": "public_filing", "used_by": "ph_filings",
+      "robots": "None (404), so no rules.", "checked": "2026-12-21"
+    },
+    "open.er-api.com": {
+      "name": "ExchangeRate-API open endpoint", "country": "-", "decision": "automatic", "used_by": "fx",
+      "terms": "Free open endpoint; attribution required and given in the site footer.", "checked": "2026-12-01"
+    },
+    "straitstimes.com": {"name": "The Straits Times", "country": "SG", "decision": "review", "used_by": "news_watch"},
+    "businesstimes.com.sg": {"name": "The Business Times", "country": "SG", "decision": "review", "used_by": "news_watch"},
+    "channelnewsasia.com": {"name": "CNA", "country": "SG", "decision": "review", "used_by": "news_watch"},
+    "caproasia.com": {"name": "Caproasia", "country": "SG", "decision": "review", "used_by": "news_watch"},
+    "edgeprop.sg": {"name": "EdgeProp Singapore", "country": "SG", "decision": "review", "used_by": "news_watch"},
+    "theedgesingapore.com": {"name": "The Edge Singapore", "country": "SG", "decision": "review", "used_by": "news_watch"},
+    "theedgemalaysia.com": {"name": "The Edge Malaysia", "country": "MY", "decision": "review", "used_by": "news_watch"},
+    "thestar.com.my": {"name": "The Star", "country": "MY", "decision": "review", "used_by": "news_watch"},
+    "nst.com.my": {"name": "New Straits Times", "country": "MY", "decision": "review", "used_by": "news_watch"},
+    "malaymail.com": {"name": "Malay Mail", "country": "MY", "decision": "review", "used_by": "news_watch"},
+    "edgeprop.my": {"name": "EdgeProp Malaysia", "country": "MY", "decision": "review", "used_by": "news_watch"},
+    "freemalaysiatoday.com": {"name": "Free Malaysia Today", "country": "MY", "decision": "review", "used_by": "news_watch"},
+    "philstar.com": {"name": "Philstar", "country": "PH", "decision": "review", "used_by": "news_watch"},
+    "inquirer.net": {"name": "Inquirer", "country": "PH", "decision": "review", "used_by": "news_watch"},
+    "insiderph.com": {"name": "InsiderPH", "country": "PH", "decision": "review", "used_by": "news_watch"},
+    "mb.com.ph": {"name": "Manila Bulletin", "country": "PH", "decision": "review", "used_by": "news_watch"},
+    "bworldonline.com": {"name": "BusinessWorld", "country": "PH", "decision": "review", "used_by": "news_watch"},
+    "rappler.com": {"name": "Rappler", "country": "PH", "decision": "review", "used_by": "news_watch"},
+    "gmanetwork.com": {"name": "GMA News", "country": "PH", "decision": "review", "used_by": "news_watch"},
+    "manilatimes.net": {"name": "The Manila Times", "country": "PH", "decision": "review", "used_by": "news_watch"},
+    "bangkokpost.com": {"name": "Bangkok Post", "country": "TH", "decision": "review", "used_by": "news_watch"},
+    "nationthailand.com": {"name": "The Nation Thailand", "country": "TH", "decision": "review", "used_by": "news_watch"},
+    "kontan.co.id": {"name": "Kontan", "country": "ID", "decision": "review", "used_by": "news_watch"},
+    "kompas.com": {"name": "Kompas", "country": "ID", "decision": "review", "used_by": "news_watch"},
+    "cnbcindonesia.com": {"name": "CNBC Indonesia", "country": "ID", "decision": "review", "used_by": "news_watch"},
+    "bisnis.com": {"name": "Bisnis", "country": "ID", "decision": "review", "used_by": "news_watch"},
+    "thejakartapost.com": {"name": "The Jakarta Post", "country": "ID", "decision": "review", "used_by": "news_watch"},
+    "vnexpress.net": {"name": "VnExpress", "country": "VN", "decision": "review", "used_by": "news_watch"},
+    "cafef.vn": {"name": "CafeF", "country": "VN", "decision": "review", "used_by": "news_watch"},
+    "tuoitre.vn": {"name": "Tuoi Tre", "country": "VN", "decision": "review", "used_by": "news_watch"},
+    "thanhnien.vn": {"name": "Thanh Nien", "country": "VN", "decision": "review", "used_by": "news_watch"},
+    "vneconomy.vn": {"name": "VnEconomy", "country": "VN", "decision": "review", "used_by": "news_watch"},
+    "theinvestor.vn": {"name": "The Investor", "country": "VN", "decision": "review", "used_by": "news_watch"}
+  },
+  "searched_without_a_source": {
+    "MY": "Anekaclubs and Clubsales are named as brokers but have no website with prices (Anekaclubs only advertises on Mudah). Checked 2026-12-21.",
+    "PH": "G&W Clubshares and GG&A Club Shares are SEC-registered brokers with no public price page found. BPI's club share list says 'price upon inquiry'. Checked 2026-12-21.",
+    "TH": "No resale broker publishes a price board. Memberships are sold by the clubs. Checked 2026-12-20.",
+    "ID": "No resale broker board found. OLX Indonesia is a classifieds site, not reviewed. Checked 2026-12-20.",
+    "VN": "No resale broker board found; clubs publish their own new-membership price lists only. Checked 2026-12-20."
+  }
+}

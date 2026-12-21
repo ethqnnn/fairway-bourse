@@ -9,6 +9,7 @@ Weekly golf club membership prices for Southeast Asia, with transfer fees, lease
 | `data/registry.json` | The register: clubs, courses, lease dates, membership classes with permanent IDs, fees, and every source |
 | `data/events.jsonl` | The record: every price, sale and transfer count, append-only |
 | `data/sources.json` | Switch each data source on or off |
+| `data/source_register.json` | Every website read (or refused), its terms and robots.txt findings, and the decision |
 | `pipeline/` | Weekly collection, review rules, the ledger, valuation maths, rosette generator |
 | `build.py` | Builds the site into `dist/` (`--preview` builds a self-contained copy) |
 | `templates/`, `static/` | Pages, styles, script, self-hosted fonts |
@@ -58,17 +59,27 @@ To add a club: add it to `pipeline/add_sea_register.py` (name, city, classes, a 
 
 Weekly (every Monday):
 - Carousell Singapore, Malaysia and the Philippines: switched off on 2 Dec 2026 because Carousell's Terms of Service (section 2) ban scrapers, bots and other automated access. The code stays in `pipeline/sources/carousell.py` but must not be re-enabled without Carousell's written permission. Carousell adverts go in the hand-check sheet instead.
-- Broker price boards (`pipeline/sources/brokers.py`): Singolf Services, Tee Up Marketing and Active Golf Services. Each broker's current price counts once; a board not updated for 60 days stops counting.
+- Broker price boards (`pipeline/sources/brokers.py`): Singolf Services, Tee Up Marketing and Active Golf Services (including its Malaysia tab, so Palm Resort in Johor, converted from S$ to ringgit). Each broker's current price counts once; a board not updated for 60 days stops counting.
 - Partner feeds (`pipeline/sources/partner_feeds.py`): a CSV or published Google Sheet that a broker or marketplace keeps up to date, read only with their written agreement. Add them to `data/partner_feeds.json`. This is the route for sites we may not scrape.
 - SICC committee transfer counts, club fee pages, exchange rates.
 
 Monthly (first Monday):
-- News check (`pipeline/sources/news_watch.py`): searches known news sites in all six countries for reported prices. Unknown sites are skipped; figures far from the current price are held for review.
+- News check (`pipeline/sources/news_watch.py`): searches known news sites in all six countries for reported prices. Paused on 21 Dec 2026 until each news site's terms are read and recorded in the source register.
 - Philippine SEC filings (`pipeline/sources/ph_filings.py`): reads the quarterly high and low bid table from each club's annual report.
 
 Loaded once: Tee Up's yearly price history 1990 to 2025 (`pipeline/backfill_teeup_history.py`).
 
-Never scraped: ClubMarket SG (terms forbid it), Mudah.my (robots.txt forbids automated access), Facebook groups. Ask them for a partner feed instead.
+Never scraped: ClubMarket SG and JT Memberships (terms forbid it), Mudah.my (robots.txt forbids automated access), Keppel Club and the Philippine SEC site (bot checks), Facebook groups. countryclub.ph needs written permission first. Ask them for a partner feed instead.
+
+### The source check (`data/source_register.json`, `pipeline/sources/gate.py`)
+
+Every page the jobs read goes through `gate.check` first, inside `sources/firecrawl.py`, so no source can skip it:
+
+1. The site must be in `data/source_register.json` with a decision that allows the use (`automatic` for prices, `watch_only` for fee-page fingerprints, `public_filing` for SEC filing PDFs). `hand_only`, `permission_needed`, `excluded`, `review` and unknown sites are never read.
+2. The site's robots.txt is fetched fresh on every run and must allow the page for both `FairwayBourse` and `FirecrawlAgent`. A Content-Signal of `ai-input=no` blocks price reading, because prices are pulled out by a language model.
+3. If robots.txt cannot be read (time-out, server error, a bot-check page), the site is skipped for that run. It fails closed.
+
+Every skip is listed in `data/weekly_report.md` under "Skipped by the source check". To add a source: read its terms and robots.txt, add it to the register with what you found and the date, then add it to the code.
 
 Held items go to `data/review.jsonl`. Delete any line you reject, then run `python pipeline/approve.py`.
 
