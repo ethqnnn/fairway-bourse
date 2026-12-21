@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 from pathlib import Path
 
 from sources.firecrawl import scrape_markdown
@@ -31,7 +32,9 @@ def check() -> list[dict]:
         except Exception as e:  # keep going; report the failure
             changes.append({"club_id": club, "url": url, "issue": f"could not fetch: {e}"})
             continue
-        h = hashlib.sha256(" ".join(text.split()).encode()).hexdigest()
+        # fingerprint only the lines with money in them, so live bits of a page (weather, haze readings, news) don't raise a false alarm
+        money = [" ".join(line.split()) for line in text.splitlines() if re.search(r"(S?\$|SGD)\s?\d", line)]
+        h = hashlib.sha256("\n".join(money).encode()).hexdigest()
         new[club] = h
         if club in old and old[club] != h:
             changes.append({"club_id": club, "url": url, "issue": "fee page changed; check fees in registry.json"})
