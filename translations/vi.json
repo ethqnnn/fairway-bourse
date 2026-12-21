@@ -230,7 +230,6 @@
  "Indonesian clubs mostly sell memberships themselves, and resale happens privately. We watch the main Jakarta clubs and add a price as soon as one is reported.": "Các câu lạc bộ ở Indonesia chủ yếu tự bán thẻ hội viên, còn việc bán lại diễn ra riêng tư. Chúng tôi quan sát các câu lạc bộ chính ở Jakarta và bổ sung giá ngay khi có thông tin.",
  "Is the indicative price what I would get if I sold?": "Giá tham khảo có phải là số tiền tôi nhận được nếu bán không?",
  "Journalists, researchers, clubs, lenders and valuers. Tell us what you need and how you will use it, and we will reply within two working days.": "Nhà báo, nhà nghiên cứu, câu lạc bộ, bên cho vay và chuyên viên định giá. Hãy cho chúng tôi biết bạn cần gì và sẽ dùng thế nào, chúng tôi sẽ trả lời trong hai ngày làm việc.",
- "Keep a simple spreadsheet of your current prices (club, membership type, price, date) and send us the link. We read it every Monday and every price carries your name. It works for brokers and marketplaces in Singapore, Malaysia, the Philippines, Thailand, Indonesia and Vietnam, and it is the only way we collect from sites whose terms don't allow automated collection.": "Hãy giữ một bảng tính đơn giản về giá hiện tại của bạn (câu lạc bộ, loại thẻ, giá, ngày) và gửi đường dẫn cho chúng tôi. Chúng tôi đọc mỗi thứ Hai và mọi mức giá đều ghi tên bạn. Cách này áp dụng cho nhà môi giới và sàn giao dịch ở Singapore, Malaysia, Philippines, Thái Lan, Indonesia và Việt Nam, và đây là cách duy nhất chúng tôi thu thập từ các trang có điều khoản không cho phép thu thập tự động.",
  "Keppel Club's original Bukit Chermin lease ran out in 2022, after a six-month extension to let it move to SICC's former Sime course.": "Hợp đồng thuê đất ban đầu của Keppel Club tại Bukit Chermin hết hạn năm 2022, sau sáu tháng gia hạn để chuyển sang sân Sime cũ của SICC.",
  "Ladies membership": "Thẻ hội viên nữ",
  "Laguna memberships are sold in day bands. Weekday memberships trade well below all-days memberships.": "Thẻ Laguna được bán theo nhóm ngày. Thẻ ngày thường được giao dịch thấp hơn nhiều so với thẻ mọi ngày.",
@@ -691,5 +690,9 @@
  "Singolf Services": "Singolf Services",
  "Active Golf Services": "Active Golf Services",
  "countryclub.ph": "countryclub.ph",
- "Every figure keeps its source and date. Brokers and marketplaces can share a price feed with us.": "Mỗi con số đều giữ nguồn và ngày. Nhà môi giới và sàn giao dịch có thể chia sẻ dữ liệu giá với chúng tôi."
+ "Every figure keeps its source and date. Brokers and marketplaces can share a price feed with us.": "Mỗi con số đều giữ nguồn và ngày. Nhà môi giới và sàn giao dịch có thể chia sẻ dữ liệu giá với chúng tôi.",
+ "Buying price on a public market board": "Giá mua trên bảng giá thị trường công khai",
+ "Selling price on a public market board": "Giá bán trên bảng giá thị trường công khai",
+ "Selling price on a public market board (buyers at {price})": "Giá bán trên bảng giá thị trường công khai (người mua trả {price})",
+ "Keep a simple spreadsheet of your current prices (club, membership type, price, date) and send us the link. We read it every Monday and every price carries your name. It works for brokers and marketplaces in Singapore, Malaysia, the Philippines, Thailand, Indonesia and Vietnam.": "Hãy giữ một bảng tính đơn giản về giá hiện tại của bạn (câu lạc bộ, loại thẻ, giá, ngày) và gửi đường dẫn cho chúng tôi. Chúng tôi đọc mỗi thứ Hai và mọi mức giá đều ghi tên bạn. Cách này áp dụng cho nhà môi giới và sàn giao dịch ở Singapore, Malaysia, Philippines, Thái Lan, Indonesia và Việt Nam."
 }

@@ -423,7 +423,6 @@
  "Indonesia": "インドネシア",
  "Indonesia golf membership prices": "インドネシアのゴルフ会員権価格",
  "Indonesian clubs mostly sell memberships themselves, and resale happens privately. We watch the main Jakarta clubs and add a price as soon as one is reported.": "インドネシアのクラブの多くは会員権を自ら販売しており、転売は個人間で行われます。ジャカルタの主要クラブをウォッチし、価格が報じられ次第掲載します。",
- "Keep a simple spreadsheet of your current prices (club, membership type, price, date) and send us the link. We read it every Monday and every price carries your name. It works for brokers and marketplaces in Singapore, Malaysia, the Philippines, Thailand, Indonesia and Vietnam, and it is the only way we collect from sites whose terms don't allow automated collection.": "現在の価格（クラブ、会員権の種類、価格、日付）を簡単なスプレッドシートにまとめ、そのリンクを送ってください。毎週月曜日に読み込み、すべての価格に貴社名を表示します。シンガポール、マレーシア、フィリピン、タイ、インドネシア、ベトナムの仲介業者とマーケットプレイスが対象で、自動収集を認めないサイトからデータを得る唯一の方法です。",
  "Last completed sale on the broker's board (Foreign Individual)": "仲介業者の価格表にある直近の成約（外国人個人）",
  "Last completed sale on the broker's board (Local Corporate)": "仲介業者の価格表にある直近の成約（国内法人）",
  "Last completed sale on the broker's board (Local Individual)": "仲介業者の価格表にある直近の成約（国内個人）",
@@ -691,5 +690,9 @@
  "Singolf Services": "Singolf Services",
  "Active Golf Services": "Active Golf Services",
  "countryclub.ph": "countryclub.ph",
- "Every figure keeps its source and date. Brokers and marketplaces can share a price feed with us.": "すべての数字に出典と日付を残しています。仲介業者やマーケットプレイスは価格データを共有できます。"
+ "Every figure keeps its source and date. Brokers and marketplaces can share a price feed with us.": "すべての数字に出典と日付を残しています。仲介業者やマーケットプレイスは価格データを共有できます。",
+ "Buying price on a public market board": "公開マーケットボードの買い価格",
+ "Selling price on a public market board": "公開マーケットボードの売り価格",
+ "Selling price on a public market board (buyers at {price})": "公開マーケットボードの売り価格（買い手は{price}）",
+ "Keep a simple spreadsheet of your current prices (club, membership type, price, date) and send us the link. We read it every Monday and every price carries your name. It works for brokers and marketplaces in Singapore, Malaysia, the Philippines, Thailand, Indonesia and Vietnam.": "現在の価格（クラブ、会員権の種類、価格、日付）を簡単なスプレッドシートにまとめ、そのリンクを送ってください。毎週月曜日に読み込み、すべての価格に貴社名を表示します。シンガポール、マレーシア、フィリピン、タイ、インドネシア、ベトナムの仲介業者とマーケットプレイスが対象です。"
 }

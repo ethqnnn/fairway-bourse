@@ -169,6 +169,9 @@ def detail_text(d):
         parts = m.group(1).split(" to ")
         rng = t("{lo} to {hi}", lo=parts[0], hi=parts[1]) if len(parts) == 2 else parts[0]
         return t("High and low bid {range}, quarter ended {month}, from the club's annual report", range=rng, month=fmt_month(m.group(2) + "-01"))
+    m = re.match(r"Selling price on a public market board \(buyers at (.+)\)$", d)
+    if m:
+        return t("Selling price on a public market board (buyers at {price})", price=m.group(1))
     return t(d)
 
 

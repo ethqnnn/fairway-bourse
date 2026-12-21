@@ -423,7 +423,6 @@
  "Indonesia": "인도네시아",
  "Indonesia golf membership prices": "인도네시아 골프 회원권 가격",
  "Indonesian clubs mostly sell memberships themselves, and resale happens privately. We watch the main Jakarta clubs and add a price as soon as one is reported.": "인도네시아 클럽은 대부분 회원권을 직접 판매하며, 재판매는 개인 간에 이뤄집니다. 자카르타의 주요 클럽을 지켜보다가 가격이 보도되는 즉시 추가합니다.",
- "Keep a simple spreadsheet of your current prices (club, membership type, price, date) and send us the link. We read it every Monday and every price carries your name. It works for brokers and marketplaces in Singapore, Malaysia, the Philippines, Thailand, Indonesia and Vietnam, and it is the only way we collect from sites whose terms don't allow automated collection.": "현재 가격(클럽, 회원권 종류, 가격, 날짜)을 간단한 스프레드시트로 관리하고 링크를 보내 주세요. 매주 월요일에 읽어 오며 모든 가격에 귀사의 이름이 표시됩니다. 싱가포르, 말레이시아, 필리핀, 태국, 인도네시아, 베트남의 중개업체와 거래 플랫폼에 해당하며, 자동 수집을 허용하지 않는 사이트의 데이터를 받는 유일한 방법입니다.",
  "Last completed sale on the broker's board (Foreign Individual)": "중개업체 시세표의 최근 거래가(외국인 개인)",
  "Last completed sale on the broker's board (Local Corporate)": "중개업체 시세표의 최근 거래가(내국 법인)",
  "Last completed sale on the broker's board (Local Individual)": "중개업체 시세표의 최근 거래가(내국인 개인)",
@@ -691,5 +690,9 @@
  "Singolf Services": "Singolf Services",
  "Active Golf Services": "Active Golf Services",
  "countryclub.ph": "countryclub.ph",
- "Every figure keeps its source and date. Brokers and marketplaces can share a price feed with us.": "모든 수치에는 출처와 날짜가 남아 있습니다. 중개업체와 거래 플랫폼은 가격 데이터를 공유할 수 있습니다."
+ "Every figure keeps its source and date. Brokers and marketplaces can share a price feed with us.": "모든 수치에는 출처와 날짜가 남아 있습니다. 중개업체와 거래 플랫폼은 가격 데이터를 공유할 수 있습니다.",
+ "Buying price on a public market board": "공개 시세판의 매수 가격",
+ "Selling price on a public market board": "공개 시세판의 매도 가격",
+ "Selling price on a public market board (buyers at {price})": "공개 시세판의 매도 가격(매수 호가 {price})",
+ "Keep a simple spreadsheet of your current prices (club, membership type, price, date) and send us the link. We read it every Monday and every price carries your name. It works for brokers and marketplaces in Singapore, Malaysia, the Philippines, Thailand, Indonesia and Vietnam.": "현재 가격(클럽, 회원권 종류, 가격, 날짜)을 간단한 스프레드시트로 관리하고 링크를 보내 주세요. 매주 월요일에 읽어 오며 모든 가격에 귀사의 이름이 표시됩니다. 싱가포르, 말레이시아, 필리핀, 태국, 인도네시아, 베트남의 중개업체와 거래 플랫폼에 해당합니다."
 }

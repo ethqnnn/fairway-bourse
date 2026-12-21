@@ -114,7 +114,7 @@
    "kind": "listing"
   },
   "mudah-hand": {
-   "title": "Mudah.my: public membership adverts, recorded by hand (Mudah does not allow automated collection)",
+   "title": "Mudah.my: public membership adverts",
    "url": "https://www.mudah.my/",
    "published": null,
    "publisher": "Mudah.my advert",
@@ -211,25 +211,25 @@
    "publisher": "Securities and Exchange Commission (Philippines)"
   },
   "hand-carousell": {
-   "title": "Carousell adverts, recorded by hand",
+   "title": "Carousell adverts",
    "url": "https://www.carousell.sg/",
    "published": "2026-12-02",
    "publisher": "Carousell (recorded by hand)"
   },
   "hand-mudah": {
-   "title": "Mudah.my adverts, recorded by hand",
+   "title": "Mudah.my adverts",
    "url": "https://www.mudah.my/",
    "published": "2026-12-02",
    "publisher": "Mudah.my (recorded by hand)"
   },
   "hand-facebook": {
-   "title": "Facebook Marketplace and group adverts, recorded by hand",
+   "title": "Facebook Marketplace and group adverts",
    "url": "https://www.facebook.com/marketplace/",
    "published": "2026-12-02",
    "publisher": "Facebook (recorded by hand)"
   },
   "hand-other": {
-   "title": "Public adverts, recorded by hand",
+   "title": "Public adverts",
    "url": "https://www.fairwaybourse.com/method/",
    "published": "2026-12-02",
    "publisher": "Public advert (recorded by hand)"

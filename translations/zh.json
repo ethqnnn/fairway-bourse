@@ -423,7 +423,6 @@
  "Indonesia": "印尼",
  "Indonesia golf membership prices": "印尼高尔夫会籍价格",
  "Indonesian clubs mostly sell memberships themselves, and resale happens privately. We watch the main Jakarta clubs and add a price as soon as one is reported.": "印尼俱乐部大多自行销售会籍，转售多为私下进行。我们关注雅加达的主要俱乐部，一有价格报道就会加入。",
- "Keep a simple spreadsheet of your current prices (club, membership type, price, date) and send us the link. We read it every Monday and every price carries your name. It works for brokers and marketplaces in Singapore, Malaysia, the Philippines, Thailand, Indonesia and Vietnam, and it is the only way we collect from sites whose terms don't allow automated collection.": "用一份简单的电子表格记录您目前的价格（俱乐部、会籍类型、价格、日期），把链接发给我们。我们每周一读取，每个价格都署上您的名字。适用于新加坡、马来西亚、菲律宾、泰国、印尼和越南的经纪与交易平台，也是我们从条款不允许自动采集的网站获取数据的唯一方式。",
  "Last completed sale on the broker's board (Foreign Individual)": "经纪价格表上的最近成交价（外国人个人）",
  "Last completed sale on the broker's board (Local Corporate)": "经纪价格表上的最近成交价（本地公司）",
  "Last completed sale on the broker's board (Local Individual)": "经纪价格表上的最近成交价（本地个人）",
@@ -691,5 +690,9 @@
  "Singolf Services": "Singolf Services",
  "Active Golf Services": "Active Golf Services",
  "countryclub.ph": "countryclub.ph",
- "Every figure keeps its source and date. Brokers and marketplaces can share a price feed with us.": "每个数字都保留来源和日期。经纪和交易平台可以与我们共享价格数据。"
+ "Every figure keeps its source and date. Brokers and marketplaces can share a price feed with us.": "每个数字都保留来源和日期。经纪和交易平台可以与我们共享价格数据。",
+ "Buying price on a public market board": "公开市场价格板上的买入价",
+ "Selling price on a public market board": "公开市场价格板上的卖出价",
+ "Selling price on a public market board (buyers at {price})": "公开市场价格板上的卖出价（买方出价{price}）",
+ "Keep a simple spreadsheet of your current prices (club, membership type, price, date) and send us the link. We read it every Monday and every price carries your name. It works for brokers and marketplaces in Singapore, Malaysia, the Philippines, Thailand, Indonesia and Vietnam.": "用一份简单的电子表格记录您目前的价格（俱乐部、会籍类型、价格、日期），把链接发给我们。我们每周一读取，每个价格都署上您的名字。适用于新加坡、马来西亚、菲律宾、泰国、印尼和越南的经纪与交易平台。"
 }

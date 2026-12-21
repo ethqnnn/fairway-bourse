@@ -230,7 +230,6 @@
  "Indonesian clubs mostly sell memberships themselves, and resale happens privately. We watch the main Jakarta clubs and add a price as soon as one is reported.": "สโมสรในอินโดนีเซียส่วนใหญ่ขายสมาชิกภาพเอง และการขายต่อเกิดขึ้นแบบส่วนตัว เราเฝ้าดูสโมสรหลักในจาการ์ตาและจะเพิ่มราคาทันทีที่มีการรายงาน",
  "Is the indicative price what I would get if I sold?": "ราคาอ้างอิงคือราคาที่ฉันจะได้ถ้าขายใช่ไหม",
  "Journalists, researchers, clubs, lenders and valuers. Tell us what you need and how you will use it, and we will reply within two working days.": "นักข่าว นักวิจัย สโมสร ผู้ให้กู้ และผู้ประเมินราคา บอกเราว่าคุณต้องการอะไรและจะนำไปใช้อย่างไร แล้วเราจะตอบกลับภายในสองวันทำการ",
- "Keep a simple spreadsheet of your current prices (club, membership type, price, date) and send us the link. We read it every Monday and every price carries your name. It works for brokers and marketplaces in Singapore, Malaysia, the Philippines, Thailand, Indonesia and Vietnam, and it is the only way we collect from sites whose terms don't allow automated collection.": "จัดทำสเปรดชีตง่ายๆ ของราคาปัจจุบันของคุณ (สโมสร ประเภทสมาชิกภาพ ราคา วันที่) แล้วส่งลิงก์ให้เรา เราอ่านทุกวันจันทร์และทุกราคาจะมีชื่อของคุณ ใช้ได้กับนายหน้าและตลาดออนไลน์ในสิงคโปร์ มาเลเซีย ฟิลิปปินส์ ไทย อินโดนีเซีย และเวียดนาม และเป็นวิธีเดียวที่เราเก็บข้อมูลจากเว็บไซต์ที่ข้อกำหนดไม่อนุญาตให้เก็บข้อมูลอัตโนมัติ",
  "Keppel Club's original Bukit Chermin lease ran out in 2022, after a six-month extension to let it move to SICC's former Sime course.": "สัญญาเช่าเดิมของ Keppel Club ที่ Bukit Chermin สิ้นสุดในปี 2022 หลังได้รับการขยายเวลาหกเดือนเพื่อย้ายไปยังสนาม Sime เดิมของ SICC",
  "Ladies membership": "สมาชิกภาพสุภาพสตรี",
  "Laguna memberships are sold in day bands. Weekday memberships trade well below all-days memberships.": "สมาชิกภาพของ Laguna ขายตามกลุ่มวัน สมาชิกภาพวันธรรมดาซื้อขายต่ำกว่าสมาชิกภาพทุกวันมาก",
@@ -691,5 +690,9 @@
  "Singolf Services": "Singolf Services",
  "Active Golf Services": "Active Golf Services",
  "countryclub.ph": "countryclub.ph",
- "Every figure keeps its source and date. Brokers and marketplaces can share a price feed with us.": "ตัวเลขทุกตัวเก็บแหล่งที่มาและวันที่ไว้ นายหน้าและตลาดซื้อขายสามารถแบ่งปันข้อมูลราคากับเราได้"
+ "Every figure keeps its source and date. Brokers and marketplaces can share a price feed with us.": "ตัวเลขทุกตัวเก็บแหล่งที่มาและวันที่ไว้ นายหน้าและตลาดซื้อขายสามารถแบ่งปันข้อมูลราคากับเราได้",
+ "Buying price on a public market board": "ราคารับซื้อบนกระดานตลาดสาธารณะ",
+ "Selling price on a public market board": "ราคาขายบนกระดานตลาดสาธารณะ",
+ "Selling price on a public market board (buyers at {price})": "ราคาขายบนกระดานตลาดสาธารณะ (ผู้ซื้อเสนอ {price})",
+ "Keep a simple spreadsheet of your current prices (club, membership type, price, date) and send us the link. We read it every Monday and every price carries your name. It works for brokers and marketplaces in Singapore, Malaysia, the Philippines, Thailand, Indonesia and Vietnam.": "จัดทำสเปรดชีตง่ายๆ ของราคาปัจจุบันของคุณ (สโมสร ประเภทสมาชิกภาพ ราคา วันที่) แล้วส่งลิงก์ให้เรา เราอ่านทุกวันจันทร์และทุกราคาจะมีชื่อของคุณ ใช้ได้กับนายหน้าและตลาดออนไลน์ในสิงคโปร์ มาเลเซีย ฟิลิปปินส์ ไทย อินโดนีเซีย และเวียดนาม"
 }

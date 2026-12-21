@@ -230,7 +230,6 @@
  "Indonesian clubs mostly sell memberships themselves, and resale happens privately. We watch the main Jakarta clubs and add a price as soon as one is reported.": "Klub di Indonesia sebagian besar menjual keanggotaan sendiri, dan penjualan kembali terjadi secara privat. Kami memantau klub utama di Jakarta dan menambahkan harga begitu ada yang dilaporkan.",
  "Is the indicative price what I would get if I sold?": "Apakah harga indikatif adalah yang akan saya terima jika menjual?",
  "Journalists, researchers, clubs, lenders and valuers. Tell us what you need and how you will use it, and we will reply within two working days.": "Jurnalis, peneliti, klub, pemberi pinjaman, dan penilai. Beri tahu kami apa yang Anda butuhkan dan bagaimana Anda akan menggunakannya, dan kami akan membalas dalam dua hari kerja.",
- "Keep a simple spreadsheet of your current prices (club, membership type, price, date) and send us the link. We read it every Monday and every price carries your name. It works for brokers and marketplaces in Singapore, Malaysia, the Philippines, Thailand, Indonesia and Vietnam, and it is the only way we collect from sites whose terms don't allow automated collection.": "Simpan spreadsheet sederhana berisi harga terkini Anda (klub, jenis keanggotaan, harga, tanggal) dan kirimkan tautannya kepada kami. Kami membacanya setiap Senin dan setiap harga mencantumkan nama Anda. Cara ini berlaku untuk broker dan marketplace di Singapura, Malaysia, Filipina, Thailand, Indonesia, dan Vietnam, dan ini satu-satunya cara kami mengumpulkan data dari situs yang ketentuannya tidak mengizinkan pengumpulan otomatis.",
  "Keppel Club's original Bukit Chermin lease ran out in 2022, after a six-month extension to let it move to SICC's former Sime course.": "Sewa lahan asli Keppel Club di Bukit Chermin berakhir pada 2022, setelah perpanjangan enam bulan agar klub bisa pindah ke bekas lapangan Sime milik SICC.",
  "Ladies membership": "Keanggotaan wanita",
  "Laguna memberships are sold in day bands. Weekday memberships trade well below all-days memberships.": "Keanggotaan Laguna dijual per kelompok hari. Keanggotaan hari kerja diperdagangkan jauh di bawah keanggotaan semua hari.",
@@ -691,5 +690,9 @@
  "Singolf Services": "Singolf Services",
  "Active Golf Services": "Active Golf Services",
  "countryclub.ph": "countryclub.ph",
- "Every figure keeps its source and date. Brokers and marketplaces can share a price feed with us.": "Setiap angka menyimpan sumber dan tanggalnya. Broker dan marketplace dapat berbagi data harga dengan kami."
+ "Every figure keeps its source and date. Brokers and marketplaces can share a price feed with us.": "Setiap angka menyimpan sumber dan tanggalnya. Broker dan marketplace dapat berbagi data harga dengan kami.",
+ "Buying price on a public market board": "Harga beli di papan pasar publik",
+ "Selling price on a public market board": "Harga jual di papan pasar publik",
+ "Selling price on a public market board (buyers at {price})": "Harga jual di papan pasar publik (pembeli di {price})",
+ "Keep a simple spreadsheet of your current prices (club, membership type, price, date) and send us the link. We read it every Monday and every price carries your name. It works for brokers and marketplaces in Singapore, Malaysia, the Philippines, Thailand, Indonesia and Vietnam.": "Simpan spreadsheet sederhana berisi harga terkini Anda (klub, jenis keanggotaan, harga, tanggal) dan kirimkan tautannya kepada kami. Kami membacanya setiap Senin dan setiap harga mencantumkan nama Anda. Cara ini berlaku untuk broker dan marketplace di Singapura, Malaysia, Filipina, Thailand, Indonesia, dan Vietnam."
 }
