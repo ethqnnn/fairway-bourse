@@ -1,25 +1,17 @@
-# Weekly run, 2026-12-14
+# Weekly run, 2026-12-21
 
-New entries added to the record: 0. Held for review: 0.
+New entries added to the record: 15. Held for review: 0.
 
 ## Price moves
 
-- No indicative price changed.
+- Sentosa ordinary, local: S$650,000 to S$647,500 (-0.4%)
 
 ## Fee pages to check
 
-- sentosa: could not fetch: HTTP Error 402: Payment Required (https://www.sentosagolf.com/membership/)
-- orchid: could not fetch: HTTP Error 402: Payment Required (https://www.orchidclub.com/membership)
-- tmcc: could not fetch: HTTP Error 402: Payment Required (https://www.tmcc.org.sg/membership)
-- keppel: could not fetch: HTTP Error 402: Payment Required (https://www.keppelclub.com.sg/?p=2909)
-- seletar: could not fetch: HTTP Error 402: Payment Required (https://www.seletarclub.org.sg/type-of-memberships/)
+- sentosa: fee page changed; check fees in registry.json (https://www.sentosagolf.com/membership/)
+- orchid: fee page changed; check fees in registry.json (https://www.orchidclub.com/membership)
+- keppel: fee page changed; check fees in registry.json (https://www.keppelclub.com.sg/?p=2909)
+- seletar: fee page changed; check fees in registry.json (https://www.seletarclub.org.sg/type-of-memberships/)
 
-## Problems
-
-- Broker board singolf: HTTP Error 402: Payment Required
-- Broker board teeup: HTTP Error 402: Payment Required
-- Broker board activegolf: HTTP Error 402: Payment Required
-- SICC transfers: HTTP Error 402: Payment Required
-
-Chain head: `1fe87a3b3113f13f062749382707756473840636ff5dc84073cacd7f3619f8c4`
-Combined fingerprint (Merkle root): `65d4b31801291c8f3a1a6471b37afae7191a9c026d547b8254e50aed59588999`
+Chain head: `c58f3203d57067874fbe5aba0b8d7cdd4df385c846a1d89a2bf4a97fa78403b4`
+Combined fingerprint (Merkle root): `d2ff5351b14cd785d24aa0bbcd29f8e4ba642cde24a6fba22d80cb489c8bbd79`
