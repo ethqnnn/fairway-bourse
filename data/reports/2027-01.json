@@ -1,0 +1,276 @@
+{
+ "month": "2027-01",
+ "label": "January 2027",
+ "as_of": "2027-01-01",
+ "title": "Golf membership market report, January 2027",
+ "lede": "What golf memberships and club shares were asking across Southeast Asia in January 2027, from the Fairway Bourse index. Figures as of 1 Jan 2027.",
+ "answer": "In January 2027, 40 adverts and 4 brokers' price boards fed the index across 27 clubs. Singapore ran from S$7,200 at Changi Golf Club to S$647,500 at Sentosa Golf Club, with SICC's local ordinary membership at S$358,000.",
+ "sections": [
+  {
+   "h": "Where prices stand against the last completed sale",
+   "body": [
+    "The indicative price is the middle of current asking prices and broker boards. Comparing it with the club's last completed sale shows which way sellers are leaning.",
+    "<strong>Asking above the last sale:</strong> <a href=\"/clubs/seletar/\">Seletar Country Club</a> Ordinary, local: S$78,500, +9.0% against its last completed sale; <a href=\"/clubs/riviera/\">Riviera Golf Club</a> Share: ₱1,800,000, +5.9% against its last completed sale; <a href=\"/clubs/baguiocc/\">Baguio Country Club</a> Share: ₱6,500,000, +4.0% against its last completed sale.",
+    "<strong>Asking below the last sale:</strong> <a href=\"/clubs/changi/\">Changi Golf Club</a> Full golfing: S$7,200, -24.2% against its last completed sale; <a href=\"/clubs/orchid/\">Orchid Country Club</a> Individual golfing (gold): S$17,000, -22.7% against its last completed sale; <a href=\"/clubs/warren/\">Warren Golf &amp; Country Club</a> Golfing: S$12,500, -16.7% against its last completed sale."
+   ]
+  },
+  {
+   "h": "Singapore",
+   "table": {
+    "head": [
+     "Club",
+     "Membership",
+     "Price",
+     "Against last sale",
+     "Adverts"
+    ],
+    "rows": [
+     [
+      "<a href=\"/clubs/sentosa/\">Sentosa Golf Club</a>",
+      "Ordinary, local",
+      "S$647,500",
+      "+1.2% vs last sale",
+      "2"
+     ],
+     [
+      "<a href=\"/clubs/sicc/\">Singapore Island Country Club</a>",
+      "Ordinary, local",
+      "S$358,000",
+      "+1.1% vs last sale",
+      "4"
+     ],
+     [
+      "<a href=\"/clubs/tmcc/\">Tanah Merah Country Club</a>",
+      "Ordinary, local",
+      "S$150,000",
+      "-5.1% vs last sale",
+      "1"
+     ],
+     [
+      "<a href=\"/clubs/laguna/\">Laguna National Golf Resort Club</a>",
+      "Full, all days",
+      "S$141,888",
+      "-5.4% vs last sale",
+      "7"
+     ],
+     [
+      "<a href=\"/clubs/seletar/\">Seletar Country Club</a>",
+      "Ordinary, local",
+      "S$78,500",
+      "+9.0% vs last sale",
+      "6"
+     ],
+     [
+      "<a href=\"/clubs/orchid/\">Orchid Country Club</a>",
+      "Individual golfing (gold)",
+      "S$17,000",
+      "-22.7% vs last sale",
+      "1"
+     ],
+     [
+      "<a href=\"/clubs/warren/\">Warren Golf &amp; Country Club</a>",
+      "Golfing",
+      "S$12,500",
+      "-16.7% vs last sale",
+      "9"
+     ],
+     [
+      "<a href=\"/clubs/keppel/\">Keppel Club</a>",
+      "Full golfing",
+      "S$10,000",
+      "+0.0% vs last sale",
+      "1"
+     ],
+     [
+      "<a href=\"/clubs/changi/\">Changi Golf Club</a>",
+      "Full golfing",
+      "S$7,200",
+      "-24.2% vs last sale",
+      "6"
+     ]
+    ]
+   }
+  },
+  {
+   "h": "Malaysia",
+   "table": {
+    "head": [
+     "Club",
+     "Membership",
+     "Price",
+     "Against last sale",
+     "Adverts"
+    ],
+    "rows": [
+     [
+      "<a href=\"/clubs/glenmarie/\">Glenmarie Golf &amp; Country Club</a>",
+      "Golf",
+      "RM33,200",
+      "–",
+      "1"
+     ],
+     [
+      "<a href=\"/clubs/tropicana/\">Tropicana Golf &amp; Country Resort</a>",
+      "Single golf",
+      "RM25,360",
+      "–",
+      "2"
+     ],
+     [
+      "<a href=\"/clubs/palmresort/\">Palm Resort Golf &amp; Country Club</a>",
+      "Golf",
+      "RM12,860",
+      "–",
+      "0"
+     ]
+    ]
+   }
+  },
+  {
+   "h": "Philippines",
+   "table": {
+    "head": [
+     "Club",
+     "Membership",
+     "Price",
+     "Against last sale",
+     "Adverts"
+    ],
+    "rows": [
+     [
+      "<a href=\"/clubs/manilagolf/\">Manila Golf &amp; Country Club</a>",
+      "Proprietary share",
+      "₱170,000,000",
+      "-16.0% vs last sale",
+      "0"
+     ],
+     [
+      "<a href=\"/clubs/wackwack/\">Wack Wack Golf &amp; Country Club</a>",
+      "Proprietary share",
+      "₱85,000,000",
+      "Last reported Dec 2026",
+      "0"
+     ],
+     [
+      "<a href=\"/clubs/staelena/\">Sta. Elena Golf &amp; Country Club</a>",
+      "Class A share",
+      "₱25,000,000",
+      "Last reported Jul 2025",
+      "0"
+     ],
+     [
+      "<a href=\"/clubs/alabang/\">Alabang Country Club</a>",
+      "Proprietary share",
+      "₱16,000,000",
+      "-15.8% vs last sale",
+      "0"
+     ],
+     [
+      "<a href=\"/clubs/canlubang/\">Canlubang Golf &amp; Country Club</a>",
+      "Share",
+      "₱7,500,000",
+      "-10.7% vs last sale",
+      "0"
+     ],
+     [
+      "<a href=\"/clubs/baguiocc/\">Baguio Country Club</a>",
+      "Share",
+      "₱6,500,000",
+      "+4.0% vs last sale",
+      "0"
+     ],
+     [
+      "<a href=\"/clubs/southwoods/\">Manila Southwoods Golf &amp; Country Club</a>",
+      "Share",
+      "₱5,000,000",
+      "-16.7% vs last sale",
+      "0"
+     ],
+     [
+      "<a href=\"/clubs/valleygolf/\">Valley Golf &amp; Country Club</a>",
+      "Proprietary share",
+      "₱4,500,000",
+      "Last reported Dec 2026",
+      "0"
+     ],
+     [
+      "<a href=\"/clubs/orchardph/\">The Orchard Golf &amp; Country Club</a>",
+      "Share",
+      "₱4,500,000",
+      "+0.0% vs last sale",
+      "0"
+     ],
+     [
+      "<a href=\"/clubs/midlands/\">Tagaytay Midlands Golf Club</a>",
+      "Share",
+      "₱3,000,000",
+      "Last reported May 2026",
+      "0"
+     ],
+     [
+      "<a href=\"/clubs/tagaytayhighlands/\">Tagaytay Highlands International Golf Club</a>",
+      "Share",
+      "₱2,700,000",
+      "Last reported Dec 2025",
+      "0"
+     ],
+     [
+      "<a href=\"/clubs/riviera/\">Riviera Golf Club</a>",
+      "Share",
+      "₱1,800,000",
+      "+5.9% vs last sale",
+      "0"
+     ],
+     [
+      "<a href=\"/clubs/malarayat/\">Mt. Malarayat Golf &amp; Country Club</a>",
+      "Share",
+      "₱1,600,000",
+      "Last reported Dec 2026",
+      "0"
+     ],
+     [
+      "<a href=\"/clubs/sherwood/\">Sherwood Hills Golf Club</a>",
+      "Share",
+      "₱800,000",
+      "–",
+      "0"
+     ],
+     [
+      "<a href=\"/clubs/pueblodeoro/\">Pueblo de Oro Golf &amp; Country Club</a>",
+      "Class A share (Filipino)",
+      "₱530,000",
+      "Last reported Dec 2026",
+      "0"
+     ]
+    ]
+   }
+  },
+  {
+   "h": "Lease watch",
+   "body": [
+    "Courses whose land lease ends soon, which weighs on what their memberships are worth: Singapore Island Country Club: Bukit course, 31 Dec 2030; Tanah Merah Country Club: Garden course, 31 Dec 2035; Orchid Country Club: Orchid course, 31 Dec 2030; Warren Golf &amp; Country Club: Warren course, 31 Oct 2030; Keppel Club: Sime course, 31 Dec 2030. <a href=\"/leases/\">Every lease date</a>."
+   ]
+  },
+  {
+   "h": "Using these figures",
+   "body": [
+    "Journalists and researchers are welcome to quote any figure with credit to Fairway Bourse and a link to this report. Every number links to a club page, where each price shows its source and date. For a price history or a custom cut of the data, <a href=\"/data/\">ask us</a>."
+   ]
+  }
+ ],
+ "faqs": [],
+ "related": [
+  [
+   "/for-sale/",
+   "Memberships for sale"
+  ],
+  [
+   "/clubs/",
+   "Every club's prices"
+  ],
+  [
+   "/data/",
+   "Data requests"
+  ]
+ ]
+}
